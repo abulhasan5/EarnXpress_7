@@ -145,6 +145,19 @@ main{padding:16px 14px 30px}.uc div{display:none}
 .lgi{flex-shrink:0}.ib,.tn a{white-space:nowrap;flex-shrink:0}
 .lg{flex-shrink:0}.lg b{white-space:nowrap}.lg small{white-space:nowrap}
 @media(max-width:600px){#hd{padding:8px 10px;gap:6px}.lgi{width:36px;height:36px;border-radius:11px}.lgi svg{width:22px;height:22px}.lg{gap:7px}.lg b{font-size:18px}.hr{gap:6px;margin-left:0}.ib{min-width:34px;height:34px;padding:0 8px;font-size:12px;border-radius:10px}.tn.lnd{margin:0 0 0 auto;gap:2px}.tn.lnd a{padding:7px 9px;font-size:13px}body.in .hr{margin-left:auto}.uc{margin-left:0}.uc .av{width:34px;height:34px;font-size:14px}body.in .hr{gap:4px}}
+  #appInstallPop{position:fixed;inset:0;z-index:26000;background:radial-gradient(circle at 50% 30%,#4c1d9555,#050212d9);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:popFadeIn .25s ease}
+#appInstallBox{position:relative;width:100%;max-width:400px;background:linear-gradient(165deg,#1d144d,#120c33 65%);color:#fff;border:1px solid #9d4edd88;border-radius:26px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 60px #000b,0 0 35px #7c3aed44}
+.dl-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#7c3aed33;border:1px solid #a78bfa55;color:#e9d5ff;font-size:12px;font-weight:700;margin-bottom:10px}
+.dl-icon-wrap{width:68px;height:68px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 12px 28px #9333ea66;color:#fff}
+#appInstallBox h3{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.2px}
+#appInstallBox p{margin:0 0 14px;color:#c7c2eb;font-size:14px;line-height:1.5}
+.dl-points{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.dl-points span{font-size:12px;font-weight:600;color:#ddd6fe;background:#ffffff12;border:1px solid #ffffff1a;padding:5px 10px;border-radius:10px}
+#appInstallBox .dl-btn{width:100%;padding:13px 18px;border-radius:14px;font-size:15px;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 10px 24px #9333ea55;margin-bottom:10px}
+#appInstallBox .later-btn{width:100%;background:#ffffff0a;border:1px solid #ffffff24;color:#bcb6e6;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+#appInstallBox .later-btn:hover{background:#ffffff16;color:#fff}
+@keyframes popFadeIn{from{opacity:0}to{opacity:1}}
+@media(min-width:700px){#appInstallPop{align-items:center}}
 </style>
 </head>
 <body>
