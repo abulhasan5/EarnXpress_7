@@ -1488,17 +1488,39 @@ function saveProfile() {
 function support(a) {
   var u = getME();
   var msgs = DB.chats.filter(function(c) { return c.uid === u.uid; });
-  a.innerHTML = '<h2 class="pt">' + Z('সাপোর্ট মেসেজ', 'Support Messages') + '</h2>'
-    + '<div class="cd"><div id="cm" style="max-height:55vh;overflow:auto;margin:8px 0">'
+  var tg = DB.settings.tgLink || 'https://t.me/';
+  var wa = DB.settings.waLink || 'https://wa.me/';
+  var faqs = [
+    ['How long does task approval take?', 'Usually verified within 24 hours by the employer or admin.'],
+    ['Why is deposit or withdraw pending?', 'Processed after manual verification of your TrxID or account.'],
+    ['What if a task is rejected?', 'Go to My Tasks and click Dispute so an admin can re-check.']
+  ];
+
+  a.innerHTML = '<h2 class="pt">🎧 Support Center</h2>'
+    + '<div class="pfs" style="margin-bottom:16px">'
+    + '<a class="cd jc" href="' + E(tg) + '" target="_blank" rel="noopener"><span style="color:#38bdf8">' + ic('mail', 32) + '</span><div><b>Telegram Support</b><small class="mt">Chat on Telegram</small></div></a>'
+    + '<a class="cd jc" href="' + E(wa) + '" target="_blank" rel="noopener"><span style="color:#22c55e">' + ic('headset', 32) + '</span><div><b>WhatsApp Support</b><small class="mt">Quick help on WhatsApp</small></div></a>'
+    + '</div>'
+    + '<div class="cd"><h3>💬 Live Support Chat</h3>'
+    + '<div id="cm" style="max-height:42vh;overflow:auto;padding:8px;background:var(--bg2);border-radius:12px;margin:10px 0">'
     + (msgs.length ? msgs.map(function(x) {
-      return '<div style="text-align:' + (x.from === 'user' ? 'right' : 'left') + ';margin-bottom:8px"><span class="bub ' + (x.from === 'user' ? '' : 'ad') + '">' + E(x.text) + '</span></div>';
-    }).join('') : '<div class="mt">' + Z('অ্যাডমিনকে মেসেজ পাঠান...', 'Send a message to admin...') + '</div>')
-    + '</div><input id="ct" maxlength="400" placeholder="' + Z('আপনার প্রশ্ন লিখুন...', 'Type your message...') + '" onkeydown="if(event.key===\'Enter\')sendChat()"><button class="btn" onclick="sendChat()">' + Z('পাঠান', 'Send') + '</button></div>';
+      return '<div style="text-align:' + (x.from === 'user' ? 'right' : 'left') + ';margin-bottom:8px"><span class="bub ' + (x.from === 'user' ? '' : 'ad') + '">' + E(x.text) + '</span><div class="mt" style="font-size:11px">' + new Date(x.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</div></div>';
+    }).join('') : '<div class="mt">Write your issue or question below...</div>')
+    + '</div>'
+    + '<div class="row"><input id="ct" maxlength="400" style="margin:0;flex:1" placeholder="Type your message..." onkeydown="if(event.key===\'Enter\')sendChat()">'
+    + '<button class="btn" onclick="sendChat()">Send</button></div></div>'
+    + '<div class="cd"><h3>❓ Frequently Asked Questions</h3><div class="faq">'
+    + faqs.map(function(f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('')
+    + '</div></div>';
+
+  var cm = $('#cm');
+  if (cm) cm.scrollTop = cm.scrollHeight;
 }
 
 function sendChat() {
   var u = getME();
-  var v = ($('#ct').value || '').trim();
+  var inp = $('#ct');
+  var v = (inp && inp.value || '').trim();
   if (!v) return;
   DB.chats.push({
     id: uidGen('c_'),
