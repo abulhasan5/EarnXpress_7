@@ -673,7 +673,8 @@ function sbr() {
     return '<a class="si ' + (x[0] === v ? 'on' : '') + '" href="#' + x[0] + '">' + ic(x[1], 22) + x[2] + (x[3] || '') + '</a>';
   }).join('')
   + '<div class="rf vipc"><div style="font-size:34px">👑</div><h4>Upgrade to VIP</h4><div>✅ ' + Z('উইথড্র ফি ', 'Withdraw fee ') + (+DB.settings.vipFeePct || 0) + '%</div><div>৳' + (+DB.settings.vipPrice || 0) + Z(' / ৩০ দিন', ' / 30 days') + '</div><a class="btn w" href="#bonus">' + Z('আপগ্রেড করুন', 'Upgrade Now') + ' →</a></div>'
-  + '<div class="rf"><div style="color:#fbbf24">' + ic('gift', 44) + '</div><h4>Refer &amp; Earn</h4><p>' + Z('বন্ধুকে ইনভাইট করুন, ' + (DB.settings.refPct || 0) + '% লাইফটাইম কমিশন পান!', 'Invite friends and earn ' + (DB.settings.refPct || 0) + '% lifetime commission!') + '</p><a class="btn w" href="#referrals">' + Z('ইনভাইট করুন', 'Invite Now') + ' ' + ic('arrow', 18) + '</a></div>';
+  + '<div class="rf"><div style="color:#fbbf24">' + ic('gift', 44) + '</div><h4>Refer &amp; Earn</h4><p>' + Z('বন্ধুকে ইনভাইট করুন, ' + (DB.settings.refPct || 0) + '% লাইফটাইম কমিশন পান!', 'Invite friends and earn ' + (DB.settings.refPct || 0) + '% lifetime commission!') + '</p><a class="btn w" href="#referrals">' + Z('ইনভাইট করুন', 'Invite Now') + ' ' + ic('arrow', 18) + '</a></div>'
+  + '<div class="rf"><div style="color:#c084fc">' + ic('dl', 44) + '</div><h4>Download App</h4><p>Install Earn Express for faster access and smooth experience.</p><button type="button" class="btn w" onclick="triggerAppDownload()">Download App ' + ic('dl', 18) + '</button></div>';
 }
 
 // Router
