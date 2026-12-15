@@ -1926,6 +1926,90 @@ function closeAppDownloadPopup() {
 }
 // Initialize App
 window.addEventListener('hashchange', function() { route(); });
+  function landingView(a) {
+  var h = H[L] || H.en;
+  var stats = [
+    ['৳' + fm(DB.settings.minWithdraw), Z('মিনিমাম উইথড্র', 'Minimum Withdraw')],
+    [(DB.settings.refPct || 0) + '%', Z('রেফার কমিশন', 'Referral Bonus')],
+    ['৳' + fm(DB.settings.dailyBonus || 0) + '+', Z('ডেইলি বোনাস', 'Daily Bonus')],
+    [getCATS().length, Z('জব ক্যাটাগরি', 'Job Categories')]
+  ];
+  a.innerHTML = '<div class="lh">'
+    + hero(1)
+    + '<div class="ss">' + stats.map(function(s) {
+      return '<div class="sx"><div><b>' + E(s[0]) + '</b><span>' + s[1] + '</span></div></div>';
+    }).join('') + '</div></div>'
+    + '<section class="sec"><h2>' + Z('জব ক্যাটাগরি', 'Job Categories') + '</h2><div class="cg">'
+    + getCATS().map(function(c) {
+      return '<div class="ct">' + cico(c, 38) + E(c) + '</div>';
+    }).join('') + '</div></section>'
+    + '<section class="sec" id="hf"><h2>' + Z('কেন আমাদের বেছে নেবেন?', 'Why Choose Us?') + '</h2><div class="grid">'
+    + h.fts.map(function(f) {
+      return '<div class="fc"><i>' + f[0] + '</i><h3>' + f[1] + '</h3><p>' + f[2] + '</p></div>';
+    }).join('') + '</div></section>'
+    + '<section class="sec" id="hw"><h2>' + Z('কীভাবে কাজ করে', 'How It Works') + '</h2><div class="grid">'
+    + h.sp.map(function(s, i) {
+      return '<div class="fc st"><em>' + (i + 1) + '</em><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>';
+    }).join('') + '</div></section>'
+    + '<section class="sec"><h2>' + Z('সাপোর্টেড পেমেন্ট', 'Supported Payments') + '</h2><div class="pays">'
+    + '<span style="background:#e2136e">bKash</span>'
+    + '<span style="background:#f6921e">Nagad</span>'
+    + '<span style="background:#8c3494">Rocket</span>'
+    + '<span style="background:#f0b90b;color:#222">Binance</span>'
+    + '</div></section>'
+    + '<section class="band"><h2>' + Z('কাজ করাতে চান?', 'Need Work Done?') + '</h2>'
+    + '<p>' + Z('জব পোস্ট করুন, হাজার ওয়ার্কারের কাছে পৌঁছান।', 'Post a job and reach active workers.') + '</p>'
+    + '<a class="btn y" href="#register">' + Z('শুরু করুন', 'Get Started') + ' ' + ic('arrow', 18) + '</a></section>'
+    + '<section class="sec" id="hq"><h2>' + Z('সাধারণ প্রশ্ন', 'FAQ') + '</h2><div class="faq">'
+    + h.fq.map(function(q) {
+      return '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>';
+    }).join('') + '</div></section>'
+    + '<footer>© ' + new Date().getFullYear() + ' Earn Express · <a href="#login">Login</a></footer>';
+}
+
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+function showAppDownloadPopup() {
+  if (document.getElementById('appInstallPop')) return;
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+  if (sessionStorage.getItem('ee_dl_later') === '1') return;
+
+  var pop = document.createElement('div');
+  pop.id = 'appInstallPop';
+  pop.innerHTML = '<div id="appInstallBox">'
+    + '<div class="dl-badge">⚡ Earn Express App</div>'
+    + '<div class="dl-icon-wrap">' + ic('dl', 32) + '</div>'
+    + '<h3>Earn Express</h3>'
+    + '<p>Install the app for faster access, instant alerts, and a smooth mobile experience.</p>'
+    + '<div class="dl-points"><span>✔ Fast View</span><span>✔ Easy Access</span><span>✔ Free</span></div>'
+    + '<button type="button" class="btn dl-btn" onclick="triggerAppDownload()">⬇ Download App</button>'
+    + '<button type="button" class="later-btn" onclick="closeAppDownloadPopup()">Later</button>'
+    + '</div>';
+  document.body.appendChild(pop);
+}
+
+function triggerAppDownload() {
+  var pop = document.getElementById('appInstallPop');
+  if (pop) pop.remove();
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function() {
+      deferredInstallPrompt = null;
+    });
+  } else {
+    toast('Tap browser menu and choose Install App or Add to Home Screen');
+  }
+}
+
+function closeAppDownloadPopup() {
+  sessionStorage.setItem('ee_dl_later', '1');
+  var pop = document.getElementById('appInstallPop');
+  if (pop) pop.remove();
+}
 route();
 </script>
 </body>
