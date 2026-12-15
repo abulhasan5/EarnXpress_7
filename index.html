@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#7c3aed"/>
+<title>Earn Express - Micro Tasks & Earn Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3YzNhZWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMDI2ZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0idXJsKCNnKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwIDEwKSBzY2FsZSgxLjgzKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMyAxNWE5IDkgMCAwIDEgMTggMCIvPjxwYXRoIGQ9Ik0xMiAxNWw0LTUiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjE1IiByPSIxLjIiLz48L2c+PC9zdmc+"/>
+<style>
+:root{--bg:#0a0620;--bg2:#100a2e;--cd:#15103a;--cd2:#1d1752;--bd:#2d2566;--tx:#ffffff;--mt:#a9a4cf;--pr:#7c3aed;--sh:0 8px 30px #0006}
+[data-theme=light]{--bg:#f3f1fb;--bg2:#ffffff;--cd:#ffffff;--cd2:#f5f3ff;--bd:#e3def5;--tx:#1b1740;--mt:#6b6894;--sh:0 8px 24px #4c1d9514}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 'Plus Jakarta Sans','Hind Siliguri',Segoe UI,sans-serif;background:radial-gradient(circle at 12% 0,#2a1170 0,transparent 38%),var(--bg);color:var(--tx);min-height:100vh}
+[data-theme=light] body{background:var(--bg)}
+a{color:inherit}
+svg{flex-shrink:0}
+#hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lgi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}
+.lg b{display:block;font-size:22px;line-height:1.1;font-weight:800}.lg small{color:var(--mt);font-size:12px}
+.tn{display:flex;gap:6px;margin:0 auto}
+.tn a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.tn a:hover{background:#7c3aed22}
+.tn a.on{background:#7c3aed33;border-color:#8b5cf6;border-bottom:2px solid #c084fc}
+.tn a.rg{background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff}
+.hr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ib{position:relative;display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);cursor:pointer;text-decoration:none;font:inherit;font-weight:600;font-size:13px}
+.dot{position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid var(--bg)}
+.uc{display:flex;align-items:center;gap:10px;text-decoration:none;margin-left:6px}
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-weight:800;color:#fff;overflow:hidden;border:2px solid #8b5cf666}
+.uc b{display:block;font-size:15px;line-height:1.2}.uc small{color:#22c55e;font-weight:600;font-size:13px}
+.hm{display:none}
+#shell{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:calc(100vh - 66px)}
+#sb{padding:16px 14px;border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:4px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+.si{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:600;cursor:pointer}
+.si:hover{background:#7c3aed22}.si svg{color:var(--mt)}
+.si.on{background:linear-gradient(135deg,#7c3aed,#9d4edd);box-shadow:0 6px 18px #7c3aed55;color:#fff}.si.on svg{color:#fff}
+.bg{margin-left:auto;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 8px;background:#7c3aed;color:#fff}
+.bg.g{background:#16a34a33;color:#4ade80;border:1px solid #22c55e66}
+.bg.r{background:#dc262633;color:#f87171;border:1px solid #ef444466}
+.rf{margin-top:12px;border:1px solid var(--bd);background:linear-gradient(160deg,#2a1d75,#15103a);border-radius:18px;padding:18px;text-align:center;color:#fff}
+.rf h4{margin:6px 0 4px;font-size:21px}.rf p{margin:0 0 12px;color:#cfc9f5;font-size:14px}
+main{padding:22px 26px 40px;min-width:0}
+body.land #shell{grid-template-columns:1fr}body.land #sb{display:none}body.land main{padding:0}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.cd h3{margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mt{color:var(--mt);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.y{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1b1740}
+.btn.o{background:#ffffff14;border:1px solid #c4b5fd88;color:inherit}
+.btn.g{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn.r{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}.btn.w{width:100%}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--bd);border-radius:12px;background:var(--cd2);color:var(--tx);font:inherit;margin:4px 0 10px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#8b5cf6}
+option{background:var(--cd);color:var(--tx)}
+.tag{display:inline-block;border-radius:20px;padding:2px 11px;font-size:12px;font-weight:700;background:#7c3aed;color:#fff}
+.tag.ok{background:#16a34a}.tag.no{background:#dc2626}.tag.pe{background:#d97706}
+.vb{color:#38bdf8}.bal{font-size:30px;font-weight:800}
+.pt{font-size:26px;margin:2px 0 16px;font-weight:800}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.hb{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:10px;padding:30px 34px;border-radius:22px;background:linear-gradient(120deg,#3b0f8c,#6d28d9 55%,#4c1d95);border:1px solid #8b5cf666;color:#fff;margin-bottom:16px}
+.hb h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 0 12px;font-weight:800}
+.yl{color:#fbbf24}
+.hb p{margin:0 0 20px;color:#e9e4ff;font-size:17px;max-width:430px}
+.hbs{display:flex;gap:12px;flex-wrap:wrap}
+.ha{width:100%;max-width:440px;justify-self:center}
+.ss{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px 6px;margin-bottom:6px}
+.sx{display:flex;gap:12px;align-items:center;padding:4px 16px;border-right:1px solid var(--bd)}.sx:last-child{border:0}
+.sx b{display:block;font-size:21px;line-height:1.2}.sx span{color:var(--mt);font-size:14px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
+.sh h3{margin:0;font-size:21px}.sh a{color:#a78bfa;text-decoration:none;font-weight:600;font-size:14px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:14px;background:var(--cd);border:1px solid var(--bd);text-decoration:none;text-align:center;font-weight:600;cursor:pointer}
+.ct:hover{border-color:#8b5cf6;transform:translateY(-2px)}.ct small{color:var(--mt);font-weight:400}
+.jt{background:var(--cd);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.jr{display:grid;grid-template-columns:2.6fr 1.2fr .8fr .8fr 130px;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--bd)}
+.jr.hd{border:0;background:var(--cd2);color:var(--mt);font-weight:600;font-size:14px;padding:10px 18px}
+.jl{display:flex;align-items:center;gap:14px;min-width:0}.jl b{display:block}.jl div{min-width:0}
+.jl .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctag{display:inline-block;border:1px solid;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+.rw{color:#4ade80;font-weight:800;font-size:18px}
+.pc{display:flex;gap:16px;align-items:center}.pc .av{width:96px;height:96px;font-size:34px}
+.pc h3{margin:0;font-size:20px}.pc small{color:#22c55e;font-weight:600;font-size:16px}
+.pbar{height:8px;border-radius:6px;background:#ffffff1f;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:6px}
+.qa a{display:flex;align-items:center;gap:14px;padding:13px 4px;border-top:1px solid var(--bd);text-decoration:none;font-weight:600}.qa a:first-of-type{border:0}.qa a svg:last-child{margin-left:auto;color:var(--mt)}
+.stp{display:flex;align-items:center;gap:14px;padding:9px 0;font-weight:600}
+.stp em{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-style:normal;font-weight:800}
+.jc{text-decoration:none;color:inherit}.jc:hover{border-color:#8b5cf6}
+.bub{display:inline-block;max-width:80%;padding:7px 13px;border-radius:14px;background:#7c3aed;color:#fff}.bub.ad{background:var(--cd2);color:var(--tx)}
+.pfh{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding:24px;border-radius:20px;margin-bottom:16px;color:#fff;background:radial-gradient(500px 220px at 60% 0,#c026d3aa,transparent 70%),linear-gradient(120deg,#1e1052,#4c1d95 55%,#172554);border:1px solid #8b5cf688;box-shadow:0 0 30px #7c3aed44}
+.pfh h2{margin:0}.pfa{padding:4px;border-radius:50%;background:linear-gradient(135deg,#c026d3,#38bdf8)}.pfa .av{width:110px;height:110px;font-size:40px}.pfi{flex:1;min-width:200px;line-height:1.9;word-break:break-word}.pfc{min-width:220px;flex:1;max-width:320px;line-height:1.8}
+.pfbar{height:9px;border-radius:9px;background:#8884;overflow:hidden;margin:6px 0}.pfbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#2dd4bf)}
+.pfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.pfs .cd{display:flex;gap:14px;align-items:center;color:#a78bfa}.pfs b{display:block;font-size:22px;color:var(--tx)}
+.pft{display:flex;gap:6px;overflow:auto;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:6px;margin-bottom:16px}.pft a{flex:1;white-space:nowrap;text-align:center;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700;color:inherit;text-decoration:none}.pft a.on{background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff}
+.pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:start}.pfr{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--bd);word-break:break-word}.pfr.row{display:flex}
+.pfb{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:10px;text-align:center;font-size:12px}.pfb i{display:block;font-style:normal;font-size:30px}
+.pfl{width:112px;height:130px;display:grid;place-content:center;text-align:center;background:linear-gradient(160deg,#a855f7,#4c1d95);clip-path:polygon(50% 0,100% 16%,94% 70%,50% 100%,6% 70%,0 16%);filter:drop-shadow(0 0 14px #c026d3)}.pfl span{font-size:38px}.pfl b{font-size:18px}.vipc{border:1px solid #8b5cf6;background:linear-gradient(160deg,#4c1d95,#1e1052);color:#fff}.vipc div{line-height:1.9}
+.wwrap{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:8px auto 14px}#wh{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #1d1752,0 0 0 9px #8b5cf6,0 0 34px #7c3aed88;transition:transform 4.5s cubic-bezier(.12,.6,.1,1)}.wptr{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:2;border:13px solid transparent;border-top:26px solid #fbbf24;filter:drop-shadow(0 2px 3px #0008)}.wres{min-height:28px;font-size:17px;margin-bottom:10px}
+.auth{max-width:420px;margin:7vh auto}
+.lh{max-width:1200px;margin:0 auto;padding:28px 5vw 0}
+.lh .hb{padding:44px 44px;min-height:380px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips span{background:#ffffff1f;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600}
+.sec{max-width:1150px;margin:auto;padding:54px 5vw 6px}.sec h2{text-align:center;font-size:clamp(24px,4vw,34px);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.fc{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:22px}
+.fc i{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:#7c3aed33;font-style:normal;font-size:26px}
+.fc h3{margin:12px 0 6px}.fc p{margin:0;color:var(--mt)}
+.fc.st{text-align:center}.fc em{display:grid;place-items:center;width:46px;height:46px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font:700 20px sans-serif}
+.pays{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.pays span{color:#fff;font-weight:700;padding:12px 28px;border-radius:14px}
+.band{margin:54px 5vw 0;border-radius:24px;padding:44px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,#4c1d95,#9333ea)}
+.band h2{margin:0 0 8px}.band p{margin:0 0 14px;opacity:.9}
+.faq{max-width:760px;margin:auto}.faq details{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--mt);margin:8px 0 0}
+footer{margin-top:54px;padding:24px;text-align:center;background:var(--bg2);border-top:1px solid var(--bd);color:var(--mt)}footer a{color:#a78bfa}
+#nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--bd);z-index:30}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:11px;color:var(--mt);text-decoration:none;cursor:pointer}
+#nav a.on{color:#a78bfa;font-weight:700}
+#ov{display:none}
+#toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,16px);max-width:min(92vw,420px);z-index:30000;padding:12px 18px;border-radius:14px;background:#1d1752;color:#fff;border:1px solid #8b5cf6;box-shadow:0 10px 30px #0008;font-weight:600;font-size:14px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.dpc{margin-bottom:12px}.dpc .dpn{margin:6px 0}.dpn{white-space:pre-wrap;word-break:break-word;font-size:19px;font-weight:800;padding:14px;border-radius:14px;background:#7c3aed22;border:1px dashed #8b5cf6;margin-bottom:10px}.chips button{border:1px solid var(--bd);background:var(--cd2);color:var(--tx);border-radius:20px;padding:6px 14px;font-weight:700;cursor:pointer}
+.ad-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px;margin-bottom:16px}
+.ad-tabs button{white-space:nowrap;border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+.ad-tabs button.on{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;border-color:transparent}
+.modal-bg{position:fixed;inset:0;z-index:25000;background:#050212cc;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:100%;max-width:400px;background:var(--cd);border:1px solid #8b5cf6;border-radius:20px;padding:24px;box-shadow:0 20px 50px #000a}
+@media(max-width:1180px){.dg{grid-template-columns:1fr}.tn{display:none}.hm{display:grid}.hr{margin-left:auto}}
+@media(max-width:900px){
+#shell{grid-template-columns:1fr}
+#sb{position:fixed;left:0;top:0;bottom:0;height:auto;width:280px;z-index:50;background:var(--bg2);transform:translateX(-102%);transition:transform .25s}
+body.mo #sb{transform:none}
+body.mo #ov{display:block;position:fixed;inset:0;background:#000a;z-index:40}
+body.in #nav{display:flex}body.in{padding-bottom:62px}
+main{padding:16px 14px 30px}.uc div{display:none}
+.hb{grid-template-columns:1fr;padding:22px}.ha{max-width:300px}
+.ss{grid-template-columns:1fr 1fr;gap:10px 0}.sx:nth-child(2){border:0}
+.jr{grid-template-columns:1fr auto}.jr .hc{display:none}
+.lg small{display:none}.tn.lnd a:not(.rg):not(.lgn){display:none}
+}
+.tn.lnd{display:flex}
+.lgi{flex-shrink:0}.ib,.tn a{white-space:nowrap;flex-shrink:0}
+.lg{flex-shrink:0}.lg b{white-space:nowrap}.lg small{white-space:nowrap}
+@media(max-width:600px){#hd{padding:8px 10px;gap:6px}.lgi{width:36px;height:36px;border-radius:11px}.lgi svg{width:22px;height:22px}.lg{gap:7px}.lg b{font-size:18px}.hr{gap:6px;margin-left:0}.ib{min-width:34px;height:34px;padding:0 8px;font-size:12px;border-radius:10px}.tn.lnd{margin:0 0 0 auto;gap:2px}.tn.lnd a{padding:7px 9px;font-size:13px}body.in .hr{margin-left:auto}.uc{margin-left:0}.uc .av{width:34px;height:34px;font-size:14px}body.in .hr{gap:4px}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<div id="shell"><aside id="sb"></aside><main id="app"></main></div>
+<nav id="nav"></nav>
+<div id="ov" onclick="mnu()"></div>
+<div id="toast" role="alert"></div>
+
+<script>
+// Core LocalStorage State Engine (No External Database Required)
+var DB_KEY = 'earn_express_db_v1';
+var L = localStorage.getItem('ee_lang') || 'bn';
+var SESSION_UID = localStorage.getItem('ee_session_uid') || '';
+var ADMIN_AUTH = sessionStorage.getItem('ee_admin_auth') === '1';
+var ADMIN_TAB = 'overview';
+var EMAIL_TAP_COUNT = 0;
+var EMAIL_TAP_TIMER = null;
+
+var DEFAULT_DB = {
+  settings: {
+    siteName: 'Earn Express',
+    minWithdraw: 50,
+    feePct: 2,
+    commissionPct: 5,
+    refPct: 5,
+    dailyBonus: 2,
+    depBkash: '01700000000',
+    depNagad: '01800000000',
+    depRocket: '01900000000',
+    depositInfo: 'Send Money করে সঠিক TrxID ও পরিমাণ নিচে সাবমিট করুন।',
+    vipPrice: 199,
+    vipFeePct: 0,
+    spinOn: 1,
+    spinPrizes: '0,0.5,1,2,5,10',
+    missionTarget: 5,
+    missionBonus: 10,
+    announcement: 'Earn Express-এ স্বাগতম! প্রতিদিন নতুন মাইক্রো টাস্ক করে আয় করুন।',
+    banner: '',
+    cats: 'Social,Signup,App Install,Survey,Video,Other',
+    adminPass: 'admin123'
+  },
+  users: [
+    {
+      uid: 'u_demo1',
+      name: 'Demo Worker',
+      email: 'user@earnexpress.com',
+      pass: '123456',
+      phone: '01712345678',
+      country: 'BD',
+      skills: 'Social Media, YouTube, Review',
+      about: 'Active freelancer on Earn Express',
+      balance: 125.50,
+      earned: 450.00,
+      approved: 24,
+      rejected: 1,
+      verified: true,
+      banned: false,
+      refCode: 'EE1001',
+      refBy: '',
+      vip: false,
+      vipUntil: '',
+      streak: 3,
+      lastCheckin: '',
+      lastSpin: '',
+      dayDate: '',
+      dayCount: 0,
+      createdAt: Date.now() - 86400000 * 15
+    }
+  ],
+  jobs: [
+    {
+      id: 'j_101',
+      owner: 'admin',
+      title: 'YouTube Video Watch & Like (2 Minutes)',
+      desc: '1. Open the video link.\n2. Watch at least 2 minutes and give a Like.\n3. Take a screenshot and submit as proof.',
+      cat: 'Video',
+      device: 'all',
+      country: 'all',
+      reward: 3.50,
+      slots: 100,
+      done: 18,
+      cost: 367.50,
+      autoHours: 24,
+      url: 'https://youtube.com',
+      timer: 10,
+      status: 'active',
+      ts: Date.now() - 3600000 * 5
+    },
+    {
+      id: 'j_102',
+      owner: 'admin',
+      title: 'Facebook Page Follow & Share',
+      desc: '1. Visit our official Facebook page.\n2. Follow the page and share the pinned post.\n3. Submit your profile link or screenshot.',
+      cat: 'Social',
+      device: 'mobile',
+      country: 'BD',
+      reward: 2.50,
+      slots: 200,
+      done: 45,
+      cost: 525.00,
+      autoHours: 12,
+      url: 'https://facebook.com',
+      timer: 5,
+      status: 'active',
+      ts: Date.now() - 3600000 * 12
+    },
+    {
+      id: 'j_103',
+      owner: 'admin',
+      title: 'Quick Website Visit & Bookmark',
+      desc: '1. Visit the website and scroll to the bottom.\n2. Stay for 15 seconds.\n3. Submit the last word of the footer as proof.',
+      cat: 'Other',
+      device: 'all',
+      country: 'all',
+      reward: 2.00,
+      slots: 150,
+      done: 30,
+      cost: 315.00,
+      autoHours: 24,
+      url: 'https://example.com',
+      timer: 8,
+      status: 'active',
+      ts: Date.now() - 3600000 * 20
+    }
+  ],
+  submissions: [
+    {
+      id: 'sub_1',
+      jobId: 'j_101',
+      jobTitle: 'YouTube Video Watch & Like (2 Minutes)',
+      uid: 'u_demo1',
+      userName: 'Demo Worker',
+      owner: 'admin',
+      reward: 3.50,
+      proof: 'Watched full 2 mins and liked. Screenshot attached.',
+      status: 'approved',
+      reason: '',
+      ts: Date.now() - 86400000
+    }
+  ],
+  deposits: [],
+  withdraws: [],
+  transactions: [
+    {
+      id: 'tx_1',
+      uid: 'u_demo1',
+      type: 'Welcome Bonus',
+      note: 'Initial account credit',
+      amount: 125.50,
+      ts: Date.now() - 86400000 * 10
+    }
+  ],
+  promos: [
+    { code: 'EARN50', amount: 15, limit: 100, usedBy: [] }
+  ],
+  chats: [
+    { id: 'c_1', uid: 'u_demo1', userName: 'Demo Worker', from: 'admin', text: 'Welcome to Earn Express! How can we help you today?', ts: Date.now() - 3600000 }
+  ],
+  notifications: [
+    { id: 'n_1', uid: 'u_demo1', text: 'Welcome to Earn Express! Complete tasks and earn daily.', ts: Date.now() - 3600000 }
+  ]
+};
+
+function loadDB() {
+  try {
+    var raw = localStorage.getItem(DB_KEY);
+    if (!raw) {
+      localStorage.setItem(DB_KEY, JSON.stringify(DEFAULT_DB));
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+    var parsed = JSON.parse(raw);
+    for (var k in DEFAULT_DB) {
+      if (!(k in parsed)) parsed[k] = DEFAULT_DB[k];
+    }
+    return parsed;
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_DB));
+  }
+}
+
+var DB = loadDB();
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(DB));
+}
+
+function getME() {
+  if (!SESSION_UID) return null;
+  return DB.users.find(function(u) { return u.uid === SESSION_UID; }) || null;
+}
+
+// Helper Functions
+var $ = function(s) { return document.querySelector(s); };
+var Z = function(b, e) { return L === 'bn' ? b : e; };
+var E = function(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+};
+var fm = function(n) { return (+n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+var uidGen = function(p) { return (p || 'id_') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+
+function toast(m) {
+  var t = $('#toast');
+  if (!t) return;
+  t.textContent = m;
+  t.className = 'on';
+  clearTimeout(window.TT);
+  window.TT = setTimeout(function() { t.className = ''; }, 3200);
+}
+
+function toggleTheme() {
+  var d = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = d;
+  localStorage.setItem('ee_theme', d);
+}
+
+function toggleLang() {
+  L = L === 'bn' ? 'en' : 'bn';
+  localStorage.setItem('ee_lang', L);
+  route(1);
+}
+
+if (localStorage.getItem('ee_theme')) {
+  document.documentElement.dataset.theme = localStorage.getItem('ee_theme');
+}
+
+var urlParams = new URLSearchParams(location.search);
+if (urlParams.get('ref')) localStorage.setItem('ee_ref', urlParams.get('ref'));
+
+function copyTxt(t) {
+  t = String(t);
+  var ok = function() { toast(Z('কপি হয়েছে: ', 'Copied: ') + t); };
+  var fb = function() {
+    var i = document.createElement('textarea');
+    i.value = t;
+    i.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(i);
+    i.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { toast('Copy failed'); }
+    i.remove();
+  };
+  try { navigator.clipboard.writeText(t).then(ok, fb); } catch (e) { fb(); }
+}
+
+function addTx(uid, type, note, amount) {
+  DB.transactions.unshift({
+    id: uidGen('tx_'),
+    uid: uid,
+    type: type,
+    note: note,
+    amount: +amount,
+    ts: Date.now()
+  });
+}
+
+function addNotif(uid, text) {
+  DB.notifications.unshift({
+    id: uidGen('nt_'),
+    uid: uid,
+    text: text,
+    ts: Date.now()
+  });
+}
+
+// Icons
+var IC = {
+  dash:'<path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/>',
+  home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  withdraw:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',
+  gift:'<rect x="3" y="8" width="18" height="4"/><rect x="5" y="12" width="14" height="9"/><path d="M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+  thumb:'<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1.5H7"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  kbd:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  dl:'<path d="M12 3v11M7 9l5 5 5-5M4 20h16"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  shield:'<path d="M12 2l8 4v6c0 5.2-3.4 10-8 12-4.6-2-8-6.8-8-12V6l8-4z"/>'
+};
+function ic(n, s) {
+  return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (IC[n] || '') + '</svg>';
+}
+var CK = { yt:['#ef4444','youtube'], so:['#3b82f6','thumb'], wb:['#14b8a6','globe'], dt:['#a78bfa','kbd'], ap:['#38bdf8','dl'], su:['#f59e0b','users'], ot:['#c084fc','grid'] };
+function ckind(c) {
+  c = (c || '').toLowerCase();
+  return /youtube|video/.test(c) ? 'yt' : /social|facebook|follow/.test(c) ? 'so' : /web|visit|site/.test(c) ? 'wb' : /data|entry|survey/.test(c) ? 'dt' : /app|install/.test(c) ? 'ap' : /sign/.test(c) ? 'su' : 'ot';
+}
+function cico(c, s, img) {
+  var k = ckind(c); s = s || 40;
+  if (img && /^https?:\/\/|^data:image\//.test(img)) return '<img src="' + E(img) + '" alt="" style="width:' + Math.round(s * 1.25) + 'px;height:' + s + 'px;object-fit:cover;border-radius:10px;flex-shrink:0">';
+  if (k === 'yt') return '<svg width="' + s + '" height="' + Math.round(s * .72) + '" viewBox="0 0 48 34"><rect width="48" height="34" rx="9" fill="#ef0000"/><path d="M19 9l14 8-14 8z" fill="#fff"/></svg>';
+  return '<span style="color:' + CK[k][0] + ';display:inline-grid">' + ic(CK[k][1], s) + '</span>';
+}
+function ctag(c) {
+  var x = CK[ckind(c)][0];
+  return '<span class="ctag" style="color:' + x + ';background:' + x + '22;border-color:' + x + '66">' + E(c) + '</span>';
+}
+function av(u, s) {
+  u = u || {}; s = s || 46;
+  return u.photo ? '<img class="av" style="width:' + s + 'px;height:' + s + 'px" src="' + E(u.photo) + '" alt="">' : '<span class="av" style="width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * .4) + 'px">' + E(((u.name || 'U')[0] || 'U').toUpperCase()) + '</span>';
+}
+function lvl(u) {
+  var a = (u && u.approved) || 0;
+  return { n: Math.floor(a / 20) + 1, p: (a % 20) * 5 };
+}
+function vb(u) {
+  return u && u.verified ? ' <span class="vb" title="Verified">✔️</span>' : '';
+}
+
+// Secret 4-Tap Trigger on Login Email Input
+function handleEmailTap() {
+  EMAIL_TAP_COUNT++;
+  clearTimeout(EMAIL_TAP_TIMER);
+  EMAIL_TAP_TIMER = setTimeout(function() {
+    EMAIL_TAP_COUNT = 0;
+  }, 1500);
+  if (EMAIL_TAP_COUNT >= 4) {
+    EMAIL_TAP_COUNT = 0;
+    openAdminPassModal();
+  }
+}
+
+function openAdminPassModal() {
+  if (ADMIN_AUTH) {
+    location.hash = '#admin';
+    return;
+  }
+  var m = document.createElement('div');
+  m.className = 'modal-bg';
+  m.id = 'adModal';
+  m.innerHTML = '<div class="modal-box">'
+    + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="color:#c026d3">' + ic('shield', 28) + '</span><h3 style="margin:0">' + Z('অ্যাডমিন ভেরিফিকেশন', 'Admin Verification') + '</h3></div>'
+    + '<p class="mt">' + Z('অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন (ডিফল্ট: admin123)', 'Enter admin password to access control panel (default: admin123)') + '</p>'
+    + '<input id="adPassIn" type="password" placeholder="Admin Password" onkeydown="if(event.key===\'Enter\')verifyAdminPass()">'
+    + '<div class="row"><button class="btn" onclick="verifyAdminPass()">' + Z('প্রবেশ করুন', 'Unlock Panel') + '</button><button class="btn o" onclick="document.getElementById(\'adModal\').remove()">' + Z('বাতিল', 'Cancel') + '</button></div>'
+    + '</div>';
+  document.body.appendChild(m);
+  setTimeout(function() { var inp = $('#adPassIn'); if (inp) inp.focus(); }, 50);
+}
+
+function verifyAdminPass() {
+  var val = ($('#adPassIn').value || '').trim();
+  if (val === (DB.settings.adminPass || 'admin123')) {
+    ADMIN_AUTH = true;
+    sessionStorage.setItem('ee_admin_auth', '1');
+    var m = $('#adModal');
+    if (m) m.remove();
+    toast(Z('অ্যাডমিন প্যানেল আনলক হয়েছে!', 'Admin Panel Unlocked!'));
+    location.hash = '#admin';
+  } else {
+    toast(Z('ভুল অ্যাডমিন পাসওয়ার্ড!', 'Wrong admin password!'));
+  }
+}
+
+function logoutAdmin() {
+  ADMIN_AUTH = false;
+  sessionStorage.removeItem('ee_admin_auth');
+  location.hash = '#login';
+}
+
+// Header & Sidebar
+var H = {
+  bn: {
+    fts: [
+      ['📝', 'সহজ টাস্ক', 'স্ক্রিনশট বা টেক্সট প্রুফ দিয়ে কাজ জমা দিন, স্ট্যাটাস সরাসরি দেখুন।'],
+      ['💸', 'দ্রুত উইথড্র', 'bKash, Nagad, Rocket ও Binance-এ টাকা তুলুন।'],
+      ['🤝', 'লাইফটাইম রেফার', 'বন্ধুর প্রতিটি আয়ের ওপর আজীবন কমিশন পান।'],
+      ['🎁', 'বোনাস ও স্পিন', 'ডেইলি চেক-ইন, লাকি স্পিন, মিশন ও প্রোমো কোড।'],
+      ['🛡️', 'নিরাপদ পেমেন্ট', 'এমপ্লয়ারের বাজেট জব পোস্টের সময়ই লক থাকে।'],
+      ['💬', 'লাইভ সাপোর্ট', 'যেকোনো সমস্যায় সরাসরি চ্যাটে সাহায্য।']
+    ],
+    sp: [
+      ['রেজিস্টার করুন', 'ফ্রিতে অ্যাকাউন্ট খুলুন'],
+      ['কাজ করুন', 'জব বেছে প্রুফ সাবমিট করুন'],
+      ['টাকা তুলুন', 'অ্যাপ্রুভ হলে ব্যালেন্সে যোগ, তারপর উইথড্র']
+    ],
+    fq: [
+      ['কীভাবে আয় শুরু করবো?', 'রেজিস্টার করে জব লিস্ট থেকে কাজ বেছে নিন, প্রুফ সাবমিট করুন।'],
+      ['কখন টাকা পাবো?', 'কাজ অ্যাপ্রুভ হলেই রিওয়ার্ড ব্যালেন্সে যোগ হয়।'],
+      ['রিজেক্ট হলে কী করবো?', 'আমার টাস্ক থেকে "Dispute" দিলে অ্যাডমিন যাচাই করবে।']
+    ]
+  },
+  en: {
+    fts: [
+      ['📝', 'Easy tasks', 'Submit screenshot or text proof and track status live.'],
+      ['💸', 'Fast withdraw', 'Cash out via bKash, Nagad, Rocket and Binance.'],
+      ['🤝', 'Lifetime referral', 'Earn commission on every task your friends complete.'],
+      ['🎁', 'Bonus & spin', 'Daily check-in, lucky spin, missions and promo codes.'],
+      ['🛡️', 'Safe payments', 'Employer budgets are locked when a job is posted.'],
+      ['💬', 'Live support', 'Chat with us whenever you need help.']
+    ],
+    sp: [
+      ['Register', 'Create a free account'],
+      ['Work', 'Pick a job and submit proof'],
+      ['Withdraw', 'Approved rewards go to your balance']
+    ],
+    fq: [
+      ['How do I start earning?', 'Register, pick a job from the list and submit proof.'],
+      ['When do I get paid?', 'Rewards are added to your balance once a task is approved.'],
+      ['What if my task is rejected?', 'Open My Tasks and press "Dispute"; an admin will review it.']
+    ]
+  }
+};
+
+function go(id) {
+  var e = document.getElementById(id);
+  if (e) e.scrollIntoView({ behavior: 'smooth' });
+}
+function mnu() { document.body.classList.toggle('mo'); }
+function cur() {
+  var v = (location.hash || '#home').slice(1).split('/')[0];
+  return { job: 'jobs', history: 'mytasks', review: 'myjobs' }[v] || v;
+}
+
+function hdr() {
+  var h = $('#hd');
+  if (!h) return;
+  var v = cur();
+  var ME = getME();
+  var logo = '<a class="lg" href="#home"><span class="lgi">' + ic('dash', 28) + '</span><span><b>Earn Express</b><small>Micro Tasks • Earn Online</small></span></a>';
+  var tg = '<button class="ib" onclick="toggleTheme()">🌓</button><button class="ib" onclick="toggleLang()">বাং/EN</button>';
+  if (!ME) {
+    h.innerHTML = logo
+      + '<div class="tn lnd"><a onclick="go(\'hf\')">' + Z('ফিচার', 'Features') + '</a><a onclick="go(\'hw\')">' + Z('কীভাবে', 'How') + '</a><a onclick="go(\'hq\')">FAQ</a><a class="lgn" href="#login">' + Z('লগইন', 'Login') + '</a><a class="rg" href="#register">' + Z('রেজিস্টার', 'Register') + '</a></div>'
+      + '<div class="hr">' + (ADMIN_AUTH ? '<a class="ib" style="border-color:#c026d3;color:#e879f9" href="#admin">🛡️ Admin</a>' : '') + tg + '</div>';
+    return;
+  }
+  var T = [
+    ['home', 'home', Z('হোম', 'Home')],
+    ['jobs', 'search', Z('জব খুঁজুন', 'Find Jobs')],
+    ['post', 'plus', Z('জব পোস্ট', 'Post Job')],
+    ['mytasks', 'briefcase', Z('আমার জব', 'My Jobs')],
+    ['wallet', 'wallet', Z('ওয়ালেট', 'Wallet')],
+    ['bonus', 'gift', Z('রিওয়ার্ড', 'Rewards')],
+    ['support', 'headset', Z('সাপোর্ট', 'Support')]
+  ];
+  var myNotifs = DB.notifications.filter(function(n) { return n.uid === ME.uid; });
+  var seen = +(localStorage.getItem('ee_nseen_' + ME.uid) || 0);
+  var dot = myNotifs.length && myNotifs[0].ts > seen;
+  h.innerHTML = '<button class="ib hm" onclick="mnu()">' + ic('menu', 20) + '</button>'
+    + logo
+    + '<div class="tn">' + T.map(function(x) { return '<a class="' + (x[0] === v ? 'on' : '') + '" href="#' + x[0] + '">' + ic(x[1], 20) + x[2] + '</a>'; }).join('') + '</div>'
+    + '<div class="hr">' + (ADMIN_AUTH ? '<a class="ib" style="border-color:#c026d3;color:#e879f9" href="#admin">🛡️ Admin</a>' : '') + tg
+    + '<a class="ib" href="#notifications">' + ic('bell', 20) + (dot ? '<i class="dot"></i>' : '') + '</a>'
+    + '<a class="uc" href="#profile">' + av(ME, 46) + '<div><b>' + E(ME.name) + vb(ME) + '</b><small>' + Z('লেভেল ', 'Level ') + lvl(ME).n + ' ' + Z('ফ্রিল্যান্সার', 'Freelancer') + '</small></div></a></div>';
+}
+
+function sbr() {
+  var s = $('#sb');
+  if (!s) return;
+  var ME = getME();
+  var v = cur();
+  if (v === 'admin' && ADMIN_AUTH) {
+    var pJobs = DB.jobs.filter(function(j) { return j.status === 'pending'; }).length;
+    var pSubs = DB.submissions.filter(function(x) { return x.status === 'pending' || x.status === 'disputed'; }).length;
+    var pDeps = DB.deposits.filter(function(d) { return d.status === 'pending'; }).length;
+    var pWds = DB.withdraws.filter(function(w) { return w.status === 'pending'; }).length;
+    var AItems = [
+      ['overview', 'dash', Z('অ্যাডমিন ওভারভিউ', 'Admin Overview'), ''],
+      ['jobs', 'briefcase', Z('জব ম্যানেজমেন্ট', 'Manage Jobs'), pJobs ? '<span class="bg">' + pJobs + '</span>' : ''],
+      ['subs', 'check', Z('সাবমিশন রিভিউ', 'Review Submissions'), pSubs ? '<span class="bg">' + pSubs + '</span>' : ''],
+      ['deposits', 'wallet', Z('ডিপোজিট রিকোয়েস্ট', 'Deposit Requests'), pDeps ? '<span class="bg g">' + pDeps + '</span>' : ''],
+      ['withdraws', 'withdraw', Z('উইথড্র রিকোয়েস্ট', 'Withdraw Requests'), pWds ? '<span class="bg r">' + pWds + '</span>' : ''],
+      ['users', 'users', Z('ইউজার ম্যানেজমেন্ট', 'Manage Users'), '<span class="bg">' + DB.users.length + '</span>'],
+      ['support', 'mail', Z('সাপোর্ট চ্যাট', 'User Support Chat'), ''],
+      ['promos', 'gift', Z('প্রোমো কোড', 'Promo Codes'), ''],
+      ['settings', 'settings', Z('সাইট সেটিংস', 'Site Settings'), '']
+    ];
+    s.innerHTML = AItems.map(function(x) {
+      return '<a class="si ' + (ADMIN_TAB === x[0] ? 'on' : '') + '" onclick="ADMIN_TAB=\'' + x[0] + '\';route(1)">' + ic(x[1], 22) + x[2] + x[3] + '</a>';
+    }).join('')
+    + '<div class="rf vipc"><div style="font-size:32px">🛡️</div><h4>Admin Control</h4><p>' + Z('সম্পূর্ণ সাইট এখান থেকে নিয়ন্ত্রণ করুন', 'Full platform control panel') + '</p><button class="btn r w" onclick="logoutAdmin()">' + Z('অ্যাডমিন লগআউট', 'Exit Admin') + '</button></div>';
+    return;
+  }
+  if (!ME) { s.innerHTML = ''; return; }
+  var P = DB.submissions.filter(function(x) { return x.uid === ME.uid && x.status === 'pending'; }).length;
+  var I = [
+    ['home', 'dash', Z('ড্যাশবোর্ড', 'Dashboard')],
+    ['jobs', 'search', Z('জব খুঁজুন', 'Find Micro Jobs')],
+    ['post', 'plus', Z('জব পোস্ট করুন', 'Post a Job')],
+    ['mytasks', 'list', Z('আমার টাস্ক', 'My Tasks'), P ? '<span class="bg">' + P + '</span>' : ''],
+    ['myjobs', 'briefcase', Z('আমার জব (পোস্টকৃত)', 'My Jobs (Posted)')],
+    ['wallet', 'wallet', Z('আয় ও ওয়ালেট', 'Earnings & Wallet')],
+    ['deposit', 'wallet', Z('ডিপোজিট', 'Deposit')],
+    ['spin', 'gift', Z('লাকি স্পিন', 'Lucky Spin')],
+    ['withdraw', 'withdraw', Z('উইথড্র', 'Withdraw')],
+    ['leaderboard', 'trophy', Z('লিডারবোর্ড', 'Leaderboard')],
+    ['referrals', 'users', Z('রেফারেল', 'Referrals'), '<span class="bg g">' + Z('নতুন', 'New') + '</span>'],
+    ['support', 'mail', Z('মেসেজ', 'Messages')],
+    ['profile', 'users', Z('আমার প্রোফাইল', 'My Profile')],
+    ['bonus', 'gift', Z('রিওয়ার্ড ও VIP', 'Rewards & VIP')],
+    ['settings', 'settings', Z('সেটিংস', 'Settings')]
+  ];
+  s.innerHTML = I.map(function(x) {
+    return '<a class="si ' + (x[0] === v ? 'on' : '') + '" href="#' + x[0] + '">' + ic(x[1], 22) + x[2] + (x[3] || '') + '</a>';
+  }).join('')
+  + '<div class="rf vipc"><div style="font-size:34px">👑</div><h4>Upgrade to VIP</h4><div>✅ ' + Z('উইথড্র ফি ', 'Withdraw fee ') + (+DB.settings.vipFeePct || 0) + '%</div><div>৳' + (+DB.settings.vipPrice || 0) + Z(' / ৩০ দিন', ' / 30 days') + '</div><a class="btn w" href="#bonus">' + Z('আপগ্রেড করুন', 'Upgrade Now') + ' →</a></div>'
+  + '<div class="rf"><div style="color:#fbbf24">' + ic('gift', 44) + '</div><h4>Refer &amp; Earn</h4><p>' + Z('বন্ধুকে ইনভাইট করুন, ' + (DB.settings.refPct || 0) + '% লাইফটাইম কমিশন পান!', 'Invite friends and earn ' + (DB.settings.refPct || 0) + '% lifetime commission!') + '</p><a class="btn w" href="#referrals">' + Z('ইনভাইট করুন', 'Invite Now') + ' ' + ic('arrow', 18) + '</a></div>';
+}
+
+// Router
+function route(keep) {
+  document.body.classList.remove('mo');
+  var h = (location.hash || '#home').slice(1).split('/');
+  var v = h[0];
+  var a = $('#app');
+  var ME = getME();
+  var isAdminPage = (v === 'admin' && ADMIN_AUTH);
+  var lnd = !ME && !isAdminPage && v !== 'login' && v !== 'register';
+
+  document.body.className = ((ME || isAdminPage) ? 'in ' : '') + (lnd ? 'land' : '');
+  hdr();
+  sbr();
+
+  var v2 = cur();
+  if (isAdminPage) {
+    $('#nav').innerHTML = [
+      ['overview', 'dash', 'Stats'],
+      ['jobs', 'briefcase', 'Jobs'],
+      ['subs', 'check', 'Subs'],
+      ['withdraws', 'withdraw', 'Pay']
+    ].map(function(x) {
+      return '<a class="' + (ADMIN_TAB === x[0] ? 'on' : '') + '" onclick="ADMIN_TAB=\'' + x[0] + '\';route(1)">' + ic(x[1], 22) + x[2] + '</a>';
+    }).join('') + '<a onclick="mnu()">' + ic('menu', 22) + Z('মেনু', 'Menu') + '</a>';
+  } else {
+    $('#nav').innerHTML = [
+      ['home', 'home', Z('হোম', 'Home')],
+      ['jobs', 'search', Z('জব', 'Jobs')],
+      ['mytasks', 'list', Z('টাস্ক', 'Tasks')],
+      ['wallet', 'wallet', Z('ওয়ালেট', 'Wallet')]
+    ].map(function(x) {
+      return '<a class="' + (x[0] === v2 ? 'on' : '') + '" href="#' + x[0] + '">' + ic(x[1], 22) + x[2] + '</a>';
+    }).join('') + '<a onclick="mnu()">' + ic('menu', 22) + Z('মেনু', 'Menu') + '</a>';
+  }
+
+  if (keep !== 1) window.scrollTo(0, 0);
+
+  if (v === 'admin') {
+    if (!ADMIN_AUTH) {
+      location.hash = '#login';
+      setTimeout(openAdminPassModal, 100);
+      return;
+    }
+    return adminPanel(a);
+  }
+
+  if (!ME) {
+    if (v === 'login' || v === 'register') {
+      a.innerHTML = loginView(v === 'register');
+      return;
+    }
+    return landingView(a);
+  }
+
+  if (v === 'login' || v === 'register') {
+    location.hash = '#home';
+    return;
+  }
+
+  if (ME.banned) {
+    a.innerHTML = '<div class="cd"><h3>Account Blocked</h3><p class="mt">Your account has been suspended by admin.</p><button class="btn o" onclick="logoutUser()">Logout</button></div>';
+    return;
+  }
+
+  var R = {
+    home: dash,
+    jobs: jobs,
+    history: mytasks,
+    mytasks: mytasks,
+    myjobs: myjobs,
+    wallet: wallet,
+    withdraw: withdraw,
+    deposit: deposit,
+    spin: spinPage,
+    leaderboard: lboard,
+    referrals: referrals,
+    support: support,
+    profile: profile,
+    settings: profSettings,
+    post: postJobPage,
+    bonus: bonusPage,
+    review: reviewPage,
+    notifications: notifsPage
+  };
+  if (v === 'job') return jobDetail(a, h[1]);
+  return (R[v] || dash)(a);
+}
+
+// Login & Register
+function loginView(reg) {
+  var savedRef = localStorage.getItem('ee_ref') || '';
+  return '<div class="cd auth">'
+    + '<h2 style="margin-top:0">' + (reg ? Z('নতুন অ্যাকাউন্ট তৈরি করুন', 'Create Account') : Z('Earn Express লগইন', 'Earn Express Login')) + '</h2>'
+    + (reg ? '<input id="nm" maxlength="60" placeholder="' + Z('আপনার পুরো নাম', 'Your full name') + '">'
+           + '<input id="ph" type="tel" maxlength="20" placeholder="' + Z('ফোন নম্বর (যেমন 01712345678)', 'Phone number') + '">' : '')
+    + '<input id="em" type="email" onclick="handleEmailTap()" placeholder="' + Z('ইমেইল লিখুন', 'Enter Email') + '" value="' + (reg ? '' : 'user@earnexpress.com') + '">'
+    + '<input id="pw" type="password" placeholder="' + Z('পাসওয়ার্ড', 'Password') + '" value="' + (reg ? '' : '123456') + '">'
+    + (reg ? '<input id="rf" placeholder="' + Z('রেফার কোড (ঐচ্ছিক)', 'Referral code (optional)') + '" value="' + E(savedRef) + '">' : '')
+    + '<button class="btn w" onclick="doAuth(' + (reg ? 1 : 0) + ')">' + (reg ? Z('রেজিস্টার করুন', 'Register Now') : Z('লগইন করুন', 'Login Now')) + '</button>'
+    + (!reg ? '<p class="mt" style="text-align:center;margin-top:10px">' + Z('ডেমো লগইন আগে থেকেই দেওয়া আছে। সরাসরি লগইন চাপুন।', 'Demo credentials pre-filled. Click Login to test.') + '</p>' : '')
+    + '<p class="mt" style="text-align:center"><a href="#' + (reg ? 'login' : 'register') + '">' + (reg ? Z('আগেই অ্যাকাউন্ট আছে? লগইন করুন', 'Already have an account? Login') : Z('নতুন অ্যাকাউন্ট খুলুন', 'Create new account')) + '</a></p>'
+    + '</div>';
+}
+
+function doAuth(reg) {
+  var em = ($('#em').value || '').trim().toLowerCase();
+  var pw = ($('#pw').value || '').trim();
+  if (!em || !em.includes('@')) return toast(Z('সঠিক ইমেইল দিন', 'Enter a valid email'));
+  if (pw.length < 4) return toast(Z('কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন', 'Password must be at least 4 characters'));
+
+  if (reg) {
+    var nm = ($('#nm').value || '').trim();
+    var ph = ($('#ph').value || '').trim();
+    var rf = ($('#rf').value || '').trim().toUpperCase();
+    if (!nm) return toast(Z('আপনার নাম লিখুন', 'Enter your name'));
+    if (ph.length < 10) return toast(Z('সঠিক ফোন নম্বর দিন', 'Enter valid phone number'));
+    if (DB.users.some(function(u) { return u.email === em; })) {
+      return toast(Z('এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে', 'Email already registered'));
+    }
+    var newUid = uidGen('u_');
+    var code = 'EE' + Math.floor(1000 + Math.random() * 9000);
+    var newUser = {
+      uid: newUid,
+      name: nm,
+      email: em,
+      pass: pw,
+      phone: ph,
+      country: 'BD',
+      skills: '',
+      about: '',
+      balance: 0,
+      earned: 0,
+      approved: 0,
+      rejected: 0,
+      verified: false,
+      banned: false,
+      refCode: code,
+      refBy: rf,
+      vip: false,
+      vipUntil: '',
+      streak: 0,
+      lastCheckin: '',
+      lastSpin: '',
+      dayDate: '',
+      dayCount: 0,
+      createdAt: Date.now()
+    };
+    DB.users.push(newUser);
+    addNotif(newUid, 'Welcome to Earn Express! Start completing micro tasks.');
+    saveDB();
+    SESSION_UID = newUid;
+    localStorage.setItem('ee_session_uid', newUid);
+    toast(Z('রেজিস্ট্রেশন সফল হয়েছে!', 'Registration successful!'));
+    location.hash = '#home';
+  } else {
+    var u = DB.users.find(function(x) { return x.email === em && x.pass === pw; });
+    if (!u) return toast(Z('ইমেইল বা পাসওয়ার্ড ভুল হয়েছে', 'Invalid email or password'));
+    SESSION_UID = u.uid;
+    localStorage.setItem('ee_session_uid', u.uid);
+    toast(Z('লগইন সফল হয়েছে!', 'Welcome back!'));
+    location.hash = '#home';
+  }
+}
+
+function logoutUser() {
+  SESSION_UID = '';
+  localStorage.removeItem('ee_session_uid');
+  location.hash = '#home';
+}
+
+// Hero & Artwork
+function art() {
+  var R = [['Watch Video', 0], ['Like &amp; Follow', 1], ['Visit Website', 2], ['Write a Review', 3]];
+  var s = '<svg class="ha" viewBox="0 0 420 270"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><ellipse cx="215" cy="235" rx="190" ry="22" fill="#a855f755"/><path d="M92 36h236l22 166H70z" fill="url(#sg)" stroke="#a78bfa" stroke-width="3"/>';
+  R.forEach(function(r) {
+    var y = 62 + r[1] * 35;
+    s += '<rect x="120" y="' + y + '" width="190" height="27" rx="8" fill="#ece8ff"/><text x="138" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#2e1065">' + r[0] + '</text><circle cx="294" cy="' + (y + 13.5) + '" r="9" fill="#22c55e"/><path d="M289.5 ' + (y + 13.5) + 'l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  });
+  return s + '<path d="M48 202h324l-16 24H64z" fill="#c4b5fd"/><rect x="22" y="40" width="64" height="46" rx="12" fill="#ef0000"/><path d="M47 52l20 11-20 11z" fill="#fff"/><rect x="56" y="118" width="44" height="44" rx="11" fill="#3b82f6"/><text x="78" y="148" font-size="22" text-anchor="middle">👍</text><g transform="rotate(12 360 110)"><rect x="332" y="92" width="58" height="40" rx="10" fill="#fbbf24"/><text x="361" y="120" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">Ad</text></g></svg>';
+}
+
+function hero(land) {
+  var t = land ? Z('অনলাইনে মাইক্রো টাস্ক করে<br><span class="yl">ঘরে বসে আয়</span> করুন', 'Do Micro Tasks<br>&amp; <span class="yl">Earn Online</span>') : Z('মাইক্রো টাস্ক করুন<br>আর <span class="yl">আয় করুন অনলাইনে</span>', 'Do Micro Tasks<br>&amp; <span class="yl">Earn Online</span>');
+  var sub = Z('সহজ অনলাইন টাস্ক করুন, দক্ষতা বাড়ান আর আসল রিওয়ার্ড জিতুন।', 'Complete simple online tasks, grow your skills and earn real rewards.');
+  var b = land
+    ? '<a class="btn y" href="#register">' + Z('আয় শুরু করুন', 'Start Earning') + ' ' + ic('arrow', 18) + '</a><a class="btn o" onclick="go(\'hw\')">' + ic('play', 20) + Z('কীভাবে কাজ করে', 'How It Works') + '</a>'
+    : '<a class="btn y" href="#jobs">' + Z('জব খুঁজুন', 'Find Jobs') + ' ' + ic('arrow', 18) + '</a><a class="btn o" onclick="go(\'hiw\')">' + ic('play', 20) + Z('কীভাবে কাজ করে', 'How It Works') + '</a>';
+  var ch = land ? '<div class="chips"><span>✔ ' + Z('ফ্রি রেজিস্ট্রেশন', 'Free signup') + '</span><span>✔ bKash · Nagad · Rocket</span><span>✔ ' + Z('লাইভ সাপোর্ট', 'Live support') + '</span></div>' : '';
+  return '<section class="hb"><div>' + ch + '<h1>' + t + '</h1><p>' + sub + '</p><div class="hbs">' + b + '</div></div>' + art() + '</section>';
+}
+
+function getCATS() {
+  return String(DB.settings.cats || 'Social,Signup,App Install,Survey,Video,Other').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+}
+function availJobs() {
+  return DB.jobs.filter(function(j) { return j.status === 'active' && j.done < j.slots; });
+}
+
+// User Dashboard
+function dash(a) {
+  var u = getME();
+  var A = availJobs();
+  var n = (u.approved || 0) + (u.rejected || 0);
+  var sr = n ? Math.round(100 * (u.approved || 0) / n) : 100;
+  var l = lvl(u);
+  var CATS = getCATS();
+  var S = [
+    ['briefcase', '#a78bfa', A.length, Z('অ্যাক্টিভ জব', 'Active Jobs')],
+    ['check', '#22c55e', u.approved || 0, Z('অ্যাপ্রুভড টাস্ক', 'Approved Tasks')],
+    ['wallet', '#fbbf24', '৳' + fm(u.earned), Z('মোট আয়', 'Total Earned')],
+    ['star', '#fbbf24', sr + '%', Z('সাফল্যের হার', 'Success Rate')]
+  ];
+  var cats = CATS.map(function(c) {
+    var k = A.filter(function(j) { return j.cat === c; }).length;
+    return '<a class="ct" onclick="window.CF=\'' + E(c).replace(/'/g, '') + '\';location.hash=\'#jobs\'">' + cico(c, 38) + E(c) + '<small>' + k + ' ' + Z('জব', 'Jobs') + '</small></a>';
+  }).join('');
+  var rows = A.slice(0, 5).map(function(j) {
+    return '<div class="jr"><div class="jl">' + cico(j.cat, 38, j.img) + '<div><b>' + E(j.title) + '</b><div class="mt">' + E((j.desc || '').slice(0, 60)) + '</div></div></div><div class="hc">' + ctag(j.cat) + '</div><div class="rw">৳' + fm(j.reward) + '</div><div class="hc mt">' + (j.slots - j.done) + ' ' + Z('বাকি', 'left') + '</div><a class="btn sm" href="#job/' + j.id + '">' + Z('টাস্ক করুন', 'Do Task') + ' ' + ic('arrow', 16) + '</a></div>';
+  }).join('') || '<div class="jr mt">' + Z('কোনো জব নেই', 'No jobs') + '</div>';
+
+  a.innerHTML = '<div class="dg"><div>' + hero(0)
+    + '<div class="ss">' + S.map(function(x) { return '<div class="sx"><span style="color:' + x[1] + '">' + ic(x[0], 38) + '</span><div><b>' + x[2] + '</b><span>' + x[3] + '</span></div></div>'; }).join('') + '</div>'
+    + (DB.settings.banner ? '<div class="cd" style="margin-top:16px;background:#7c3aed">' + E(DB.settings.banner) + '</div>' : '')
+    + (DB.settings.announcement ? '<div class="cd" style="margin-top:16px">📢 ' + E(DB.settings.announcement) + '</div>' : '')
+    + '<div class="sh"><h3>' + Z('জব ক্যাটাগরি', 'Job Categories') + '</h3><a href="#jobs">' + Z('সব দেখুন', 'View All') + ' →</a></div><div class="cg">' + cats + '</div>'
+    + '<div class="sh"><h3>' + Z('সর্বশেষ মাইক্রো জব', 'Latest Micro Jobs') + '</h3><a href="#jobs">' + Z('আরও দেখুন', 'View More') + ' →</a></div>'
+    + '<div class="jt"><div class="jr hd"><span>' + Z('জবের নাম', 'Job Title') + '</span><span class="hc">' + Z('ক্যাটাগরি', 'Category') + '</span><span>' + Z('রিওয়ার্ড', 'Reward') + '</span><span class="hc">' + Z('স্লট', 'Slots') + '</span><span></span></div>' + rows + '</div></div>'
+    + '<div><div class="cd"><div class="pc">' + av(u, 96) + '<div><h3>' + E(u.name) + vb(u) + '</h3><small>' + Z('লেভেল ', 'Level ') + l.n + ' ' + Z('ফ্রিল্যান্সার', 'Freelancer') + '</small></div></div><div class="row" style="margin-top:14px"><span>' + Z('লেভেল ' + (l.n + 1) + ' পর্যন্ত', 'Progress to Level ' + (l.n + 1)) + '</span><b>' + l.p + '%</b></div><div class="pbar"><i style="width:' + l.p + '%"></i></div></div>'
+    + '<div class="cd"><div class="row"><div class="pc"><span style="color:#a78bfa">' + ic('wallet', 54) + '</span><div><div class="mt" style="font-size:15px">' + Z('আমার ব্যালেন্স', 'My Balance') + '</div><div class="bal">৳' + fm(u.balance) + '</div></div></div><a class="btn g" href="#withdraw">' + Z('উইথড্র', 'Withdraw') + ' ' + ic('arrow', 16) + '</a></div></div>'
+    + '<div class="cd qa"><h3>' + Z('কুইক অ্যাকশন', 'Quick Actions') + '</h3><a href="#jobs"><span style="color:#22c55e">' + ic('search', 24) + '</span>' + Z('নতুন জব খুঁজুন', 'Find New Jobs') + ic('chev', 18) + '</a><a href="#withdraw"><span style="color:#22c55e">' + ic('withdraw', 24) + '</span>' + Z('আয় উইথড্র করুন', 'Withdraw Earnings') + ic('chev', 18) + '</a><a href="#bonus"><span style="color:#fbbf24">' + ic('crown', 24) + '</span>' + Z('আপগ্রেড ও বোনাস', 'Upgrade Account') + ic('chev', 18) + '</a><a href="#referrals"><span style="color:#38bdf8">' + ic('users', 24) + '</span>' + Z('বন্ধুকে রেফার করুন', 'Refer a Friend') + ic('chev', 18) + '</a></div>'
+    + '<div class="cd" id="hiw"><h3 style="display:flex;align-items:center;gap:10px"><span style="color:#a78bfa">' + ic('play', 30) + '</span>' + Z('কীভাবে কাজ করে?', 'How It Works?') + '</h3><div class="stp"><em>1</em>' + Z('একটি টাস্ক বেছে নিন', 'Choose a Task') + '</div><div class="stp"><em>2</em>' + Z('টাস্ক সম্পন্ন করুন', 'Complete the Task') + '</div><div class="stp"><em>3</em>' + Z('ওয়ালেটে পেমেন্ট নিন', 'Get Paid to Your Wallet') + '</div></div></div></div>';
+}
+
+// Find Jobs & Task Submission
+function jobs(a) {
+  var CATS = getCATS();
+  a.innerHTML = '<h2 class="pt">' + Z('মাইক্রো জব খুঁজুন', 'Find Micro Jobs') + '</h2>'
+    + (DB.settings.banner ? '<div class="cd" style="background:#7c3aed">' + E(DB.settings.banner) + '</div>' : '')
+    + (DB.settings.announcement ? '<div class="cd">📢 ' + E(DB.settings.announcement) + '</div>' : '')
+    + '<input id="sq" placeholder="' + Z('সার্চ...', 'Search...') + '" oninput="filterJobs()">'
+    + '<div class="row"><select id="sc" onchange="filterJobs()" style="flex:1"><option value="">' + Z('সব ক্যাটাগরি', 'All Categories') + '</option>' + CATS.map(function(c) { return '<option' + (window.CF === c ? ' selected' : '') + '>' + E(c) + '</option>'; }).join('') + '</select>'
+    + '<select id="sd" onchange="filterJobs()" style="flex:1"><option value="">📱🖥 All Devices</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select>'
+    + '<input id="sk" maxlength="3" placeholder="BD" oninput="filterJobs()" style="width:90px"></div><div id="jl"></div>';
+  window.CF = '';
+  filterJobs();
+}
+
+function filterJobs() {
+  var s = ($('#sq').value || '').toLowerCase();
+  var c = $('#sc').value;
+  var d = $('#sd').value;
+  var k = ($('#sk').value || '').toUpperCase();
+  var r = availJobs().filter(function(j) {
+    return (!s || (j.title || '').toLowerCase().indexOf(s) >= 0)
+      && (!c || j.cat === c)
+      && (!d || j.device === 'all' || j.device === d)
+      && (!k || j.country === 'all' || j.country === k);
+  });
+  $('#jl').innerHTML = r.length ? r.map(function(j) {
+    return '<a class="cd row jc" href="#job/' + j.id + '"><div class="jl">' + cico(j.cat, 40, j.img) + '<div><b>' + E(j.title) + '</b><div class="mt">' + E(j.cat) + ' • ' + E(j.device) + ' • ' + E(j.country) + ' • ' + j.done + '/' + j.slots + '</div></div></div><span class="rw">৳' + fm(j.reward) + '</span></a>';
+  }).join('') : '<div class="cd mt">' + Z('কোনো জব পাওয়া যায়নি', 'No jobs found') + '</div>';
+}
+
+function jobDetail(a, id) {
+  var ME = getME();
+  var j = DB.jobs.find(function(x) { return x.id === id; });
+  if (!j) {
+    a.innerHTML = '<div class="cd">' + Z('জব পাওয়া যায়নি', 'Job not found') + ' <a href="#jobs">←</a></div>';
+    return;
+  }
+  var sub = DB.submissions.find(function(x) { return x.jobId === id && x.uid === ME.uid; });
+  a.innerHTML = '<p><a href="#jobs" class="mt">← ' + Z('সব জব', 'All jobs') + '</a></p>'
+    + '<div class="cd"><div class="jl" style="margin-bottom:12px">' + cico(j.cat, 46, j.img) + '<div><h3 style="margin:0">' + E(j.title) + '</h3>' + ctag(j.cat) + '</div><span class="rw" style="margin-left:auto">৳' + fm(j.reward) + '</span></div>'
+    + '<p style="white-space:pre-wrap">' + E(j.desc) + '</p>'
+    + (sub
+      ? '<span class="tag ' + (sub.status === 'approved' ? 'ok' : sub.status === 'rejected' ? 'no' : 'pe') + '">' + Z('স্ট্যাটাস: ', 'Status: ') + E(sub.status) + '</span>'
+      : ((j.url || j.timer) ? '<button class="btn w" id="tb" style="margin-bottom:12px" onclick="startTask(\'' + id + '\')">' + (j.url ? Z('লিংকে যান', 'Open Link') : Z('টাস্ক শুরু করুন', 'Start Task')) + (j.timer ? ' ⏱ ' + j.timer + 's' : '') + '</button>' : '')
+        + '<label>' + Z('প্রুফ (টেক্সট / ইউজারনেম / স্ক্রিনশট লিংক)', 'Proof (text / username / screenshot link)') + '</label>'
+        + '<textarea id="pf" rows="4" maxlength="1500" placeholder="' + Z('কাজের প্রমাণ এখানে লিখুন...', 'Enter your work proof here...') + '"></textarea>'
+        + '<label class="mt">' + Z('স্ক্রিনশট ছবি (ঐচ্ছিক)', 'Screenshot image (optional)') + '</label>'
+        + '<input id="pi" type="file" accept="image/*">'
+        + '<button class="btn" id="sbtn" ' + (j.timer ? 'disabled ' : '') + 'onclick="submitProof(\'' + id + '\')">' + Z('প্রুফ সাবমিট করুন', 'Submit Proof') + '</button>');
+  window.JOB = j;
+  clearInterval(window.TM);
+}
+
+function startTask(id) {
+  var j = window.JOB;
+  if (j && /^https?:\/\//i.test(j.url || '')) window.open(j.url, '_blank', 'noopener');
+  if (!j || !j.timer) return;
+  var b = $('#tb');
+  b.disabled = true;
+  clearInterval(window.TM);
+  var left = +j.timer;
+  var tick = function() {
+    if (!b.isConnected) return clearInterval(window.TM);
+    if (left > 0) {
+      b.textContent = '⏱ ' + left-- + 's';
+      return;
+    }
+    clearInterval(window.TM);
+    b.textContent = '✔ ' + Z('সময় শেষ, প্রুফ জমা দিন', 'Done, submit proof');
+    var sb = $('#sbtn');
+    if (sb) sb.disabled = false;
+  };
+  window.TM = setInterval(tick, 1000);
+  tick();
+}
+
+function submitProof(id) {
+  var ME = getME();
+  var j = DB.jobs.find(function(x) { return x.id === id; });
+  if (!j || j.done >= j.slots) return toast(Z('এই জবের স্লট শেষ হয়ে গেছে', 'No slots left'));
+  var p = ($('#pf').value || '').trim();
+  var f = $('#pi') && $('#pi').files[0];
+
+  var finalize = function(imgData) {
+    if (!p && !imgData) return toast(Z('প্রুফ লিখুন বা স্ক্রিনশট দিন', 'Add proof text or image'));
+    j.done += 1;
+    DB.submissions.unshift({
+      id: uidGen('sub_'),
+      jobId: j.id,
+      jobTitle: j.title,
+      uid: ME.uid,
+      userName: ME.name,
+      owner: j.owner,
+      reward: +j.reward,
+      proof: p,
+      img: imgData || '',
+      status: 'pending',
+      reason: '',
+      ts: Date.now()
+    });
+    saveDB();
+    toast(Z('টাস্ক সফলভাবে জমা হয়েছে!', 'Task submitted successfully!'));
+    location.hash = '#mytasks';
+  };
+
+  if (f) {
+    var reader = new FileReader();
+    reader.onload = function(e) { finalize(e.target.result); };
+    reader.readAsDataURL(f);
+  } else {
+    finalize('');
+  }
+}
+
+// My Tasks & My Posted Jobs
+function mytasks(a) {
+  var ME = getME();
+  var subs = DB.submissions.filter(function(x) { return x.uid === ME.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('আমার টাস্ক', 'My Tasks') + '</h2>'
+    + (subs.length ? subs.map(function(x) {
+      return '<div class="cd"><div class="row"><b>' + E(x.jobTitle) + '</b><span class="tag ' + (x.status === 'approved' ? 'ok' : x.status === 'rejected' ? 'no' : 'pe') + '">' + E(x.status) + '</span></div>'
+        + '<div class="mt">৳' + fm(x.reward) + (x.reason ? ' • ' + E(x.reason) : '') + '</div>'
+        + (x.status === 'rejected' ? '<button class="btn o sm" style="margin-top:8px" onclick="disputeSub(\'' + x.id + '\')">Dispute</button>' : '')
+        + '</div>';
+    }).join('') : '<div class="cd mt">' + Z('আপনি এখনো কোনো টাস্ক জমা দেননি', 'No submitted tasks yet') + '</div>');
+}
+
+function disputeSub(id) {
+  var m = prompt(Z('রিজেক্টের বিরুদ্ধে আপনার কারণ লিখুন:', 'Enter dispute reason:'));
+  if (!m) return;
+  var s = DB.submissions.find(function(x) { return x.id === id; });
+  if (s) {
+    s.status = 'disputed';
+    s.reason = 'Dispute: ' + m;
+    saveDB();
+    toast(Z('ডিসপিউট পাঠানো হয়েছে', 'Dispute submitted'));
+    route(1);
+  }
+}
+
+function myjobs(a) {
+  var ME = getME();
+  var r = DB.jobs.filter(function(j) { return j.owner === ME.uid; });
+  a.innerHTML = '<div class="row"><h2 class="pt">' + Z('আমার জব (পোস্টকৃত)', 'My Jobs (Posted)') + '</h2><span><a class="btn sm" href="#post">' + Z('নতুন জব', 'New Job') + '</a> <a class="btn o sm" href="#review">' + Z('সাবমিশন রিভিউ', 'Review Submissions') + '</a></span></div>'
+    + (r.length ? r.map(function(j) {
+      return '<div class="cd"><div class="row"><div class="jl">' + cico(j.cat, 38, j.img) + '<div><b>' + E(j.title) + '</b><div class="mt">' + E(j.cat) + ' • ' + j.done + '/' + j.slots + ' • ' + Z('খরচ', 'cost') + ' ৳' + fm(j.cost) + '</div></div></div><span class="tag ' + (j.status === 'active' ? 'ok' : j.status === 'pending' ? 'pe' : 'no') + '">' + E(j.status) + '</span></div></div>';
+    }).join('') : '<div class="cd mt">' + Z('আপনি এখনো কোনো জব পোস্ট করেননি', 'You have not posted any job yet') + '</div>');
+}
+
+function reviewPage(a) {
+  var ME = getME();
+  var list = DB.submissions.filter(function(s) { return s.owner === ME.uid && s.status === 'pending'; });
+  a.innerHTML = '<h2 class="pt">' + Z('সাবমিশন রিভিউ', 'Review Submissions') + '</h2>'
+    + (list.length ? list.map(function(s) {
+      return '<div class="cd"><b>' + E(s.jobTitle) + '</b> <span class="rw" style="font-size:15px">৳' + fm(s.reward) + '</span>'
+        + '<div class="mt">Worker: ' + E(s.userName) + '</div>'
+        + '<p style="white-space:pre-wrap">' + E(s.proof) + '</p>'
+        + (s.img ? '<img src="' + E(s.img) + '" style="max-width:220px;border-radius:10px;display:block;margin-bottom:10px">' : '')
+        + '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">✔ Approve</button> <button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">✖ Reject</button></div>';
+    }).join('') : '<div class="cd mt">' + Z('রিভিউ করার মতো কোনো পেন্ডিং কাজ নেই', 'No pending submissions to review') + '</div>');
+}
+
+function processSub(subId, ok) {
+  var s = DB.submissions.find(function(x) { return x.id === subId; });
+  if (!s || s.status === 'approved') return;
+  var worker = DB.users.find(function(u) { return u.uid === s.uid; });
+  if (ok) {
+    s.status = 'approved';
+    if (worker) {
+      worker.balance = +(worker.balance + s.reward).toFixed(2);
+      worker.earned = +(worker.earned + s.reward).toFixed(2);
+      worker.approved = (worker.approved || 0) + 1;
+      addTx(worker.uid, 'Task Approved', s.jobTitle, s.reward);
+      addNotif(worker.uid, 'Your task "' + s.jobTitle + '" was approved (+৳' + fm(s.reward) + ')');
+
+      if (worker.refBy) {
+        var refUser = DB.users.find(function(u) { return u.refCode === worker.refBy; });
+        var refBonus = +(s.reward * ((+DB.settings.refPct || 0) / 100)).toFixed(2);
+        if (refUser && refBonus > 0) {
+          refUser.balance = +(refUser.balance + refBonus).toFixed(2);
+          refUser.earned = +(refUser.earned + refBonus).toFixed(2);
+          addTx(refUser.uid, 'Referral Commission', 'From ' + worker.name, refBonus);
+        }
+      }
+    }
+    toast(Z('টাস্ক অ্যাপ্রুভ করা হয়েছে', 'Submission approved'));
+  } else {
+    var reason = prompt(Z('রিজেক্ট করার কারণ লিখুন:', 'Reason for rejection:')) || 'Proof not valid';
+    s.status = 'rejected';
+    s.reason = reason;
+    if (worker) {
+      worker.rejected = (worker.rejected || 0) + 1;
+      addNotif(worker.uid, 'Your task "' + s.jobTitle + '" was rejected: ' + reason);
+    }
+    var job = DB.jobs.find(function(j) { return j.id === s.jobId; });
+    if (job && job.done > 0) job.done -= 1;
+    toast(Z('টাস্ক রিজেক্ট করা হয়েছে', 'Submission rejected'));
+  }
+  saveDB();
+  route(1);
+}
+
+// Post a Job
+function postJobPage(a) {
+  var CATS = getCATS();
+  a.innerHTML = '<h2 class="pt">' + Z('জব পোস্ট করুন', 'Post a Job') + '</h2>'
+    + '<div class="cd">'
+    + '<input id="pt" placeholder="' + Z('জবের টাইটেল', 'Job Title') + '">'
+    + '<textarea id="pd" rows="4" placeholder="' + Z('কাজের বিস্তারিত নির্দেশনা লিখুন', 'Detailed instructions') + '"></textarea>'
+    + '<select id="pc">' + CATS.map(function(c) { return '<option>' + E(c) + '</option>'; }).join('') + '</select>'
+    + '<select id="pv"><option value="all">All devices</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select>'
+    + '<input id="pk" placeholder="Country (BD / all)" value="all">'
+    + '<input id="purl" placeholder="' + Z('কাজের লিংক (ঐচ্ছিক, যেমন https://...)', 'Target URL (optional)') + '">'
+    + '<input id="ptm" type="number" placeholder="' + Z('টাইমার সেকেন্ড (ঐচ্ছিক, যেমন 10)', 'Timer seconds (optional)') + '">'
+    + '<input id="pr" type="number" step="0.01" placeholder="' + Z('প্রতি কাজের রিওয়ার্ড (৳)', 'Reward per task (৳)') + '" oninput="calcJobCost()">'
+    + '<input id="ps" type="number" placeholder="' + Z('কতজন ওয়ার্কার লাগবে', 'Number of workers') + '" oninput="calcJobCost()">'
+    + '<div id="pcost" class="bal" style="font-size:18px;margin-bottom:10px"></div>'
+    + '<button class="btn" onclick="createJob()">' + Z('জব পোস্ট করুন', 'Post Job') + '</button>'
+    + '</div>';
+}
+
+function calcJobCost() {
+  var c = (+$('#pr').value || 0) * (+$('#ps').value || 0) * (1 + (+DB.settings.commissionPct || 0) / 100);
+  $('#pcost').textContent = Z('মোট খরচ (ফি সহ)', 'Total cost (inc. fee)') + ': ৳' + c.toFixed(2);
+}
+
+function createJob() {
+  var ME = getME();
+  var title = ($('#pt').value || '').trim();
+  var desc = ($('#pd').value || '').trim();
+  var reward = +$('#pr').value || 0;
+  var slots = Math.floor(+$('#ps').value || 0);
+  if (!title || !desc) return toast(Z('টাইটেল ও নির্দেশনা দিন', 'Enter title and instructions'));
+  if (reward <= 0 || slots <= 0) return toast(Z('সঠিক রিওয়ার্ড ও ওয়ার্কার সংখ্যা দিন', 'Enter valid reward and slots'));
+  var cost = +(reward * slots * (1 + (+DB.settings.commissionPct || 0) / 100)).toFixed(2);
+  if (ME.balance < cost) return toast(Z('পর্যাপ্ত ব্যালেন্স নেই! আগে ডিপোজিট করুন।', 'Insufficient balance! Please deposit first.'));
+
+  ME.balance = +(ME.balance - cost).toFixed(2);
+  addTx(ME.uid, 'Job Posted', title, -cost);
+  DB.jobs.unshift({
+    id: uidGen('j_'),
+    owner: ME.uid,
+    title: title,
+    desc: desc,
+    cat: $('#pc').value,
+    device: $('#pv').value,
+    country: ($('#pk').value || 'all').toUpperCase() === 'ALL' ? 'all' : $('#pk').value.toUpperCase(),
+    reward: reward,
+    slots: slots,
+    done: 0,
+    cost: cost,
+    url: ($('#purl').value || '').trim(),
+    timer: Math.max(0, Math.floor(+$('#ptm').value || 0)),
+    status: 'pending',
+    ts: Date.now()
+  });
+  saveDB();
+  toast(Z('জব পোস্ট হয়েছে! অ্যাডমিন অনুমোদনের পর লাইভ হবে।', 'Job posted! Pending admin approval.'));
+  location.hash = '#myjobs';
+}
+
+// Wallet, Deposit & Withdraw
+function wallet(a) {
+  var u = getME();
+  var txs = DB.transactions.filter(function(x) { return x.uid === u.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('আয় ও ওয়ালেট', 'Earnings & Wallet') + '</h2>'
+    + '<div class="cd"><div class="row"><div><div class="mt">' + Z('বর্তমান ব্যালেন্স', 'Available Balance') + '</div><div class="bal">৳' + fm(u.balance) + '</div><div class="mt">' + Z('মোট আয়', 'Total Earned') + ': ৳' + fm(u.earned) + '</div></div>'
+    + '<div><a class="btn" href="#deposit">' + Z('ডিপোজিট', 'Deposit') + '</a> <a class="btn g" href="#withdraw">' + Z('উইথড্র', 'Withdraw') + '</a></div></div></div>'
+    + '<div class="cd"><h3>' + Z('ট্রানজাকশন হিস্ট্রি', 'Transaction History') + '</h3>'
+    + (txs.length ? txs.slice(0, 50).map(function(x) {
+      return '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span><b>' + E(x.type) + '</b> <span class="mt">' + E(x.note) + '</span></span><b style="color:' + (x.amount < 0 ? '#f87171' : '#4ade80') + '">' + (x.amount > 0 ? '+' : '') + '৳' + fm(x.amount) + '</b></div>';
+    }).join('') : '<div class="mt">—</div>')
+    + '</div>';
+}
+
+function deposit(a) {
+  var u = getME();
+  var ST = DB.settings;
+  var methods = [
+    ['bKash', ST.depBkash],
+    ['Nagad', ST.depNagad],
+    ['Rocket', ST.depRocket]
+  ].filter(function(m) { return String(m[1] || '').trim(); });
+
+  var cards = methods.map(function(m) {
+    return '<div class="dpc"><b>' + m[0] + ' <small class="mt">Send Money</small></b><div class="dpn">' + E(m[1]) + '</div><div class="chips"><button class="btn sm" onclick="copyTxt(\'' + E(m[1]) + '\');document.getElementById(\'dm\').value=\'' + m[0] + '\'">📋 ' + Z('নম্বর কপি', 'Copy Number') + '</button></div></div>';
+  }).join('');
+
+  var myDeps = DB.deposits.filter(function(d) { return d.uid === u.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('ডিপোজিট', 'Deposit') + '</h2>'
+    + '<div class="cd"><h3>1. ' + Z('এই নম্বরে Send Money করুন', 'Send Money To') + '</h3>' + (cards || '<div class="mt">No number set</div>')
+    + (ST.depositInfo ? '<div class="mt" style="margin-top:8px">' + E(ST.depositInfo) + '</div>' : '') + '</div>'
+    + '<div class="cd"><h3>2. ' + Z('ডিপোজিট তথ্য জমা দিন', 'Submit Deposit Details') + '</h3>'
+    + '<select id="dm"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>'
+    + '<input id="dt" placeholder="Transaction ID (TrxID)" maxlength="20">'
+    + '<input id="da" type="number" min="10" placeholder="' + Z('পরিমাণ (৳)', 'Amount (৳)') + '">'
+    + '<div class="chips">' + [50, 100, 200, 500, 1000].map(function(n) { return '<button type="button" onclick="document.getElementById(\'da\').value=' + n + '">৳' + n + '</button>'; }).join('') + '</div>'
+    + '<button class="btn w" onclick="submitDeposit()">' + Z('ডিপোজিট সাবমিট করুন', 'Submit Deposit') + '</button></div>'
+    + '<div class="cd"><h3>' + Z('আমার ডিপোজিট হিস্ট্রি', 'My Deposits') + '</h3>'
+    + (myDeps.length ? myDeps.map(function(x) {
+      return '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span><b>৳' + fm(x.amount) + '</b> ' + E(x.method) + ' <span class="mt">(' + E(x.trx) + ')</span></span><span class="tag ' + (x.status === 'approved' ? 'ok' : x.status === 'rejected' ? 'no' : 'pe') + '">' + E(x.status) + '</span></div>';
+    }).join('') : '<div class="mt">—</div>') + '</div>';
+}
+
+function submitDeposit() {
+  var u = getME();
+  var trx = ($('#dt').value || '').trim().toUpperCase();
+  var amt = +$('#da').value || 0;
+  if (trx.length < 5) return toast(Z('সঠিক TrxID দিন', 'Enter valid TrxID'));
+  if (amt < 10) return toast(Z('সর্বনিম্ন ১০ টাকা ডিপোজিট করুন', 'Minimum deposit ৳10'));
+  if (DB.deposits.some(function(d) { return d.trx === trx; })) {
+    return toast(Z('এই TrxID আগেই জমা দেওয়া হয়েছে', 'TrxID already submitted'));
+  }
+  DB.deposits.unshift({
+    id: uidGen('dep_'),
+    uid: u.uid,
+    userName: u.name,
+    method: $('#dm').value,
+    trx: trx,
+    amount: amt,
+    status: 'pending',
+    ts: Date.now()
+  });
+  saveDB();
+  toast(Z('ডিপোজিট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন অনুমোদনের পর ব্যালেন্স যোগ হবে।', 'Deposit submitted! Pending admin approval.'));
+  route(1);
+}
+
+function withdraw(a) {
+  var u = getME();
+  var ST = DB.settings;
+  var vip = u.vip && u.vipUntil && new Date(u.vipUntil) > new Date();
+  var fee = vip ? +ST.vipFeePct : +ST.feePct;
+  var myWds = DB.withdraws.filter(function(w) { return w.uid === u.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('উইথড্র', 'Withdraw') + '</h2>'
+    + '<div class="cd"><div class="mt">' + Z('বর্তমান ব্যালেন্স', 'Available Balance') + '</div><div class="bal">৳' + fm(u.balance) + '</div>'
+    + '<div class="mt" style="margin-bottom:10px">' + Z('মিনিমাম উইথড্র', 'Minimum') + ' ৳' + ST.minWithdraw + ' • ' + Z('চার্জ', 'Fee') + ' ' + fee + '%</div>'
+    + '<select id="wm"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Binance</option></select>'
+    + '<input id="wa" placeholder="' + Z('রিসিভ নম্বর বা Binance ID', 'Account Number / Address') + '" value="' + E(u.phone || '') + '">'
+    + '<input id="wn" type="number" placeholder="' + Z('টাকার পরিমাণ (৳)', 'Amount (৳)') + '">'
+    + '<button class="btn g" onclick="submitWithdraw()">' + Z('উইথড্র রিকোয়েস্ট পাঠান', 'Request Withdraw') + '</button></div>'
+    + '<div class="cd"><h3>' + Z('উইথড্র হিস্ট্রি', 'Withdraw History') + '</h3>'
+    + (myWds.length ? myWds.map(function(x) {
+      return '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span><b>৳' + fm(x.amount) + '</b> ' + E(x.method) + ' <span class="mt">(' + E(x.account) + ')</span></span><span class="tag ' + (x.status === 'paid' ? 'ok' : x.status === 'rejected' ? 'no' : 'pe') + '">' + E(x.status) + '</span></div>';
+    }).join('') : '<div class="mt">—</div>') + '</div>';
+}
+
+function submitWithdraw() {
+  var u = getME();
+  var ST = DB.settings;
+  var acc = ($('#wa').value || '').trim();
+  var amt = +$('#wn').value || 0;
+  var vip = u.vip && u.vipUntil && new Date(u.vipUntil) > new Date();
+  var feePct = vip ? +ST.vipFeePct : +ST.feePct;
+
+  if (!acc) return toast(Z('রিসিভ নম্বর দিন', 'Enter account number'));
+  if (amt < +ST.minWithdraw) return toast(Z('মিনিমাম উইথড্র ৳' + ST.minWithdraw, 'Minimum withdraw ৳' + ST.minWithdraw));
+  if (u.balance < amt) return toast(Z('পর্যাপ্ত ব্যালেন্স নেই', 'Insufficient balance'));
+
+  var net = +(amt * (1 - feePct / 100)).toFixed(2);
+  u.balance = +(u.balance - amt).toFixed(2);
+  addTx(u.uid, 'Withdraw Request', $('#wm').value + ' (' + acc + ')', -amt);
+  DB.withdraws.unshift({
+    id: uidGen('wd_'),
+    uid: u.uid,
+    userName: u.name,
+    method: $('#wm').value,
+    account: acc,
+    amount: amt,
+    netAmount: net,
+    status: 'pending',
+    ts: Date.now()
+  });
+  saveDB();
+  toast(Z('উইথড্র রিকোয়েস্ট সফল হয়েছে!', 'Withdraw request submitted!'));
+  route(1);
+}
+
+// Lucky Spin, Bonus, VIP, Leaderboard, Referrals
+var WH = { rot: 0, busy: false }, WCOL = ['#7c3aed', '#db2777', '#f59e0b', '#10b981', '#0ea5e9', '#ef4444', '#8b5cf6', '#14b8a6'];
+function getPrizes() {
+  var p = String(DB.settings.spinPrizes || '0,0.5,1,2,5').split(',').map(Number).filter(function(x) { return x >= 0; });
+  return p.length > 1 ? p : [0, 1, 2, 5];
+}
+function wheelSvg(P) {
+  var n = P.length, sg = 360 / n;
+  var pt = function(t, r) { t = t * Math.PI / 180; return (r * Math.sin(t)).toFixed(2) + ' ' + (-r * Math.cos(t)).toFixed(2); };
+  var o = '';
+  P.forEach(function(v, i) {
+    var a0 = i * sg, a1 = a0 + sg, m = a0 + sg / 2;
+    o += '<path d="M0 0 L' + pt(a0, 98) + ' A98 98 0 0 1 ' + pt(a1, 98) + ' Z" fill="' + WCOL[i % WCOL.length] + '" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><text transform="rotate(' + m + ') translate(0,-66)" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">' + (v ? '৳' + v : '😅') + '</text>';
+  });
+  return '<svg viewBox="-100 -100 200 200" width="100%" height="100%">' + o + '<circle r="16" fill="#1d1752" stroke="#fff" stroke-width="3"/></svg>';
+}
+
+function spinPage(a) {
+  var u = getME();
+  var P = getPrizes();
+  var today = new Date().toISOString().slice(0, 10);
+  var done = u.lastSpin === today;
+  a.innerHTML = '<h2 class="pt">🎡 ' + Z('লাকি স্পিন', 'Lucky Spin') + '</h2>'
+    + '<div class="cd" style="text-align:center"><div class="wwrap"><div class="wptr"></div><div id="wh">' + wheelSvg(P) + '</div></div>'
+    + '<div id="wres" class="wres">' + (done ? Z('আজকের স্পিন শেষ। কাল আবার আসুন!', 'Done for today. Come back tomorrow!') : Z('স্পিন চাপুন, প্রতিদিন একবার', 'Spin once every day')) + '</div>'
+    + '<button class="btn w" id="wbtn" onclick="spinRun()"' + (done ? ' disabled' : '') + '>🎡 ' + Z('স্পিন করুন', 'Spin Now') + '</button>'
+    + '<p class="mt">' + Z('পুরস্কার: ', 'Prizes: ') + P.map(function(v) { return v ? '৳' + v : '—'; }).join(' • ') + '</p></div>';
+  WH.rot = 0; WH.busy = false;
+}
+
+function spinRun() {
+  var u = getME();
+  var today = new Date().toISOString().slice(0, 10);
+  if (WH.busy || u.lastSpin === today) return;
+  if (!(+DB.settings.spinOn)) return toast(Z('স্পিন এখন বন্ধ আছে', 'Spin is currently disabled'));
+
+  var P = getPrizes();
+  var idx = Math.floor(Math.random() * P.length);
+  var prize = P[idx];
+  var sg = 360 / P.length;
+  var c = (idx + 0.5) * sg;
+
+  WH.busy = true;
+  var btn = $('#wbtn'), res = $('#wres');
+  btn.disabled = true;
+  btn.textContent = '🎡 ...';
+  WH.rot = WH.rot - (WH.rot % 360) + 360 * 6 + 360 - c;
+  $('#wh').style.transform = 'rotate(' + WH.rot + 'deg)';
+  res.textContent = Z('ঘুরছে...', 'Spinning...');
+
+  setTimeout(function() {
+    u.lastSpin = today;
+    if (prize > 0) {
+      u.balance = +(u.balance + prize).toFixed(2);
+      u.earned = +(u.earned + prize).toFixed(2);
+      addTx(u.uid, 'Lucky Spin', 'Daily wheel reward', prize);
+    }
+    saveDB();
+    WH.busy = false;
+    if ($('#wres')) {
+      $('#wres').innerHTML = prize > 0 ? '🎉 ' + Z('আপনি জিতেছেন', 'You won') + ' <b>৳' + prize + '</b>' : '😅 ' + Z('এবার কিছু পাননি, কাল আবার চেষ্টা করুন', 'No prize this time');
+      btn.textContent = '✔ ' + Z('আজকের স্পিন শেষ', 'Done for today');
+    }
+    hdr();
+  }, 4600);
+}
+
+function bonusPage(a) {
+  var u = getME();
+  var ST = DB.settings;
+  var vip = u.vip && u.vipUntil && new Date(u.vipUntil) > new Date();
+  var B = [
+    [u.approved >= 1, '🥉 First task'],
+    [u.approved >= 10, '🥈 10 tasks'],
+    [u.approved >= 50, '🥇 50 tasks'],
+    [u.approved >= 100, '🏆 100 tasks'],
+    [u.streak >= 7, '🔥 7-day streak'],
+    [u.verified, '✔️ Verified'],
+    [vip, '👑 VIP']
+  ].filter(function(x) { return x[0]; }).map(function(x) { return '<span class="tag">' + x[1] + '</span> '; }).join('') || '—';
+
+  a.innerHTML = '<h2 class="pt">' + Z('আপগ্রেড ও বোনাস', 'Upgrade & Bonus') + '</h2>'
+    + '<div class="cd"><div class="row"><button class="btn" onclick="doCheckin()">📅 ' + Z('ডেইলি চেক-ইন (+৳' + ST.dailyBonus + ')', 'Daily Check-in (+৳' + ST.dailyBonus + ')') + '</button><a class="btn y" href="#spin">🎡 ' + Z('লাকি স্পিন', 'Lucky Spin') + '</a></div><div class="mt" style="margin-top:8px">Current Streak: <b>' + (u.streak || 0) + ' days</b></div></div>'
+    + '<div class="cd"><b>' + Z('প্রোমো কোড ব্যবহার করুন (টেস্ট কোড: EARN50)', 'Redeem Promo Code (Test: EARN50)') + '</b><input id="pcd" placeholder="CODE"><button class="btn" onclick="redeemPromo()">' + Z('রিডিম করুন', 'Redeem') + '</button></div>'
+    + '<div class="cd"><b>👑 VIP Membership</b> ' + (vip ? '<span class="tag ok">Active until ' + E(u.vipUntil.slice(0, 10)) + '</span>' : '') + '<div class="mt">৳' + E(ST.vipPrice) + ' / 30 days • Withdraw fee ' + E(ST.vipFeePct) + '%</div><button class="btn" style="margin-top:8px" onclick="buyVip()">' + Z('VIP আপগ্রেড করুন', 'Upgrade to VIP') + '</button></div>'
+    + '<div class="cd"><b>' + Z('আপনার ব্যাজসমূহ', 'Your Badges') + '</b><br><div style="margin-top:8px">' + B + '</div></div>';
+}
+
+function doCheckin() {
+  var u = getME();
+  var today = new Date().toISOString().slice(0, 10);
+  if (u.lastCheckin === today) return toast(Z('আজকের চেক-ইন আগেই নিয়েছেন!', 'Already checked in today!'));
+  var bonus = +DB.settings.dailyBonus || 1;
+  u.lastCheckin = today;
+  u.streak = (u.streak || 0) + 1;
+  u.balance = +(u.balance + bonus).toFixed(2);
+  u.earned = +(u.earned + bonus).toFixed(2);
+  addTx(u.uid, 'Daily Check-in', 'Day ' + u.streak + ' bonus', bonus);
+  saveDB();
+  toast('🎉 +৳' + bonus + ' ' + Z('চেক-ইন বোনাস যোগ হয়েছে!', 'Check-in bonus added!'));
+  route(1);
+}
+
+function redeemPromo() {
+  var u = getME();
+  var code = ($('#pcd').value || '').trim().toUpperCase();
+  if (!code) return toast(Z('প্রোমো কোড লিখুন', 'Enter promo code'));
+  var p = DB.promos.find(function(x) { return x.code === code; });
+  if (!p) return toast(Z('ভুল প্রোমো কোড', 'Invalid promo code'));
+  if (p.usedBy.indexOf(u.uid) >= 0) return toast(Z('আপনি এই কোড আগেই ব্যবহার করেছেন', 'Promo already used'));
+  if (p.usedBy.length >= p.limit) return toast(Z('এই কোডের লিমিট শেষ', 'Promo limit reached'));
+
+  p.usedBy.push(u.uid);
+  u.balance = +(u.balance + p.amount).toFixed(2);
+  u.earned = +(u.earned + p.amount).toFixed(2);
+  addTx(u.uid, 'Promo Code', code, p.amount);
+  saveDB();
+  toast('🎉 +৳' + p.amount + ' ' + Z('বোনাস যোগ হয়েছে!', 'Promo bonus added!'));
+  route(1);
+}
+
+function buyVip() {
+  var u = getME();
+  var price = +DB.settings.vipPrice || 199;
+  if (u.balance < price) return toast(Z('পর্যাপ্ত ব্যালেন্স নেই! আগে ডিপোজিট করুন।', 'Insufficient balance!'));
+  u.balance = +(u.balance - price).toFixed(2);
+  u.vip = true;
+  u.vipUntil = new Date(Date.now() + 30 * 86400000).toISOString();
+  addTx(u.uid, 'VIP Upgrade', '30 Days VIP Membership', -price);
+  saveDB();
+  toast('👑 ' + Z('অভিনন্দন! আপনার অ্যাকাউন্ট এখন VIP', 'Congratulations! You are now VIP'));
+  route(1);
+}
+
+function lboard(a) {
+  var top = DB.users.slice().sort(function(x, y) { return (y.earned || 0) - (x.earned || 0); }).slice(0, 15);
+  var M = ['🥇', '🥈', '🥉'];
+  a.innerHTML = '<h2 class="pt">' + Z('লিডারবোর্ড', 'Leaderboard') + '</h2><div class="cd">'
+    + top.map(function(x, i) {
+      return '<div class="row" style="padding:10px 0;border-top:' + (i ? '1px solid var(--bd)' : '0') + '"><span style="font-weight:600">' + (M[i] || (i + 1) + '.') + ' ' + E(x.name) + vb(x) + '</span><b class="rw">৳' + fm(x.earned) + '</b></div>';
+    }).join('') + '</div>';
+}
+
+function referrals(a) {
+  var u = getME();
+  var lk = location.origin + location.pathname + '?ref=' + E(u.refCode);
+  var myRefs = DB.users.filter(function(x) { return x.refBy === u.refCode; });
+  a.innerHTML = '<h2 class="pt">' + Z('রেফারেল', 'Referrals') + '</h2>'
+    + '<div class="cd" style="background:linear-gradient(160deg,#3b0f8c,#15103a)"><div style="color:#fbbf24">' + ic('gift', 48) + '</div><h3 style="font-size:22px">Refer &amp; Earn</h3>'
+    + '<p>' + Z('আপনার বন্ধু যতবার টাস্ক অ্যাপ্রুভ করাবে, প্রতিবার আপনি পাবেন ', 'Earn ') + '<b class="yl">' + (DB.settings.refPct || 0) + '%</b>' + Z(' লাইফটাইম কমিশন।', ' lifetime commission on every approved task your friends complete.') + '</p>'
+    + '<div class="mt">' + Z('আপনার রেফার কোড', 'Your referral code') + '</div>'
+    + '<div class="bal">' + E(u.refCode) + ' <button class="btn sm o" onclick="copyTxt(\'' + E(u.refCode) + '\')">📋</button></div>'
+    + '<input id="rl" readonly value="' + lk + '">'
+    + '<button class="btn y" onclick="copyTxt(document.getElementById(\'rl\').value)">' + Z('রেফার লিংক কপি করুন', 'Copy Referral Link') + '</button></div>'
+    + '<div class="cd"><h3>' + Z('আপনার রেফারকৃত ইউজার (' + myRefs.length + ')', 'Referred Users (' + myRefs.length + ')') + '</h3>'
+    + (myRefs.length ? myRefs.map(function(r) { return '<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span>' + E(r.name) + '</span><span class="mt">Earned ৳' + fm(r.earned) + '</span></div>'; }).join('') : '<div class="mt">—</div>') + '</div>';
+}
+
+// Profile, Settings, Support & Notifications
+function profile(a) {
+  var u = getME();
+  var l = lvl(u), done = u.approved || 0, n = done + (u.rejected || 0), sr = n ? Math.round(100 * done / n) : 100;
+  var vip = u.vip && u.vipUntil && new Date(u.vipUntil) > new Date();
+  var since = new Date(u.createdAt || Date.now()).toLocaleDateString(L === 'bn' ? 'bn-BD' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  var myRefs = DB.users.filter(function(x) { return x.refBy === u.refCode; }).length;
+  var totalWd = DB.withdraws.filter(function(w) { return w.uid === u.uid && w.status === 'paid'; }).reduce(function(s, w) { return s + w.amount; }, 0);
+  var C = [[!!u.name, Z('নাম', 'Name')], [!!u.email, Z('ইমেইল', 'Email')], [!!u.phone, Z('ফোন নম্বর', 'Phone')], [!!u.skills, Z('স্কিল', 'Skills')], [!!u.about, Z('নিজের সম্পর্কে', 'About me')]];
+  var pc = Math.round(100 * C.filter(function(x) { return x[0]; }).length / C.length);
+  var bar = function(p) { return '<div class="pfbar"><i style="width:' + p + '%"></i></div>'; };
+  var row = function(k, v) { return '<div class="pfr"><span class="mt">' + k + '</span><div>' + v + '</div></div>'; };
+  var S = [
+    ['wallet', '৳' + fm(u.balance), Z('ব্যালেন্স', 'Available balance')],
+    ['trophy', '৳' + fm(u.earned), Z('মোট আয়', 'Total earned')],
+    ['check', done, Z('সম্পন্ন কাজ', 'Completed tasks')],
+    ['users', myRefs, Z('মোট রেফার', 'Total referrals')]
+  ];
+  var B = [[true, '✉️', 'Active Member'], [u.verified, '✔️', 'Verified'], [done >= 1, '🚀', 'First Task'], [done >= 50, '⭐', 'Task Expert'], [vip, '👑', 'VIP']].filter(function(x) { return x[0]; });
+
+  a.innerHTML = '<div class="row"><h2 class="pt">' + Z('আমার প্রোফাইল', 'My Profile') + '</h2><a class="btn sm" href="#settings">✏️ ' + Z('এডিট', 'Edit Profile') + '</a></div>'
+    + '<div class="pfh"><div class="pfa">' + av(u, 110) + '</div><div class="pfi"><h2>' + E(u.name) + vb(u) + '</h2><div>' + E(u.email) + '</div><div>📅 ' + Z('সদস্য', 'Member since') + ': ' + since + '</div><span class="tag">Level ' + l.n + ' Freelancer</span></div><div class="pfl"><span>👑</span><b>Level ' + l.n + '</b></div><div class="pfc"><div class="row"><b>' + Z('প্রোফাইল সম্পূর্ণ', 'Profile completion') + '</b><b>' + pc + '%</b></div>' + bar(pc) + C.map(function(x) { return '<div>' + (x[0] ? '✅' : '⚪') + ' ' + x[1] + '</div>'; }).join('') + '</div></div>'
+    + '<div class="pfs">' + S.map(function(x) { return '<div class="cd">' + ic(x[0], 34) + '<div><b>' + x[1] + '</b><small class="mt">' + x[2] + '</small></div></div>'; }).join('') + '</div>'
+    + '<div class="pfg"><div class="cd"><h3>👤 ' + Z('ব্যক্তিগত তথ্য', 'Personal Information') + '</h3>' + row(Z('পুরো নাম', 'Full name'), E(u.name)) + row(Z('ইমেইল', 'Email'), E(u.email)) + row(Z('ফোন', 'Phone'), E(u.phone || '—')) + row(Z('দেশ', 'Country'), u.country === 'BD' ? '🇧🇩 Bangladesh' : E(u.country)) + row(Z('স্কিল', 'Skills'), String(u.skills || '').split(',').filter(Boolean).map(function(x) { return '<span class="tag">' + E(x.trim()) + '</span> '; }).join('') || '—') + row(Z('আমার সম্পর্কে', 'About me'), E(u.about || '—')) + '</div>'
+    + '<div><div class="cd"><h3>📊 ' + Z('লেভেল ও অগ্রগতি', 'Level & Progress') + '</h3><div class="row"><b>Level ' + l.n + ' Freelancer</b><b>' + l.p + '%</b></div>' + bar(l.p) + '<div class="mt">' + (done % 20) + ' / 20 ' + Z('কাজ করলে লেভেল ', 'tasks to Level ') + (l.n + 1) + '</div></div>'
+    + '<div class="cd"><h3>🧾 ' + Z('অ্যাকাউন্ট সামারি', 'Account Summary') + '</h3>' + row(Z('সম্পন্ন কাজ', 'Tasks completed'), done) + row(Z('সাফল্যের হার', 'Success rate'), sr + '%') + row(Z('মোট উইথড্র', 'Total withdrawn'), '৳' + fm(totalWd)) + '</div>'
+    + '<div class="cd"><h3>🏅 ' + Z('ব্যাজ ও অর্জন', 'Badges') + '</h3><div class="pfb">' + B.map(function(x) { return '<div><i>' + x[1] + '</i>' + x[2] + '</div>'; }).join('') + '</div></div></div></div>';
+}
+
+function profSettings(a) {
+  var u = getME();
+  a.innerHTML = '<h2 class="pt">' + Z('সেটিংস', 'Settings') + '</h2>'
+    + '<div class="cd"><input id="un" placeholder="Name" value="' + E(u.name) + '">'
+    + '<input id="uc" maxlength="2" placeholder="Country (BD)" value="' + E(u.country) + '">'
+    + '<input id="us" placeholder="Skills (comma separated)" value="' + E(u.skills) + '">'
+    + '<input id="uph" type="tel" placeholder="' + Z('ফোন নম্বর', 'Phone') + '" value="' + E(u.phone || '') + '">'
+    + '<textarea id="uab" rows="3" maxlength="300" placeholder="' + Z('নিজের সম্পর্কে', 'About me') + '">' + E(u.about || '') + '</textarea>'
+    + '<button class="btn" onclick="saveProfile()">' + Z('সেভ করুন', 'Save Changes') + '</button> '
+    + '<button class="btn r" onclick="logoutUser()">' + ic('out', 18) + ' ' + Z('লগআউট', 'Logout') + '</button></div>';
+}
+
+function saveProfile() {
+  var u = getME();
+  u.name = ($('#un').value || '').trim() || u.name;
+  u.country = ($('#uc').value || 'BD').toUpperCase();
+  u.skills = $('#us').value || '';
+  u.phone = ($('#uph').value || '').trim();
+  u.about = $('#uab').value || '';
+  saveDB();
+  toast(Z('প্রোফাইল আপডেট হয়েছে!', 'Profile updated!'));
+  location.hash = '#profile';
+}
+
+function support(a) {
+  var u = getME();
+  var msgs = DB.chats.filter(function(c) { return c.uid === u.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('সাপোর্ট মেসেজ', 'Support Messages') + '</h2>'
+    + '<div class="cd"><div id="cm" style="max-height:55vh;overflow:auto;margin:8px 0">'
+    + (msgs.length ? msgs.map(function(x) {
+      return '<div style="text-align:' + (x.from === 'user' ? 'right' : 'left') + ';margin-bottom:8px"><span class="bub ' + (x.from === 'user' ? '' : 'ad') + '">' + E(x.text) + '</span></div>';
+    }).join('') : '<div class="mt">' + Z('অ্যাডমিনকে মেসেজ পাঠান...', 'Send a message to admin...') + '</div>')
+    + '</div><input id="ct" maxlength="400" placeholder="' + Z('আপনার প্রশ্ন লিখুন...', 'Type your message...') + '" onkeydown="if(event.key===\'Enter\')sendChat()"><button class="btn" onclick="sendChat()">' + Z('পাঠান', 'Send') + '</button></div>';
+}
+
+function sendChat() {
+  var u = getME();
+  var v = ($('#ct').value || '').trim();
+  if (!v) return;
+  DB.chats.push({
+    id: uidGen('c_'),
+    uid: u.uid,
+    userName: u.name,
+    from: 'user',
+    text: v,
+    ts: Date.now()
+  });
+  saveDB();
+  route(1);
+}
+
+function notifsPage(a) {
+  var u = getME();
+  localStorage.setItem('ee_nseen_' + u.uid, Date.now());
+  hdr();
+  var list = DB.notifications.filter(function(n) { return n.uid === u.uid; });
+  a.innerHTML = '<h2 class="pt">' + Z('নোটিফিকেশন', 'Notifications') + '</h2><div class="cd">'
+    + (list.length ? list.map(function(x) { return '<div style="padding:8px 0;border-top:1px solid var(--bd)">• ' + E(x.text) + '</div>'; }).join('') : '—') + '</div>';
+}
+
+// ============================================================================
+// ADMIN PANEL (Matches User Panel Design, Triggered by 4 Taps on Login Email)
+// ============================================================================
+function adminPanel(a) {
+  var tabs = [
+    ['overview', Z('ওভারভিউ', 'Overview')],
+    ['jobs', Z('জবসমূহ', 'Jobs') + ' (' + DB.jobs.length + ')'],
+    ['subs', Z('সাবমিশন', 'Submissions') + ' (' + DB.submissions.length + ')'],
+    ['deposits', Z('ডিপোজিট', 'Deposits') + ' (' + DB.deposits.length + ')'],
+    ['withdraws', Z('উইথড্র', 'Withdraws') + ' (' + DB.withdraws.length + ')'],
+    ['users', Z('ইউজার', 'Users') + ' (' + DB.users.length + ')'],
+    ['support', Z('চ্যাট', 'Support')],
+    ['promos', Z('প্রোমো', 'Promos')],
+    ['settings', Z('সেটিংস', 'Settings')]
+  ];
+
+  var navHtml = '<div class="row" style="margin-bottom:10px"><h2 class="pt" style="margin:0">🛡️ Earn Express ' + Z('অ্যাডমিন প্যানেল', 'Admin Panel') + '</h2><button class="btn r sm" onclick="logoutAdmin()">' + Z('লগআউট', 'Exit Admin') + '</button></div>'
+    + '<div class="ad-tabs">' + tabs.map(function(t) {
+      return '<button class="' + (ADMIN_TAB === t[0] ? 'on' : '') + '" onclick="ADMIN_TAB=\'' + t[0] + '\';route(1)">' + t[1] + '</button>';
+    }).join('') + '</div>';
+
+  if (ADMIN_TAB === 'overview') {
+    var totBal = DB.users.reduce(function(s, u) { return s + (u.balance || 0); }, 0);
+    var totDep = DB.deposits.filter(function(d) { return d.status === 'approved'; }).reduce(function(s, d) { return s + d.amount; }, 0);
+    var totWd = DB.withdraws.filter(function(w) { return w.status === 'paid'; }).reduce(function(s, w) { return s + w.amount; }, 0);
+    var pJobs = DB.jobs.filter(function(j) { return j.status === 'pending'; }).length;
+    var pSubs = DB.submissions.filter(function(s) { return s.status === 'pending' || s.status === 'disputed'; }).length;
+    var pDeps = DB.deposits.filter(function(d) { return d.status === 'pending'; }).length;
+    var pWds = DB.withdraws.filter(function(w) { return w.status === 'pending'; }).length;
+
+    a.innerHTML = navHtml
+      + '<div class="pfs" style="margin-bottom:16px">'
+      + '<div class="cd">' + ic('users', 34) + '<div><b>' + DB.users.length + '</b><small class="mt">' + Z('মোট ইউজার', 'Total Users') + '</small></div></div>'
+      + '<div class="cd">' + ic('briefcase', 34) + '<div><b>' + DB.jobs.length + ' (' + pJobs + ' pending)</b><small class="mt">' + Z('মোট জব', 'Total Jobs') + '</small></div></div>'
+      + '<div class="cd">' + ic('wallet', 34) + '<div><b>৳' + fm(totBal) + '</b><small class="mt">' + Z('ইউজারদের ব্যালেন্স', 'Users Balance') + '</small></div></div>'
+      + '<div class="cd">' + ic('trophy', 34) + '<div><b>৳' + fm(totDep) + ' / ৳' + fm(totWd) + '</b><small class="mt">' + Z('ডিপোজিট / পেইড উইথড্র', 'Deposit / Paid WD') + '</small></div></div>'
+      + '</div>'
+      + '<div class="cd"><h3>' + Z('পেন্ডিং অ্যাকশন সামারি', 'Pending Actions') + '</h3>'
+      + '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>' + Z('অপেক্ষমান জব অনুমোদন', 'Pending Jobs') + '</span><button class="btn sm" onclick="ADMIN_TAB=\'jobs\';route(1)">' + pJobs + ' View</button></div>'
+      + '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>' + Z('অপেক্ষমান টাস্ক সাবমিশন', 'Pending Submissions') + '</span><button class="btn sm" onclick="ADMIN_TAB=\'subs\';route(1)">' + pSubs + ' View</button></div>'
+      + '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>' + Z('অপেক্ষমান ডিপোজিট রিকোয়েস্ট', 'Pending Deposits') + '</span><button class="btn sm" onclick="ADMIN_TAB=\'deposits\';route(1)">' + pDeps + ' View</button></div>'
+      + '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>' + Z('অপেক্ষমান উইথড্র রিকোয়েস্ট', 'Pending Withdraws') + '</span><button class="btn sm" onclick="ADMIN_TAB=\'withdraws\';route(1)">' + pWds + ' View</button></div>'
+      + '</div>';
+  }
+
+  else if (ADMIN_TAB === 'jobs') {
+    var CATS = getCATS();
+    a.innerHTML = navHtml
+      + '<div class="cd"><h3>+ ' + Z('নতুন অফিশিয়াল জব তৈরি করুন', 'Create Official Admin Job') + '</h3>'
+      + '<input id="aj_t" placeholder="Job Title">'
+      + '<textarea id="aj_d" rows="3" placeholder="Instructions"></textarea>'
+      + '<div class="row"><select id="aj_c" style="flex:1">' + CATS.map(function(c) { return '<option>' + E(c) + '</option>'; }).join('') + '</select>'
+      + '<input id="aj_r" type="number" step="0.01" placeholder="Reward (৳)" style="flex:1">'
+      + '<input id="aj_s" type="number" placeholder="Slots" style="flex:1"></div>'
+      + '<div class="row"><input id="aj_u" placeholder="Target Link (https://...)" style="flex:2">'
+      + '<input id="aj_tm" type="number" placeholder="Timer (sec)" style="flex:1"></div>'
+      + '<button class="btn" onclick="adminCreateJob()">' + Z('সরাসরি লাইভ জব যোগ করুন', 'Publish Job Now') + '</button></div>'
+      + DB.jobs.map(function(j) {
+        return '<div class="cd"><div class="row"><div><b>' + E(j.title) + '</b> <span class="tag ' + (j.status === 'active' ? 'ok' : j.status === 'pending' ? 'pe' : 'no') + '">' + E(j.status) + '</span>'
+          + '<div class="mt">' + E(j.cat) + ' • Reward: ৳' + fm(j.reward) + ' • Slots: ' + j.done + '/' + j.slots + ' • Owner: ' + E(j.owner) + '</div></div>'
+          + '<div style="display:flex;gap:6px">'
+          + (j.status !== 'active' ? '<button class="btn g sm" onclick="adminJobStatus(\'' + j.id + '\',\'active\')">✔ Approve</button>' : '')
+          + (j.status === 'active' ? '<button class="btn o sm" onclick="adminJobStatus(\'' + j.id + '\',\'paused\')">Pause</button>' : '')
+          + '<button class="btn r sm" onclick="adminDeleteJob(\'' + j.id + '\')">Delete</button>'
+          + '</div></div></div>';
+      }).join('');
+  }
+
+  else if (ADMIN_TAB === 'subs') {
+    a.innerHTML = navHtml + (DB.submissions.length ? DB.submissions.map(function(s) {
+      return '<div class="cd"><div class="row"><b>' + E(s.jobTitle) + ' (৳' + fm(s.reward) + ')</b><span class="tag ' + (s.status === 'approved' ? 'ok' : s.status === 'rejected' ? 'no' : 'pe') + '">' + E(s.status) + '</span></div>'
+        + '<div class="mt">Worker: ' + E(s.userName) + ' (' + E(s.uid) + ')</div>'
+        + '<p style="white-space:pre-wrap">' + E(s.proof) + '</p>'
+        + (s.img ? '<img src="' + E(s.img) + '" style="max-width:200px;border-radius:10px;display:block;margin-bottom:8px">' : '')
+        + (s.status !== 'approved' ? '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">✔ Approve & Pay</button> ' : '')
+        + (s.status !== 'rejected' ? '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">✖ Reject</button>' : '')
+        + '</div>';
+    }).join('') : '<div class="cd mt">No submissions found.</div>');
+  }
+
+  else if (ADMIN_TAB === 'deposits') {
+    a.innerHTML = navHtml + (DB.deposits.length ? DB.deposits.map(function(d) {
+      return '<div class="cd"><div class="row"><div><b>৳' + fm(d.amount) + ' via ' + E(d.method) + '</b> <span class="tag ' + (d.status === 'approved' ? 'ok' : d.status === 'rejected' ? 'no' : 'pe') + '">' + E(d.status) + '</span>'
+        + '<div class="mt">User: ' + E(d.userName) + ' • TrxID: <b>' + E(d.trx) + '</b></div></div>'
+        + (d.status === 'pending' ? '<div style="display:flex;gap:6px"><button class="btn g sm" onclick="adminDepAction(\'' + d.id + '\',1)">✔ Approve</button><button class="btn r sm" onclick="adminDepAction(\'' + d.id + '\',0)">✖ Reject</button></div>' : '')
+        + '</div></div>';
+    }).join('') : '<div class="cd mt">No deposit requests yet.</div>');
+  }
+
+  else if (ADMIN_TAB === 'withdraws') {
+    a.innerHTML = navHtml + (DB.withdraws.length ? DB.withdraws.map(function(w) {
+      return '<div class="cd"><div class="row"><div><b>৳' + fm(w.amount) + ' (Net: ৳' + fm(w.netAmount) + ') — ' + E(w.method) + '</b> <span class="tag ' + (w.status === 'paid' ? 'ok' : w.status === 'rejected' ? 'no' : 'pe') + '">' + E(w.status) + '</span>'
+        + '<div class="mt">User: ' + E(w.userName) + ' • Account: <b>' + E(w.account) + '</b></div></div>'
+        + (w.status === 'pending' ? '<div style="display:flex;gap:6px"><button class="btn g sm" onclick="adminWdAction(\'' + w.id + '\',1)">✔ Mark Paid</button><button class="btn r sm" onclick="adminWdAction(\'' + w.id + '\',0)">✖ Reject & Refund</button></div>' : '')
+        + '</div></div>';
+    }).join('') : '<div class="cd mt">No withdraw requests yet.</div>');
+  }
+
+  else if (ADMIN_TAB === 'users') {
+    a.innerHTML = navHtml + DB.users.map(function(u) {
+      return '<div class="cd"><div class="row"><div><b>' + E(u.name) + vb(u) + '</b> ' + (u.banned ? '<span class="tag no">Banned</span>' : '')
+        + '<div class="mt">' + E(u.email) + ' • Phone: ' + E(u.phone || '—') + ' • RefCode: ' + E(u.refCode) + '</div>'
+        + '<div style="margin-top:4px">Balance: <b class="rw">৳' + fm(u.balance) + '</b> • Earned: <b>৳' + fm(u.earned) + '</b> • Approved: <b>' + (u.approved || 0) + '</b></div></div>'
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+        + '<button class="btn sm" onclick="adminEditBal(\'' + u.uid + '\')">Edit Balance</button>'
+        + '<button class="btn o sm" onclick="adminToggleVerify(\'' + u.uid + '\')">' + (u.verified ? 'Unverify' : 'Verify ✔️') + '</button>'
+        + '<button class="btn ' + (u.banned ? 'g' : 'r') + ' sm" onclick="adminToggleBan(\'' + u.uid + '\')">' + (u.banned ? 'Unban' : 'Ban') + '</button>'
+        + '</div></div></div>';
+    }).join('');
+  }
+
+  else if (ADMIN_TAB === 'support') {
+    a.innerHTML = navHtml + '<div class="cd"><h3>' + Z('ইউজারদের সাপোর্ট মেসেজ', 'All Support Messages') + '</h3>'
+      + (DB.chats.length ? DB.chats.slice().reverse().map(function(c) {
+        return '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><div><b>' + E(c.userName || c.uid) + '</b> <span class="tag ' + (c.from === 'admin' ? 'ok' : 'pe') + '">' + E(c.from) + '</span><div>' + E(c.text) + '</div></div>'
+          + (c.from === 'user' ? '<button class="btn sm" onclick="adminReplyChat(\'' + c.uid + '\',\'' + E(c.userName || 'User') + '\')">Reply</button>' : '')
+          + '</div>';
+      }).join('') : '<div class="mt">No messages yet.</div>') + '</div>';
+  }
+
+  else if (ADMIN_TAB === 'promos') {
+    a.innerHTML = navHtml
+      + '<div class="cd"><h3>' + Z('নতুন প্রোমো কোড যোগ করুন', 'Create Promo Code') + '</h3>'
+      + '<div class="row"><input id="pr_c" placeholder="Code (e.g. BONUS20)" style="flex:1">'
+      + '<input id="pr_a" type="number" placeholder="Bonus Amount (৳)" style="flex:1">'
+      + '<input id="pr_l" type="number" placeholder="User Limit" value="50" style="flex:1"></div>'
+      + '<button class="btn" onclick="adminAddPromo()">' + Z('প্রোমো কোড সেভ করুন', 'Add Promo') + '</button></div>'
+      + DB.promos.map(function(p, idx) {
+        return '<div class="cd row"><div><b>' + E(p.code) + '</b> — ৳' + fm(p.amount) + ' <span class="mt">(Used: ' + p.usedBy.length + '/' + p.limit + ')</span></div><button class="btn r sm" onclick="DB.promos.splice(' + idx + ',1);saveDB();route(1)">Delete</button></div>';
+      }).join('');
+  }
+
+  else if (ADMIN_TAB === 'settings') {
+    var ST = DB.settings;
+    a.innerHTML = navHtml + '<div class="cd"><h3>' + Z('সিস্টেম ও পেমেন্ট সেটিংস', 'System & Payment Settings') + '</h3>'
+      + '<label>bKash Deposit Number</label><input id="st_bk" value="' + E(ST.depBkash) + '">'
+      + '<label>Nagad Deposit Number</label><input id="st_ng" value="' + E(ST.depNagad) + '">'
+      + '<label>Rocket Deposit Number</label><input id="st_rk" value="' + E(ST.depRocket) + '">'
+      + '<label>Deposit Instruction</label><input id="st_di" value="' + E(ST.depositInfo) + '">'
+      + '<div class="row"><div style="flex:1"><label>Min Withdraw (৳)</label><input id="st_mw" type="number" value="' + ST.minWithdraw + '"></div>'
+      + '<div style="flex:1"><label>Withdraw Fee (%)</label><input id="st_fp" type="number" value="' + ST.feePct + '"></div>'
+      + '<div style="flex:1"><label>Job Post Fee (%)</label><input id="st_cp" type="number" value="' + ST.commissionPct + '"></div></div>'
+      + '<div class="row"><div style="flex:1"><label>Referral Commission (%)</label><input id="st_rp" type="number" value="' + ST.refPct + '"></div>'
+      + '<div style="flex:1"><label>Daily Check-in Bonus (৳)</label><input id="st_db" type="number" value="' + ST.dailyBonus + '"></div>'
+      + '<div style="flex:1"><label>VIP Price (৳ / 30d)</label><input id="st_vp" type="number" value="' + ST.vipPrice + '"></div></div>'
+      + '<label>Lucky Spin Prizes (comma separated)</label><input id="st_sp" value="' + E(ST.spinPrizes) + '">'
+      + '<label>Announcement Notice</label><input id="st_an" value="' + E(ST.announcement) + '">'
+      + '<label>Top Highlight Banner (optional)</label><input id="st_bn" value="' + E(ST.banner) + '">'
+      + '<label>Categories (comma separated)</label><input id="st_ct" value="' + E(ST.cats) + '">'
+      + '<label>Admin Panel Password</label><input id="st_ap" value="' + E(ST.adminPass) + '">'
+      + '<button class="btn g w" onclick="adminSaveSettings()">' + Z('সব সেটিংস সেভ করুন', 'Save All Settings') + '</button>'
+      + '<hr style="border-color:var(--bd);margin:18px 0">'
+      + '<button class="btn r sm" onclick="if(confirm(\'Reset all demo data?\')){localStorage.removeItem(DB_KEY);location.reload()}">Reset All Data to Default</button>'
+      + '</div>';
+  }
+}
+
+// Admin Action Handlers
+function adminCreateJob() {
+  var title = ($('#aj_t').value || '').trim();
+  var desc = ($('#aj_d').value || '').trim();
+  var reward = +$('#aj_r').value || 0;
+  var slots = Math.floor(+$('#aj_s').value || 0);
+  if (!title || !desc || reward <= 0 || slots <= 0) return toast('Fill all required job fields');
+  DB.jobs.unshift({
+    id: uidGen('j_'),
+    owner: 'admin',
+    title: title,
+    desc: desc,
+    cat: $('#aj_c').value,
+    device: 'all',
+    country: 'all',
+    reward: reward,
+    slots: slots,
+    done: 0,
+    cost: reward * slots,
+    url: ($('#aj_u').value || '').trim(),
+    timer: Math.max(0, Math.floor(+$('#aj_tm').value || 0)),
+    status: 'active',
+    ts: Date.now()
+  });
+  saveDB();
+  toast('Official job published!');
+  route(1);
+}
+
+function adminJobStatus(id, st) {
+  var j = DB.jobs.find(function(x) { return x.id === id; });
+  if (j) {
+    j.status = st;
+    saveDB();
+    toast('Job status updated to ' + st);
+    route(1);
+  }
+}
+
+function adminDeleteJob(id) {
+  DB.jobs = DB.jobs.filter(function(x) { return x.id !== id; });
+  saveDB();
+  toast('Job deleted');
+  route(1);
+}
+
+function adminDepAction(id, ok) {
+  var d = DB.deposits.find(function(x) { return x.id === id; });
+  if (!d || d.status !== 'pending') return;
+  var u = DB.users.find(function(x) { return x.uid === d.uid; });
+  if (ok) {
+    d.status = 'approved';
+    if (u) {
+      u.balance = +(u.balance + d.amount).toFixed(2);
+      addTx(u.uid, 'Deposit Approved', d.method + ' (' + d.trx + ')', d.amount);
+      addNotif(u.uid, 'Your deposit of ৳' + fm(d.amount) + ' has been approved!');
+    }
+    toast('Deposit approved & balance added');
+  } else {
+    d.status = 'rejected';
+    if (u) addNotif(u.uid, 'Your deposit (' + d.trx + ') was rejected.');
+    toast('Deposit rejected');
+  }
+  saveDB();
+  route(1);
+}
+
+function adminWdAction(id, ok) {
+  var w = DB.withdraws.find(function(x) { return x.id === id; });
+  if (!w || w.status !== 'pending') return;
+  var u = DB.users.find(function(x) { return x.uid === w.uid; });
+  if (ok) {
+    w.status = 'paid';
+    if (u) addNotif(u.uid, 'Your withdraw of ৳' + fm(w.amount) + ' via ' + w.method + ' is Paid!');
+    toast('Marked as Paid');
+  } else {
+    w.status = 'rejected';
+    if (u) {
+      u.balance = +(u.balance + w.amount).toFixed(2);
+      addTx(u.uid, 'Withdraw Refund', 'Request rejected', w.amount);
+      addNotif(u.uid, 'Your withdraw request of ৳' + fm(w.amount) + ' was rejected & refunded.');
+    }
+    toast('Rejected & refunded to user');
+  }
+  saveDB();
+  route(1);
+}
+
+function adminEditBal(uid) {
+  var u = DB.users.find(function(x) { return x.uid === uid; });
+  if (!u) return;
+  var val = prompt('Enter new balance for ' + u.name + ':', u.balance);
+  if (val === null || isNaN(+val)) return;
+  u.balance = +(+val).toFixed(2);
+  addTx(u.uid, 'Admin Adjustment', 'Balance updated by admin', 0);
+  saveDB();
+  toast('Balance updated');
+  route(1);
+}
+
+function adminToggleVerify(uid) {
+  var u = DB.users.find(function(x) { return x.uid === uid; });
+  if (u) { u.verified = !u.verified; saveDB(); route(1); }
+}
+
+function adminToggleBan(uid) {
+  var u = DB.users.find(function(x) { return x.uid === uid; });
+  if (u) { u.banned = !u.banned; saveDB(); route(1); }
+}
+
+function adminReplyChat(uid, name) {
+  var msg = prompt('Reply to ' + name + ':');
+  if (!msg) return;
+  DB.chats.push({
+    id: uidGen('c_'),
+    uid: uid,
+    userName: name,
+    from: 'admin',
+    text: msg,
+    ts: Date.now()
+  });
+  addNotif(uid, 'New support reply from Admin.');
+  saveDB();
+  toast('Reply sent');
+  route(1);
+}
+
+function adminAddPromo() {
+  var c = ($('#pr_c').value || '').trim().toUpperCase();
+  var a = +$('#pr_a').value || 0;
+  var l = Math.floor(+$('#pr_l').value || 10);
+  if (!c || a <= 0) return toast('Enter valid code and amount');
+  DB.promos.unshift({ code: c, amount: a, limit: l, usedBy: [] });
+  saveDB();
+  toast('Promo code created');
+  route(1);
+}
+
+function adminSaveSettings() {
+  var ST = DB.settings;
+  ST.depBkash = $('#st_bk').value.trim();
+  ST.depNagad = $('#st_ng').value.trim();
+  ST.depRocket = $('#st_rk').value.trim();
+  ST.depositInfo = $('#st_di').value.trim();
+  ST.minWithdraw = +$('#st_mw').value || 50;
+  ST.feePct = +$('#st_fp').value || 0;
+  ST.commissionPct = +$('#st_cp').value || 0;
+  ST.refPct = +$('#st_rp').value || 0;
+  ST.dailyBonus = +$('#st_db').value || 1;
+  ST.vipPrice = +$('#st_vp').value || 199;
+  ST.spinPrizes = $('#st_sp').value.trim();
+  ST.announcement = $('#st_an').value.trim();
+  ST.banner = $('#st_bn').value.trim();
+  ST.cats = $('#st_ct').value.trim();
+  ST.adminPass = $('#st_ap').value.trim() || 'admin123';
+  saveDB();
+  toast(Z('সব সেটিংস সেভ হয়েছে!', 'All settings saved!'));
+  route(1);
+}
+
+// Initialize App
+window.addEventListener('hashchange', function() { route(); });
+route();
+</script>
+</body>
+</html>
