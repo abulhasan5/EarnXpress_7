@@ -1881,7 +1881,49 @@ function adminSaveSettings() {
   toast(Z('সব সেটিংস সেভ হয়েছে!', 'All settings saved!'));
   route(1);
 }
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
 
+function showAppDownloadPopup() {
+  if (document.getElementById('appInstallPop')) return;
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+  if (sessionStorage.getItem('ee_dl_later') === '1') return;
+
+  var pop = document.createElement('div');
+  pop.id = 'appInstallPop';
+  pop.innerHTML = '<div id="appInstallBox">'
+    + '<div class="dl-badge">⚡ Official App</div>'
+    + '<div class="dl-icon-wrap">' + ic('dl', 32) + '</div>'
+    + '<h3>Earn Express</h3>'
+    + '<p>Get faster loading, instant notifications, and a smoother mobile experience.</p>'
+    + '<div class="dl-points"><span>✔ Fast View</span><span>✔ Easy Access</span><span>✔ Free</span></div>'
+    + '<button type="button" class="btn dl-btn" onclick="triggerAppDownload()">⬇ Download App</button>'
+    + '<button type="button" class="later-btn" onclick="closeAppDownloadPopup()">Later</button>'
+    + '</div>';
+  document.body.appendChild(pop);
+}
+
+function triggerAppDownload() {
+  var pop = document.getElementById('appInstallPop');
+  if (pop) pop.remove();
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function() {
+      deferredInstallPrompt = null;
+    });
+  } else {
+    toast('Tap browser menu and choose Install App or Add to Home Screen');
+  }
+}
+
+function closeAppDownloadPopup() {
+  sessionStorage.setItem('ee_dl_later', '1');
+  var pop = document.getElementById('appInstallPop');
+  if (pop) pop.remove();
+}
 // Initialize App
 window.addEventListener('hashchange', function() { route(); });
 route();
