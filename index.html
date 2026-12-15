@@ -1655,10 +1655,17 @@ function adminPanel(a) {
   }
 
   else if (ADMIN_TAB === 'support') {
-    a.innerHTML = navHtml + '<div class="cd"><h3>' + Z('ইউজারদের সাপোর্ট মেসেজ', 'All Support Messages') + '</h3>'
-      + (DB.chats.length ? DB.chats.slice().reverse().map(function(c) {
-        return '<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><div><b>' + E(c.userName || c.uid) + '</b> <span class="tag ' + (c.from === 'admin' ? 'ok' : 'pe') + '">' + E(c.from) + '</span><div>' + E(c.text) + '</div></div>'
-          + (c.from === 'user' ? '<button class="btn sm" onclick="adminReplyChat(\'' + c.uid + '\',\'' + E(c.userName || 'User') + '\')">Reply</button>' : '')
+    a.innerHTML = navHtml
+      + '<div class="cd"><h3>🔗 Support Links Setup</h3>'
+      + '<div class="row"><input id="st_tg" placeholder="Telegram Link (https://t.me/...)" value="' + E(DB.settings.tgLink || '') + '" style="flex:1">'
+      + '<input id="st_wa" placeholder="WhatsApp Link (https://wa.me/...)" value="' + E(DB.settings.waLink || '') + '" style="flex:1"></div>'
+      + '<button class="btn sm" onclick="DB.settings.tgLink=$(\'#st_tg\').value.trim();DB.settings.waLink=$(\'#st_wa\').value.trim();saveDB();toast(\'Support links saved!\')">Save Links</button></div>'
+      + '<div class="cd"><h3>💬 User Support Messages</h3>'
+      + (DB.chats.length ? DB.chats.slice().reverse().map(function(c, i) {
+        return '<div style="padding:10px 0;border-top:1px solid var(--bd)">'
+          + '<div class="row"><span><b>' + E(c.userName || c.uid) + '</b> <span class="tag ' + (c.from === 'admin' ? 'ok' : 'pe') + '">' + E(c.from) + '</span></span><small class="mt">' + new Date(c.ts).toLocaleString() + '</small></div>'
+          + '<div style="margin:6px 0">' + E(c.text) + '</div>'
+          + (c.from === 'user' ? '<div class="row"><input id="rep_' + i + '" placeholder="Write reply..." style="margin:0;flex:1"><button class="btn sm" onclick="adminDirectReply(\'' + c.uid + '\',\'' + E(c.userName || 'User') + '\',\'rep_' + i + '\')">Reply</button></div>' : '')
           + '</div>';
       }).join('') : '<div class="mt">No messages yet.</div>') + '</div>';
   }
