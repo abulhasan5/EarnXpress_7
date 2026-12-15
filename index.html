@@ -1817,9 +1817,10 @@ function adminToggleBan(uid) {
   if (u) { u.banned = !u.banned; saveDB(); route(1); }
 }
 
-function adminReplyChat(uid, name) {
-  var msg = prompt('Reply to ' + name + ':');
-  if (!msg) return;
+function adminDirectReply(uid, name, inputId) {
+  var inp = document.getElementById(inputId);
+  var msg = (inp && inp.value || '').trim();
+  if (!msg) return toast('Write a reply first');
   DB.chats.push({
     id: uidGen('c_'),
     uid: uid,
