@@ -762,6 +762,7 @@ function route(keep) {
   };
   if (v === 'job') return jobDetail(a, h[1]);
   return (R[v] || dash)(a);
+  setTimeout(showAppDownloadPopup, 700);
 }
 
 // Login & Register
