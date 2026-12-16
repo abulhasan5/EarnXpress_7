@@ -2282,27 +2282,44 @@ route();
   }
 
 var syncScheduled = false;
+
+  function isAdminRoute() {
+    var h = String(location.hash || "").toLowerCase();
+    if (h.indexOf("admin") !== -1) return true;
+    var txt = (document.body && document.body.innerText) || "";
+    return txt.indexOf("Earn Express Admin Panel") !== -1;
+  }
+
+  function removeBannerMount() {
+    var el = document.getElementById("eeTopBannerBlock");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function syncAdminHide() {
+    if (isAdminRoute()) {
+      removeBannerMount();
+      return;
+    }
+    hideOldHeroCard();
+    ensureHomeBannerMount();
+  }
+
   function scheduleSync() {
     if (syncScheduled) return;
     syncScheduled = true;
     requestAnimationFrame(function () {
       syncScheduled = false;
-      hideOldHeroCard();
-      ensureHomeBannerMount();
-      if (activeSlides.length > 0) {
+      syncAdminHide();
+      if (!isAdminRoute() && activeSlides.length > 0) {
         updateSlidePosition();
       }
     });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    hideOldHeroCard();
-    ensureHomeBannerMount();
+    syncAdminHide();
     renderSlider(DEFAULT_BANNERS);
-    setTimeout(function () {
-      hideOldHeroCard();
-      ensureHomeBannerMount();
-    }, 400);
+    setTimeout(syncAdminHide, 400);
 
     var rootTarget = document.getElementById("app") || document.getElementById("shell") || document.body;
     if (rootTarget && typeof MutationObserver !== "undefined") {
@@ -2313,26 +2330,22 @@ var syncScheduled = false;
     }
 
     window.addEventListener("hashchange", function () {
-      setTimeout(function () {
-        hideOldHeroCard();
-        ensureHomeBannerMount();
-      }, 50);
+      setTimeout(syncAdminHide, 60);
     });
 
     document.addEventListener("click", function () {
-      setTimeout(scheduleSync, 60);
+      setTimeout(scheduleSync, 80);
     });
 
     if (typeof rtdb !== "undefined") {
       rtdb.ref("homeBanners").on("value", function (snap) {
         var val = snap.val();
-        if (val) {
+        if (val && !isAdminRoute()) {
           renderSlider(val);
         }
       });
     }
   });
-})();
 </script>
 </body>
 </html>
