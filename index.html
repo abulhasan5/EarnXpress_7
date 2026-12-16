@@ -2749,63 +2749,40 @@ route();
   function eeIsHomeView() {
     try {
       var h = String(window.location.hash || "").toLowerCase().trim();
-      var nonHomeKeys = [
-        "profile",
-        "edit",
-        "post",
-        "find",
-        "jobs",
-        "tasks",
-        "earnings",
-        "wallet",
-        "deposit",
-        "lucky",
-        "spin",
-        "withdraw",
-        "leaderboard",
-        "referrals",
-        "messages",
-        "rewards",
-        "vip",
-        "settings",
-        "menu",
-        "admin"
-      ];
-
-      for (var k = 0; k < nonHomeKeys.length; k++) {
-        if (h.indexOf(nonHomeKeys[k]) !== -1) {
-          return false;
+      if (h === "" || h === "#" || h === "#home" || h === "#dashboard") {
+        var headings = document.querySelectorAll("h1, h2, h3");
+        for (var i = 0; i < headings.length; i++) {
+          var txt = String(headings[i].textContent || "").trim().toLowerCase();
+          if (
+            txt === "settings" ||
+            txt === "deposit" ||
+            txt === "withdraw" ||
+            txt === "rewards & vip" ||
+            txt === "vip" ||
+            txt === "my profile" ||
+            txt === "profile" ||
+            txt === "messages" ||
+            txt === "referrals" ||
+            txt === "leaderboard" ||
+            txt === "lucky spin" ||
+            txt === "earnings & wallet" ||
+            txt === "my jobs (posted)" ||
+            txt === "my tasks" ||
+            txt === "post a job" ||
+            txt === "find micro jobs" ||
+            txt === "support" ||
+            txt === "bonus"
+          ) {
+            var rect = headings[i].getBoundingClientRect();
+            if (rect && rect.height > 0) return false;
+          }
         }
+        return true;
       }
-
-      var headings = document.querySelectorAll("h1, h2, h3");
-      for (var i = 0; i < headings.length; i++) {
-        var txt = String(headings[i].textContent || "").trim().toLowerCase();
-        if (
-          txt === "settings" ||
-          txt === "deposit" ||
-          txt === "withdraw" ||
-          txt === "rewards & vip" ||
-          txt === "vip" ||
-          txt === "my profile" ||
-          txt === "profile" ||
-          txt === "messages" ||
-          txt === "referrals" ||
-          txt === "leaderboard" ||
-          txt === "lucky spin" ||
-          txt === "earnings & wallet" ||
-          txt === "my jobs (posted)" ||
-          txt === "my tasks" ||
-          txt === "post a job" ||
-          txt === "find micro jobs"
-        ) {
-          var rect = headings[i].getBoundingClientRect();
-          if (rect && rect.height > 0) return false;
-        }
-      }
-    } catch (e) {}
-
-    return true;
+      return false;
+    } catch (e) {
+      return false;
+    }
   }
 
   function eeApplyVisibilityRules() {
@@ -2848,7 +2825,8 @@ route();
       }
 
       if (adSlot) {
-        adSlot.style.removeProperty("display");
+        adSlot.style.setProperty("display", "block", "important");
+        adSlot.style.setProperty("min-height", "90px", "important");
       }
 
       if (onHome) {
@@ -2871,7 +2849,6 @@ route();
       }
     } catch (e) {}
   }
-
   function syncAuthBannerState() {
     eeApplyVisibilityRules();
   }
