@@ -2537,32 +2537,7 @@ route();
     }
   }
 
- function eeAdminBannerCardHtml() {
-    var rows = "";
-    for (var i = 1; i <= 5; i++) {
-      rows +=
-        '<div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(167,139,250,0.22);margin-bottom:10px;">' +
-          '<div style="font-size:13px;font-weight:700;color:#e9d5ff;margin-bottom:6px;">Banner ' + i + '</div>' +
-          '<input id="eeAdminImg' + i + '" type="url" placeholder="Banner ' + i + ' Photo URL (https://...)" ' +
-            'style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(167,139,250,0.3);background:rgba(15,10,30,0.65);color:#fff;font-size:13px;margin-bottom:7px;outline:none;">' +
-          '<input id="eeAdminLink' + i + '" type="url" placeholder="Offer Link (Optional - https://...)" ' +
-            'style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(167,139,250,0.25);background:rgba(15,10,30,0.65);color:#fff;font-size:13px;outline:none;">' +
-        '</div>';
-    }
-    return (
-      '<div id="eeAdminBannerSection" style="margin-top:16px;padding:14px;border-radius:16px;background:rgba(139,92,246,0.10);border:1px solid rgba(167,139,250,0.3);">' +
-        '<div style="font-size:16px;font-weight:700;color:#f3e8ff;margin-bottom:4px;">Home Offer Banners (5 Slides)</div>' +
-        '<div style="font-size:12px;color:rgba(243,232,255,0.75);margin-bottom:12px;">Add Photo URL and optional Offer Link. Clicking the banner opens the link if provided.</div>' +
-        rows +
-        '<button type="button" id="eeSaveFiveBannersBtn" ' +
-          'style="width:100%;padding:11px;border:none;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px;">' +
-          'Save Banners' +
-        '</button>' +
-      '</div>'
-    );
-  }
-
-  function eeCleanSingleUrl(raw) {
+ function eeCleanSingleUrl(raw) {
     var u = String(raw || "").trim();
     if (!u || u === "#" || u.toLowerCase() === "#jobs") return "";
     return u;
@@ -2770,41 +2745,79 @@ route();
     eeBindClickableBannerLinks();
   };
 
-  function syncAuthBannerState() {
+  function eeIsHomeView() {
+    var h = String(window.location.hash || "").toLowerCase().trim();
+    if (!h || h === "#" || h === "#home" || h === "#dashboard") {
+      return true;
+    }
+    return false;
+  }
+
+  function eeApplyVisibilityRules() {
+    var block = document.getElementById("eeTopBannerBlock");
+    var sliderCard = document.getElementById("eeOfferSliderCard");
+    var adSlot = document.getElementById("eeAdsterraSlot");
+
+    // 1. Admin panel: no banner slider, no ad slot
     if (isAdminView()) {
-      var topBlock = document.getElementById("eeTopBannerBlock");
-      if (topBlock) topBlock.style.display = "none";
+      if (block) block.style.display = "none";
+      if (sliderCard) sliderCard.style.display = "none";
+      if (adSlot) adSlot.style.display = "none";
       eeMountAdminBannerSection();
       return;
     }
-    var block = document.getElementById("eeTopBannerBlock");
+
+    // 2. Not logged in: hide both banner and ad slot
     if (!isUserLoggedIn()) {
       if (block) block.style.display = "none";
+      if (sliderCard) sliderCard.style.display = "none";
+      if (adSlot) adSlot.style.display = "none";
       return;
     }
+
+    // 3. Logged in user:
     if (typeof hideOldHeroCard === "function") hideOldHeroCard();
     if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
     block = document.getElementById("eeTopBannerBlock");
+    sliderCard = document.getElementById("eeOfferSliderCard");
+    adSlot = document.getElementById("eeAdsterraSlot");
+
     if (block) {
       block.style.display = "";
+    }
+
+    // Ad slot shows everywhere for logged-in users
+    if (adSlot) {
+      adSlot.style.display = "";
+    }
+
+    // Banner slider shows ONLY on user's Home page
+    if (eeIsHomeView()) {
+      if (sliderCard) sliderCard.style.display = "";
       eeRenderFiveOfferSlider(
         eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []
       );
+    } else {
+      if (sliderCard) sliderCard.style.display = "none";
     }
   }
 
+  function syncAuthBannerState() {
+    eeApplyVisibilityRules();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    syncAuthBannerState();
-    setTimeout(syncAuthBannerState, 400);
-    setTimeout(syncAuthBannerState, 1200);
+    eeApplyVisibilityRules();
+    setTimeout(eeApplyVisibilityRules, 400);
+    setTimeout(eeApplyVisibilityRules, 1200);
   });
 
   window.addEventListener("hashchange", function () {
-    setTimeout(syncAuthBannerState, 80);
+    setTimeout(eeApplyVisibilityRules, 80);
   });
 
   document.addEventListener("click", function () {
-    setTimeout(syncAuthBannerState, 150);
+    setTimeout(eeApplyVisibilityRules, 150);
   });
 
   if (typeof rtdb !== "undefined") {
@@ -2813,10 +2826,10 @@ route();
       if (val) {
         eeActiveSlides = eeBuildStrictFiveSlides(val);
         eeFillAdminBannerInputs(eeActiveSlides);
-        if (!isAdminView() && isUserLoggedIn()) {
+        if (!isAdminView() && isUserLoggedIn() && eeIsHomeView()) {
           eeRenderFiveOfferSlider(eeActiveSlides);
-          syncAuthBannerState();
         }
+        eeApplyVisibilityRules();
       }
     });
   }
