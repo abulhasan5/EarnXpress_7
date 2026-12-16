@@ -198,6 +198,19 @@ main{padding:16px 14px 30px}.uc div{display:none}
 <div id="toast" role="alert"></div>
 
 <script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyCuwEnUElgi5tECVxU5YqMslKpkj-tH6m8",
+  authDomain: "earnxpress-610cd.firebaseapp.com",
+  databaseURL: "https://earnxpress-610cd-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "earnxpress-610cd",
+  storageBucket: "earnxpress-610cd.firebasestorage.app",
+  messagingSenderId: "915478679251",
+  appId: "1:915478679251:web:36bf727251edba0fbc8e26",
+  measurementId: "G-RNRSDJ4VS4"
+};
+
+firebase.initializeApp(firebaseConfig);
+const rtdb = firebase.database();
 // Core LocalStorage State Engine (No External Database Required)
 var DB_KEY = 'earn_express_db_v1';
 var L = localStorage.getItem('ee_lang') || 'bn';
