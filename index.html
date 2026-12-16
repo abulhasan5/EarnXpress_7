@@ -2771,6 +2771,7 @@ route();
     var block = document.getElementById("eeTopBannerBlock");
     var sliderCard = document.getElementById("eeOfferSliderCard");
     var adSlot = document.getElementById("eeAdsterraSlot");
+    var onHome = eeIsHomeView();
 
     if (isAdminView()) {
       if (block) block.style.setProperty("display", "none", "important");
@@ -2788,7 +2789,9 @@ route();
     }
 
     if (typeof hideOldHeroCard === "function") hideOldHeroCard();
-    if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
+    if (onHome && typeof ensureHomeBannerMount === "function") {
+      ensureHomeBannerMount();
+    }
 
     block = document.getElementById("eeTopBannerBlock");
     sliderCard = document.getElementById("eeOfferSliderCard");
@@ -2802,7 +2805,7 @@ route();
       adSlot.style.setProperty("display", "block", "important");
     }
 
-    if (eeIsHomeView()) {
+    if (onHome) {
       if (sliderCard) {
         sliderCard.style.setProperty("display", "block", "important");
       }
