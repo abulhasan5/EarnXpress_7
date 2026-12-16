@@ -2306,6 +2306,53 @@ route();
     return false;
   }
 
+  function applySoftBannerThemeAndAdSlot() {
+    var block = document.getElementById("eeTopBannerBlock");
+    if (!block) return;
+
+    block.style.background = "rgba(139, 92, 246, 0.08)";
+    block.style.border = "1px solid rgba(167, 139, 250, 0.25)";
+    block.style.borderRadius = "16px";
+    block.style.padding = "10px";
+
+    var adSlot = document.getElementById("eeAdsterraSlot");
+    if (!adSlot) {
+      adSlot = document.createElement("div");
+      adSlot.id = "eeAdsterraSlot";
+      adSlot.style.marginTop = "10px";
+      adSlot.style.minHeight = "60px";
+      adSlot.style.maxWidth = "320px";
+      adSlot.style.width = "100%";
+      adSlot.style.marginLeft = "auto";
+      adSlot.style.marginRight = "auto";
+      adSlot.style.borderRadius = "12px";
+      adSlot.style.background = "rgba(255, 255, 255, 0.03)";
+      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.22)";
+      adSlot.style.display = "flex";
+      adSlot.style.alignItems = "center";
+      adSlot.style.justifyContent = "center";
+      adSlot.style.overflow = "hidden";
+      block.appendChild(adSlot);
+    }
+
+    if (!window.__eeAutoSlideTimer) {
+      window.__eeAutoSlideTimer = setInterval(function () {
+        if (isAdminView() || !isUserLoggedIn()) return;
+        var nextBtn = block.querySelector("[data-next], .next, .ee-next, button[aria-label*='next' i]");
+        if (nextBtn && typeof nextBtn.click === "function") {
+          nextBtn.click();
+          return;
+        }
+        if (typeof activeSlides !== "undefined" && Array.isArray(activeSlides) && activeSlides.length > 1) {
+          if (typeof currentSlideIndex !== "undefined") {
+            currentSlideIndex = (currentSlideIndex + 1) % activeSlides.length;
+            if (typeof updateSlidePosition === "function") updateSlidePosition();
+          }
+        }
+      }, 5000);
+    }
+  }
+
   function syncAuthBannerState() {
     var block = document.getElementById("eeTopBannerBlock");
     if (isAdminView() || !isUserLoggedIn()) {
@@ -2315,7 +2362,10 @@ route();
     if (typeof hideOldHeroCard === "function") hideOldHeroCard();
     if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
     block = document.getElementById("eeTopBannerBlock");
-    if (block) block.style.display = "";
+    if (block) {
+      block.style.display = "";
+      applySoftBannerThemeAndAdSlot();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
