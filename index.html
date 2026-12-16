@@ -2328,6 +2328,94 @@ route();
       card.style.borderRadius = "14px";
       card.style.overflow = "hidden";
       card.style.background = "linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(99, 102, 241, 0.12))";
+var eeActiveSlides = [];
+  var eeSlideIdx = 0;
+
+  function eeNormalizeSlides(data) {
+    var list = [];
+    if (Array.isArray(data)) {
+      list = data;
+    } else if (data && typeof data === "object") {
+      if (Array.isArray(data.images)) {
+        list = data.images.map(function (img, i) {
+          return {
+            title: data.offerText || "নতুন অফার",
+            image: img,
+            url: data.linkUrl || "#jobs",
+            slideNo: i + 1
+          };
+        });
+      } else {
+        Object.keys(data).forEach(function (k) {
+          if (data[k]) list.push(data[k]);
+        });
+      }
+    }
+
+    var clean = [];
+    for (var i = 0; i < list.length && clean.length < 5; i++) {
+      var item = list[i];
+      if (typeof item === "string" && item.trim()) {
+        clean.push({ title: "নতুন অফার", image: item.trim(), url: "#jobs", slideNo: clean.length + 1 });
+      } else if (item && typeof item === "object") {
+        var imgUrl = String(item.image || item.img || item.url || "").trim();
+        var titleText = String(item.title || item.offerText || item.text || "নতুন অফার").trim();
+        if (imgUrl || titleText) {
+          clean.push({
+            title: titleText || "নতুন অফার",
+            image: imgUrl,
+            url: String(item.link || item.linkUrl || item.href || "#jobs").trim() || "#jobs",
+            slideNo: clean.length + 1
+          });
+        }
+      }
+    }
+
+    while (clean.length < 5) {
+      var idx = clean.length + 1;
+      clean.push({
+        title: "নতুন অফার",
+        image: "",
+        url: "#jobs",
+        slideNo: idx
+      });
+    }
+    return clean;
+  }
+
+  function eeCleanExtraBoxes(block) {
+    if (!block) return;
+    var children = Array.prototype.slice.call(block.children);
+    for (var i = 0; i < children.length; i++) {
+      var el = children[i];
+      if (el.id !== "eeOfferSliderCard" && el.id !== "eeAdsterraSlot") {
+        el.style.display = "none";
+      }
+    }
+  }
+
+  function eeRenderFiveOfferSlider(slidesData) {
+    var block = document.getElementById("eeTopBannerBlock");
+    if (!block) return;
+
+    eeActiveSlides = eeNormalizeSlides(slidesData);
+    if (eeSlideIdx >= eeActiveSlides.length) eeSlideIdx = 0;
+
+    block.style.background = "rgba(139, 92, 246, 0.09)";
+    block.style.border = "1px solid rgba(167, 139, 250, 0.28)";
+    block.style.borderRadius = "16px";
+    block.style.padding = "10px";
+
+    eeCleanExtraBoxes(block);
+
+    var card = document.getElementById("eeOfferSliderCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "eeOfferSliderCard";
+      card.style.position = "relative";
+      card.style.borderRadius = "14px";
+      card.style.overflow = "hidden";
+      card.style.background = "linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(99, 102, 241, 0.12))";
       card.style.border = "1px solid rgba(196, 181, 253, 0.25)";
       card.style.minHeight = "165px";
       card.style.display = "flex";
@@ -2429,6 +2517,21 @@ route();
         eeSlideIdx = (eeSlideIdx + 1) % 5;
         eeRenderFiveOfferSlider(eeActiveSlides);
       }, 5000);
+    }
+  }
+
+  function syncAuthBannerState() {
+    var block = document.getElementById("eeTopBannerBlock");
+    if (isAdminView() || !isUserLoggedIn()) {
+      if (block) block.style.display = "none";
+      return;
+    }
+    if (typeof hideOldHeroCard === "function") hideOldHeroCard();
+    if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
+    block = document.getElementById("eeTopBannerBlock");
+    if (block) {
+      block.style.display = "";
+      eeRenderFiveOfferSlider(eeActiveSlides.length ? eeActiveSlides : (typeof DEFAULT_BANNERS !== "undefined" ? DEFAULT_BANNERS : []));
     }
   }
 
