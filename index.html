@@ -2772,47 +2772,47 @@ route();
     var sliderCard = document.getElementById("eeOfferSliderCard");
     var adSlot = document.getElementById("eeAdsterraSlot");
 
-    // 1. Admin panel: no banner slider, no ad slot
     if (isAdminView()) {
-      if (block) block.style.display = "none";
-      if (sliderCard) sliderCard.style.display = "none";
-      if (adSlot) adSlot.style.display = "none";
+      if (block) block.style.setProperty("display", "none", "important");
+      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+      if (adSlot) adSlot.style.setProperty("display", "none", "important");
       eeMountAdminBannerSection();
       return;
     }
 
-    // 2. Not logged in: hide both banner and ad slot
     if (!isUserLoggedIn()) {
-      if (block) block.style.display = "none";
-      if (sliderCard) sliderCard.style.display = "none";
-      if (adSlot) adSlot.style.display = "none";
+      if (block) block.style.setProperty("display", "none", "important");
+      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+      if (adSlot) adSlot.style.setProperty("display", "none", "important");
       return;
     }
 
-    // 3. Logged in user:
     if (typeof hideOldHeroCard === "function") hideOldHeroCard();
     if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
+
     block = document.getElementById("eeTopBannerBlock");
     sliderCard = document.getElementById("eeOfferSliderCard");
     adSlot = document.getElementById("eeAdsterraSlot");
 
     if (block) {
-      block.style.display = "";
+      block.style.setProperty("display", "block", "important");
     }
 
-    // Ad slot shows everywhere for logged-in users
     if (adSlot) {
-      adSlot.style.display = "";
+      adSlot.style.setProperty("display", "block", "important");
     }
 
-    // Banner slider shows ONLY on user's Home page
     if (eeIsHomeView()) {
-      if (sliderCard) sliderCard.style.display = "";
+      if (sliderCard) {
+        sliderCard.style.setProperty("display", "block", "important");
+      }
       eeRenderFiveOfferSlider(
         eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []
       );
     } else {
-      if (sliderCard) sliderCard.style.display = "none";
+      if (sliderCard) {
+        sliderCard.style.setProperty("display", "none", "important");
+      }
     }
   }
 
