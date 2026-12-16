@@ -2537,9 +2537,148 @@ route();
     }
   }
 
+ function eeAdminBannerCardHtml() {
+    var rows = "";
+    for (var i = 1; i <= 5; i++) {
+      rows +=
+        '<div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(167,139,250,0.22);margin-bottom:10px;">' +
+          '<div style="font-size:13px;font-weight:700;color:#e9d5ff;margin-bottom:6px;">Banner ' + i + '</div>' +
+          '<input id="eeAdminImg' + i + '" type="url" placeholder="Banner ' + i + ' Photo URL (https://...)" ' +
+            'style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(167,139,250,0.3);background:rgba(15,10,30,0.65);color:#fff;font-size:13px;margin-bottom:7px;outline:none;">' +
+          '<input id="eeAdminLink' + i + '" type="url" placeholder="Offer Link (Optional - https://...)" ' +
+            'style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(167,139,250,0.25);background:rgba(15,10,30,0.65);color:#fff;font-size:13px;outline:none;">' +
+        '</div>';
+    }
+    return (
+      '<div id="eeAdminBannerSection" style="margin-top:16px;padding:14px;border-radius:16px;background:rgba(139,92,246,0.10);border:1px solid rgba(167,139,250,0.3);">' +
+        '<div style="font-size:16px;font-weight:700;color:#f3e8ff;margin-bottom:4px;">Home Offer Banners (5 Slides)</div>' +
+        '<div style="font-size:12px;color:rgba(243,232,255,0.75);margin-bottom:12px;">Add Photo URL and optional Offer Link. Clicking the banner opens the link if provided.</div>' +
+        rows +
+        '<button type="button" id="eeSaveFiveBannersBtn" ' +
+          'style="width:100%;padding:11px;border:none;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px;">' +
+          'Save Banners' +
+        '</button>' +
+      '</div>'
+    );
+  }
+
+  function eeFillAdminBannerInputs(data) {
+    var normalized = eeNormalizeSlides(data || []);
+    for (var i = 1; i <= 5; i++) {
+      var item = normalized[i - 1] || {};
+      var imgEl = document.getElementById("eeAdminImg" + i);
+      var linkEl = document.getElementById("eeAdminLink" + i);
+      if (imgEl && document.activeElement !== imgEl) {
+        imgEl.value = item.image || "";
+      }
+      if (linkEl && document.activeElement !== linkEl) {
+        var rawLink = String(item.url || "").trim();
+        linkEl.value = rawLink === "#jobs" ? "" : rawLink;
+      }
+    }
+  }
+
+  function eeMountAdminBannerSection() {
+    if (!isAdminView()) return;
+    if (document.getElementById("eeAdminBannerSection")) return;
+
+    var anchor =
+      document.getElementById("eeAdminBannerBox") ||
+      document.querySelector("#adminSection, [id*='admin' i], main, .container");
+
+    var allBtns = document.querySelectorAll("button");
+    for (var b = 0; b < allBtns.length; b++) {
+      var txt = String(allBtns[b].textContent || "").trim();
+      if (/Save All Settings/i.test(txt) && allBtns[b].parentElement) {
+        anchor = allBtns[b].parentElement;
+        break;
+      }
+    }
+
+    if (!anchor) return;
+
+    var oldBox = document.getElementById("eeAdminBannerBox");
+    if (oldBox) oldBox.style.display = "none";
+
+    var wrapper = document.createElement("div");
+    wrapper.innerHTML = eeAdminBannerCardHtml();
+    var section = wrapper.firstChild;
+    anchor.appendChild(section);
+
+    var saveBtn = document.getElementById("eeSaveFiveBannersBtn");
+    if (saveBtn) {
+      saveBtn.onclick = function () {
+        if (typeof rtdb === "undefined") {
+          alert("Database not connected!");
+          return;
+        }
+        var slides = [];
+        for (var i = 1; i <= 5; i++) {
+          var imgVal = String((document.getElementById("eeAdminImg" + i) || {}).value || "").trim();
+          var linkVal = String((document.getElementById("eeAdminLink" + i) || {}).value || "").trim();
+          slides.push({
+            title: "নতুন অফার",
+            image: imgVal,
+            link: linkVal,
+            slideNo: i
+          });
+        }
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+        rtdb.ref("homeBanners").set(slides).then(function () {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Banners";
+          alert("Banners updated successfully!");
+        }).catch(function (err) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Banners";
+          alert("Save failed: " + (err && err.message ? err.message : "Unknown error"));
+        });
+      };
+    }
+
+    if (eeActiveSlides && eeActiveSlides.length) {
+      eeFillAdminBannerInputs(eeActiveSlides);
+    }
+  }
+
+  function eeBindClickableBannerLinks() {
+    var card = document.getElementById("eeOfferSliderCard");
+    if (!card) return;
+    var anchor = card.querySelector("a");
+    if (!anchor) return;
+    var current = eeActiveSlides[eeSlideIdx] || {};
+    var customLink = String(current.url || "").trim();
+    if (!customLink || customLink === "#jobs") {
+      anchor.removeAttribute("href");
+      anchor.style.cursor = "default";
+      anchor.onclick = function (e) {
+        e.preventDefault();
+      };
+    } else {
+      anchor.setAttribute("href", customLink);
+      anchor.setAttribute("target", "_blank");
+      anchor.setAttribute("rel", "noopener noreferrer");
+      anchor.style.cursor = "pointer";
+      anchor.onclick = null;
+    }
+  }
+
+  var _origRenderFive = eeRenderFiveOfferSlider;
+  eeRenderFiveOfferSlider = function (slidesData) {
+    _origRenderFive(slidesData);
+    eeBindClickableBannerLinks();
+  };
+
   function syncAuthBannerState() {
+    if (isAdminView()) {
+      var topBlock = document.getElementById("eeTopBannerBlock");
+      if (topBlock) topBlock.style.display = "none";
+      eeMountAdminBannerSection();
+      return;
+    }
     var block = document.getElementById("eeTopBannerBlock");
-    if (isAdminView() || !isUserLoggedIn()) {
+    if (!isUserLoggedIn()) {
       if (block) block.style.display = "none";
       return;
     }
@@ -2571,9 +2710,13 @@ route();
   if (typeof rtdb !== "undefined") {
     rtdb.ref("homeBanners").on("value", function (snap) {
       var val = snap.val();
-      if (val && !isAdminView() && isUserLoggedIn()) {
-        eeRenderFiveOfferSlider(val);
-        syncAuthBannerState();
+      if (val) {
+        eeActiveSlides = eeNormalizeSlides(val);
+        eeFillAdminBannerInputs(eeActiveSlides);
+        if (!isAdminView() && isUserLoggedIn()) {
+          eeRenderFiveOfferSlider(eeActiveSlides);
+          syncAuthBannerState();
+        }
       }
     });
   }
