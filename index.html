@@ -2306,30 +2306,41 @@ route();
     return false;
   }
 
-  function eeRenderFiveOfferSlider(slidesData) {
-    var block = document.getElementById("eeTopBannerBlock");
-    if (!block) return;
-
-    eeActiveSlides = eeNormalizeSlides(slidesData);
-    if (eeSlideIdx >= eeActiveSlides.length) eeSlideIdx = 0;
-
-    block.style.background = "rgba(139, 92, 246, 0.09)";
-    block.style.border = "1px solid rgba(167, 139, 250, 0.28)";
-    block.style.borderRadius = "16px";
-    block.style.padding = "10px";
-
-    eeCleanExtraBoxes(block);
-
-    var card = document.getElementById("eeOfferSliderCard");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "eeOfferSliderCard";
-      card.style.position = "relative";
-      card.style.borderRadius = "14px";
-      card.style.overflow = "hidden";
-      card.style.background = "linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(99, 102, 241, 0.12))";
-var eeActiveSlides = [];
+  var eeActiveSlides = [];
   var eeSlideIdx = 0;
+
+  function isAdminView() {
+    return String(location.hash || "").toLowerCase().indexOf("admin") !== -1;
+  }
+
+  function isUserLoggedIn() {
+    try {
+      if (typeof SESSION_UID !== "undefined" && String(SESSION_UID || "").trim()) return true;
+      var keys = Object.keys(localStorage || {});
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i] || "";
+        if (k.indexOf("firebase:authUser:") === 0) {
+          var raw = localStorage.getItem(k);
+          if (raw && raw !== "null") return true;
+        }
+        if (/uid|user|session|auth/i.test(k)) {
+          var v = localStorage.getItem(k);
+          if (v && v !== "null" && v !== "undefined" && String(v).trim().length > 0) {
+            return true;
+          }
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function eeEscapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function eeNormalizeSlides(data) {
     var list = [];
@@ -2356,7 +2367,12 @@ var eeActiveSlides = [];
     for (var i = 0; i < list.length && clean.length < 5; i++) {
       var item = list[i];
       if (typeof item === "string" && item.trim()) {
-        clean.push({ title: "নতুন অফার", image: item.trim(), url: "#jobs", slideNo: clean.length + 1 });
+        clean.push({
+          title: "নতুন অফার",
+          image: item.trim(),
+          url: "#jobs",
+          slideNo: clean.length + 1
+        });
       } else if (item && typeof item === "object") {
         var imgUrl = String(item.image || item.img || item.url || "").trim();
         var titleText = String(item.title || item.offerText || item.text || "নতুন অফার").trim();
@@ -2394,6 +2410,26 @@ var eeActiveSlides = [];
     }
   }
 
+  function eeEnsureAdSlot(block) {
+    var adSlot = document.getElementById("eeAdsterraSlot");
+    if (!adSlot) {
+      adSlot = document.createElement("div");
+      adSlot.id = "eeAdsterraSlot";
+      adSlot.style.marginTop = "10px";
+      adSlot.style.width = "100%";
+      adSlot.style.minHeight = "70px";
+      adSlot.style.borderRadius = "12px";
+      adSlot.style.background = "rgba(167, 139, 250, 0.05)";
+      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.25)";
+      adSlot.style.display = "flex";
+      adSlot.style.alignItems = "center";
+      adSlot.style.justifyContent = "center";
+      adSlot.style.overflow = "hidden";
+      block.appendChild(adSlot);
+    }
+    return adSlot;
+  }
+
   function eeRenderFiveOfferSlider(slidesData) {
     var block = document.getElementById("eeTopBannerBlock");
     if (!block) return;
@@ -2425,13 +2461,9 @@ var eeActiveSlides = [];
     }
 
     var current = eeActiveSlides[eeSlideIdx] || { title: "নতুন অফার", image: "", url: "#jobs", slideNo: 1 };
-    var safeTitle = String(current.title || "নতুন অফার")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-    var safeUrl = String(current.url || "#jobs").replace(/"/g, "&quot;");
-    var safeImg = String(current.image || "").replace(/"/g, "&quot;");
+    var safeTitle = eeEscapeHtml(current.title || "নতুন অফার");
+    var safeUrl = eeEscapeHtml(current.url || "#jobs");
+    var safeImg = eeEscapeHtml(current.image || "");
 
     var mediaHtml = safeImg
       ? '<img src="' + safeImg + '" alt="' + safeTitle + '" style="width:100%;height:165px;object-fit:cover;display:block;">'
@@ -2494,22 +2526,7 @@ var eeActiveSlides = [];
       };
     }
 
-    var adSlot = document.getElementById("eeAdsterraSlot");
-    if (!adSlot) {
-      adSlot = document.createElement("div");
-      adSlot.id = "eeAdsterraSlot";
-      adSlot.style.marginTop = "10px";
-      adSlot.style.width = "100%";
-      adSlot.style.minHeight = "70px";
-      adSlot.style.borderRadius = "12px";
-      adSlot.style.background = "rgba(167, 139, 250, 0.06)";
-      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.28)";
-      adSlot.style.display = "flex";
-      adSlot.style.alignItems = "center";
-      adSlot.style.justifyContent = "center";
-      adSlot.style.overflow = "hidden";
-      block.appendChild(adSlot);
-    }
+    eeEnsureAdSlot(block);
 
     if (!window.__eeFiveSecSlideTimer) {
       window.__eeFiveSecSlideTimer = setInterval(function () {
@@ -2531,7 +2548,9 @@ var eeActiveSlides = [];
     block = document.getElementById("eeTopBannerBlock");
     if (block) {
       block.style.display = "";
-      eeRenderFiveOfferSlider(eeActiveSlides.length ? eeActiveSlides : (typeof DEFAULT_BANNERS !== "undefined" ? DEFAULT_BANNERS : []));
+      eeRenderFiveOfferSlider(
+        eeActiveSlides.length ? eeActiveSlides : (typeof DEFAULT_BANNERS !== "undefined" ? DEFAULT_BANNERS : [])
+      );
     }
   }
 
@@ -2552,13 +2571,13 @@ var eeActiveSlides = [];
   if (typeof rtdb !== "undefined") {
     rtdb.ref("homeBanners").on("value", function (snap) {
       var val = snap.val();
-      if (val && !isAdminView() && isUserLoggedIn() && typeof renderSlider === "function") {
-        renderSlider(val);
+      if (val && !isAdminView() && isUserLoggedIn()) {
+        eeRenderFiveOfferSlider(val);
         syncAuthBannerState();
       }
     });
   }
 })();
-</script>
+ </script>
 </body>
 </html>
