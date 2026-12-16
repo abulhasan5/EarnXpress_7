@@ -2815,9 +2815,10 @@ route();
     } else {
       if (sliderCard) {
         sliderCard.style.setProperty("display", "none", "important");
+        sliderCard.setAttribute("aria-hidden", "true");
       }
     }
-  }
+      }
 
   function syncAuthBannerState() {
     eeApplyVisibilityRules();
