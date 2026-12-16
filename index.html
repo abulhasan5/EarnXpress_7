@@ -2281,66 +2281,61 @@ route();
     fillAdminInputs(DEFAULT_BANNERS);
   }
 
-var syncScheduled = false;
+  var isBannerSyncRunning = false;
 
   function isAdminRoute() {
     var h = String(location.hash || "").toLowerCase();
-    if (h.indexOf("admin") !== -1) return true;
-    var txt = (document.body && document.body.innerText) || "";
-    return txt.indexOf("Earn Express Admin Panel") !== -1;
+    return h.indexOf("admin") !== -1;
   }
 
   function removeBannerMount() {
     var el = document.getElementById("eeTopBannerBlock");
-    if (el && el.parentNode) el.parentNode.removeChild(el);
-  }
-
-  function syncAdminHide() {
-    if (isAdminRoute()) {
-      removeBannerMount();
-      return;
+    if (el && el.parentNode) {
+      el.parentNode.removeChild(el);
     }
-    hideOldHeroCard();
-    ensureHomeBannerMount();
   }
 
-  function scheduleSync() {
-    if (syncScheduled) return;
-    syncScheduled = true;
-    requestAnimationFrame(function () {
-      syncScheduled = false;
-      syncAdminHide();
-      if (!isAdminRoute() && activeSlides.length > 0) {
+  function applyBannerForRoute() {
+    if (isBannerSyncRunning) return;
+    isBannerSyncRunning = true;
+    try {
+      if (isAdminRoute()) {
+        removeBannerMount();
+        return;
+      }
+      if (typeof hideOldHeroCard === "function") hideOldHeroCard();
+      if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
+      if (typeof activeSlides !== "undefined" && activeSlides.length > 0 && typeof updateSlidePosition === "function") {
         updateSlidePosition();
       }
-    });
+    } finally {
+      isBannerSyncRunning = false;
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    syncAdminHide();
-    renderSlider(DEFAULT_BANNERS);
-    setTimeout(syncAdminHide, 400);
+    if (!isAdminRoute() && typeof renderSlider === "function" && typeof DEFAULT_BANNERS !== "undefined") {
+      renderSlider(DEFAULT_BANNERS);
+    }
+    applyBannerForRoute();
+    setTimeout(applyBannerForRoute, 300);
 
-    var rootTarget = document.getElementById("app") || document.getElementById("shell") || document.body;
-    if (rootTarget && typeof MutationObserver !== "undefined") {
+    var appRoot = document.getElementById("app") || document.getElementById("shell");
+    if (appRoot && typeof MutationObserver !== "undefined") {
       var observer = new MutationObserver(function () {
-        scheduleSync();
+        applyBannerForRoute();
       });
-      observer.observe(rootTarget, { childList: true, subtree: true });
+      observer.observe(appRoot, { childList: true, subtree: true });
     }
 
     window.addEventListener("hashchange", function () {
-      setTimeout(syncAdminHide, 60);
-    });
-
-    document.addEventListener("click", function () {
-      setTimeout(scheduleSync, 80);
+      setTimeout(applyBannerForRoute, 50);
     });
 
     if (typeof rtdb !== "undefined") {
       rtdb.ref("homeBanners").on("value", function (snap) {
         var val = snap.val();
-        if (val && !isAdminRoute()) {
+        if (val && !isAdminRoute() && typeof renderSlider === "function") {
           renderSlider(val);
         }
       });
