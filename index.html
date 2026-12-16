@@ -2747,15 +2747,63 @@ route();
 
   function eeIsHomeView() {
     var h = String(window.location.hash || "").toLowerCase().trim();
-    if (
-      h.indexOf("settings") !== -1 ||
-      h.indexOf("jobs") !== -1 ||
-      h.indexOf("tasks") !== -1 ||
-      h.indexOf("wallet") !== -1 ||
-      h.indexOf("menu") !== -1
-    ) {
-      return false;
+    var nonHomeKeys = [
+      "profile",
+      "edit",
+      "post",
+      "find",
+      "jobs",
+      "tasks",
+      "earnings",
+      "wallet",
+      "deposit",
+      "lucky",
+      "spin",
+      "withdraw",
+      "leaderboard",
+      "referrals",
+      "messages",
+      "rewards",
+      "vip",
+      "settings",
+      "menu",
+      "admin"
+    ];
+
+    for (var k = 0; k < nonHomeKeys.length; k++) {
+      if (h.indexOf(nonHomeKeys[k]) !== -1) {
+        return false;
+      }
     }
+
+    var headings = document.querySelectorAll("h1, h2, h3");
+    for (var i = 0; i < headings.length; i++) {
+      var txt = String(headings[i].textContent || "").trim().toLowerCase();
+      if (
+        txt === "settings" ||
+        txt === "deposit" ||
+        txt === "withdraw" ||
+        txt === "rewards & vip" ||
+        txt === "vip" ||
+        txt === "my profile" ||
+        txt === "profile" ||
+        txt === "messages" ||
+        txt === "referrals" ||
+        txt === "leaderboard" ||
+        txt === "lucky spin" ||
+        txt === "earnings & wallet" ||
+        txt === "my jobs (posted)" ||
+        txt === "my tasks" ||
+        txt === "post a job" ||
+        txt === "find micro jobs"
+      ) {
+        var rect = headings[i].getBoundingClientRect();
+        if (rect && rect.height > 0) return false;
+      }
+    }
+
+    return true;
+  }
     var headings = document.querySelectorAll("h1, h2, h3");
     for (var i = 0; i < headings.length; i++) {
       var txt = String(headings[i].textContent || "").trim().toLowerCase();
