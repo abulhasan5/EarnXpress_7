@@ -1265,7 +1265,7 @@ function submitDeposit() {
   var trx = ($('#dt').value || '').trim().toUpperCase();
   var amt = +$('#da').value || 0;
   if (trx.length < 5) return toast(Z('সঠিক TrxID দিন', 'Enter valid TrxID'));
-  if (amt < 10) return toast(Z('সর্বনিম্ন ১০ টাকা ডিপোজিট করুন', 'Minimum deposit ৳10'));
+  if (amt < 10) return toast(Z('সর্বনিম্ন ১০০ টাকা ডিপোজিট করুন', 'Minimum deposit ৳10'));
   if (DB.deposits.some(function(d) { return d.trx === trx; })) {
     return toast(Z('এই TrxID আগেই জমা দেওয়া হয়েছে', 'TrxID already submitted'));
   }
@@ -2057,6 +2057,245 @@ function closeAppDownloadPopup() {
   if (pop) pop.remove();
 }
 route();
+  (function () {
+  var MAX_SLIDES = 5;
+  var DEFAULT_BANNERS = {
+    offerText: "Special Offer",
+    linkUrl: "#jobs",
+    images: [
+      "https://via.placeholder.com/800x360/4c1d95/ffffff?text=Banner+1",
+      "https://via.placeholder.com/800x360/5b21b6/ffffff?text=Banner+2",
+      "https://via.placeholder.com/800x360/6d28d9/ffffff?text=Banner+3"
+    ]
+  };
+
+  var currentIndex = 0;
+  var activeSlides = [];
+  var autoTimer = null;
+
+  function hideOldHeroCard() {
+    var candidates = document.querySelectorAll("div, section, article");
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (el.id === "eeTopBannerBlock" || el.id === "app" || el.id === "shell") continue;
+      var txt = (el.innerText || "").trim();
+      var hasHeroText = txt.indexOf("Do Micro Tasks") !== -1 || txt.indexOf("Find Jobs") !== -1;
+      var hasStatsText = txt.indexOf("Active Jobs") !== -1 || txt.indexOf("Approved Tasks") !== -1;
+      if (hasHeroText && !hasStatsText && el.offsetHeight > 140 && el.offsetHeight < 520) {
+        el.style.display = "none";
+      }
+    }
+  }
+
+  function ensureHomeBannerMount() {
+    if (document.getElementById("eeTopBannerBlock")) return;
+    var main = document.getElementById("app") || document.querySelector("main") || document.body;
+    if (!main) return;
+
+    var block = document.createElement("div");
+    block.id = "eeTopBannerBlock";
+    block.style.cssText = "margin:12px 0 16px;";
+    block.innerHTML =
+      '<div id="eeOfferSlider" style="position:relative;width:100%;height:190px;border-radius:16px;overflow:hidden;background:#1e1633;border:1px solid rgba(255,255,255,0.12);">' +
+        '<div id="eeSliderTrack" style="display:flex;width:100%;height:100%;transition:transform 0.4s ease;"></div>' +
+        '<button type="button" id="eePrevSlide" aria-label="Previous slide" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,0.45);color:#fff;font-size:18px;cursor:pointer;">&#8249;</button>' +
+        '<button type="button" id="eeNextSlide" aria-label="Next slide" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,0.45);color:#fff;font-size:18px;cursor:pointer;">&#8250;</button>' +
+        '<div id="eeSliderDots" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;"></div>' +
+      '</div>' +
+      '<div id="eeHomeAdSlot" style="margin-top:12px;min-height:60px;border-radius:12px;border:1px dashed rgba(255,255,255,0.18);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;"></div>';
+
+    main.insertBefore(block, main.firstChild);
+    bindSliderControls();
+  }
+
+  function ensureAdminBannerBox() {
+    if (document.getElementById("eeAdminBannerBox")) return;
+    var adminContainer =
+      document.querySelector('[id*="admin"]') ||
+      document.querySelector('[class*="admin"]');
+    if (!adminContainer) return;
+
+    var box = document.createElement("div");
+    box.id = "eeAdminBannerBox";
+    box.style.cssText = "padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);margin-top:14px;background:rgba(20,20,31,0.75);";
+    box.innerHTML =
+      '<h3 style="margin:0 0 10px;font-size:16px;color:#fff;">Home Offer Slider (Up to 5 Images)</h3>' +
+      '<input type="text" id="eeOfferTextInput" placeholder="Offer badge or title (optional)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeBannerLinkInput" placeholder="Click destination URL (https://...)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeImg1Input" placeholder="Image 1 URL (https://...)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeImg2Input" placeholder="Image 2 URL (https://...)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeImg3Input" placeholder="Image 3 URL (https://...)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeImg4Input" placeholder="Image 4 URL (https://...)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<input type="url" id="eeImg5Input" placeholder="Image 5 URL (https://...)" style="width:100%;padding:10px;margin-bottom:10px;border-radius:10px;border:1px solid #444;background:#14141f;color:#fff;">' +
+      '<button type="button" id="eeSaveBannerBtn" style="width:100%;padding:12px;border:none;border-radius:10px;background:#7c3aed;color:#fff;font-weight:600;cursor:pointer;">Save Banner Slider</button>';
+
+    adminContainer.appendChild(box);
+    bindSaveButton();
+  }
+
+  function renderSlider(data) {
+    ensureHomeBannerMount();
+    var track = document.getElementById("eeSliderTrack");
+    var dotsWrap = document.getElementById("eeSliderDots");
+    if (!track || !dotsWrap) return;
+
+    var rawImages = Array.isArray(data && data.images) ? data.images : [];
+    activeSlides = rawImages
+      .map(function (u) { return String(u || "").trim(); })
+      .filter(function (u) { return u.length > 0; })
+      .slice(0, MAX_SLIDES);
+
+    if (activeSlides.length === 0) {
+      activeSlides = DEFAULT_BANNERS.images.slice(0, MAX_SLIDES);
+    }
+
+    var offerText = (data && data.offerText) ? String(data.offerText).trim() : "";
+    var linkUrl = (data && data.linkUrl) ? String(data.linkUrl).trim() : "#jobs";
+    currentIndex = 0;
+
+    track.innerHTML = activeSlides.map(function (imgUrl) {
+      var badgeHtml = offerText
+        ? '<span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.65);color:#fbbf24;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;">' + offerText + '</span>'
+        : "";
+      return '<a href="' + linkUrl + '" style="position:relative;flex:0 0 100%;width:100%;height:100%;display:block;text-decoration:none;">' +
+        badgeHtml +
+        '<img src="' + imgUrl + '" alt="Offer Banner" style="width:100%;height:100%;object-fit:cover;display:block;">' +
+        '</a>';
+    }).join("");
+
+    dotsWrap.innerHTML = activeSlides.map(function (_, idx) {
+      return '<button type="button" data-slide="' + idx + '" aria-label="Slide ' + (idx + 1) + '" style="width:8px;height:8px;border-radius:50%;border:none;padding:0;cursor:pointer;background:' + (idx === 0 ? "#ffffff" : "rgba(255,255,255,0.4)") + ';"></button>';
+    }).join("");
+
+    updateSlidePosition();
+    restartAutoSlide();
+  }
+
+  function updateSlidePosition() {
+    var track = document.getElementById("eeSliderTrack");
+    var dotsWrap = document.getElementById("eeSliderDots");
+    if (!track || activeSlides.length === 0) return;
+
+    track.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
+    if (dotsWrap) {
+      var dots = dotsWrap.querySelectorAll("button");
+      dots.forEach(function (dot, idx) {
+        dot.style.background = idx === currentIndex ? "#ffffff" : "rgba(255,255,255,0.4)";
+      });
+    }
+  }
+
+  function goToSlide(idx) {
+    if (activeSlides.length === 0) return;
+    currentIndex = (idx + activeSlides.length) % activeSlides.length;
+    updateSlidePosition();
+  }
+
+  function restartAutoSlide() {
+    if (autoTimer) clearInterval(autoTimer);
+    if (activeSlides.length > 1) {
+      autoTimer = setInterval(function () {
+        goToSlide(currentIndex + 1);
+      }, 3500);
+    }
+  }
+
+  function fillAdminInputs(data) {
+    ensureAdminBannerBox();
+    var d = data || DEFAULT_BANNERS;
+    var imgs = Array.isArray(d.images) ? d.images : [];
+    var offerEl = document.getElementById("eeOfferTextInput");
+    var linkEl = document.getElementById("eeBannerLinkInput");
+    if (offerEl) offerEl.value = d.offerText || "";
+    if (linkEl) linkEl.value = d.linkUrl || "";
+
+    for (var i = 1; i <= MAX_SLIDES; i++) {
+      var inp = document.getElementById("eeImg" + i + "Input");
+      if (inp) inp.value = imgs[i - 1] || "";
+    }
+  }
+
+  function bindSliderControls() {
+    var prevBtn = document.getElementById("eePrevSlide");
+    var nextBtn = document.getElementById("eeNextSlide");
+    var dotsWrap = document.getElementById("eeSliderDots");
+
+    if (prevBtn && !prevBtn.dataset.bound) {
+      prevBtn.dataset.bound = "1";
+      prevBtn.addEventListener("click", function () {
+        goToSlide(currentIndex - 1);
+        restartAutoSlide();
+      });
+    }
+    if (nextBtn && !nextBtn.dataset.bound) {
+      nextBtn.dataset.bound = "1";
+      nextBtn.addEventListener("click", function () {
+        goToSlide(currentIndex + 1);
+        restartAutoSlide();
+      });
+    }
+    if (dotsWrap && !dotsWrap.dataset.bound) {
+      dotsWrap.dataset.bound = "1";
+      dotsWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-slide]");
+        if (!btn) return;
+        goToSlide(parseInt(btn.getAttribute("data-slide"), 10) || 0);
+        restartAutoSlide();
+      });
+    }
+  }
+
+  function bindSaveButton() {
+    var saveBtn = document.getElementById("eeSaveBannerBtn");
+    if (saveBtn && !saveBtn.dataset.bound && typeof rtdb !== "undefined") {
+      saveBtn.dataset.bound = "1";
+      saveBtn.addEventListener("click", function () {
+        var offerText = (document.getElementById("eeOfferTextInput") || {}).value || "";
+        var linkUrl = (document.getElementById("eeBannerLinkInput") || {}).value || "#jobs";
+        var images = [];
+        for (var i = 1; i <= MAX_SLIDES; i++) {
+          var el = document.getElementById("eeImg" + i + "Input");
+          var val = el ? String(el.value || "").trim() : "";
+          if (val) images.push(val);
+        }
+        var payload = {
+          offerText: offerText.trim(),
+          linkUrl: linkUrl.trim() || "#jobs",
+          images: images.slice(0, MAX_SLIDES),
+          updatedAt: Date.now()
+        };
+        rtdb.ref("homeBanners").set(payload).then(function () {
+          alert("Banner slider updated!");
+        }).catch(function (err) {
+          alert("Save failed: " + err.message);
+        });
+      });
+    }
+  }
+
+  function initAll() {
+    hideOldHeroCard();
+    ensureHomeBannerMount();
+    ensureAdminBannerBox();
+    renderSlider(DEFAULT_BANNERS);
+    fillAdminInputs(DEFAULT_BANNERS);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initAll();
+    setTimeout(initAll, 400);
+
+    if (typeof rtdb !== "undefined") {
+      rtdb.ref("homeBanners").on("value", function (snap) {
+        var val = snap.val();
+        if (val) {
+          renderSlider(val);
+          fillAdminInputs(val);
+        }
+      });
+    }
+  });
+})();
 </script>
 </body>
 </html>
