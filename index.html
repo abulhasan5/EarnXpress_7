@@ -2657,29 +2657,56 @@ route();
     }
   }
 
+  function eeNormalizeClickUrl(raw) {
+    var u = String(raw || "").trim();
+    if (!u || u === "#" || u.toLowerCase() === "#jobs") return "";
+    if (!/^https?:\/\//i.test(u) && !/^\//.test(u) && u.indexOf("#") !== 0) {
+      u = "https://" + u;
+    }
+    return u;
+  }
+
   function eeBindClickableBannerLinks() {
     var card = document.getElementById("eeOfferSliderCard");
     if (!card) return;
-    var anchor = card.querySelector("a");
-    if (!anchor) return;
+
     var current = eeActiveSlides[eeSlideIdx] || {};
-    var customLink = String(current.url || current.link || "").trim();
-    if (!customLink || customLink === "#jobs") {
-      anchor.removeAttribute("href");
-      anchor.style.cursor = "default";
-      anchor.onclick = function (e) {
-        e.preventDefault();
-      };
-    } else {
-      anchor.setAttribute("href", customLink);
+    var targetUrl = eeNormalizeClickUrl(current.url || current.link || "");
+    var anchor = card.querySelector("a");
+
+    if (!targetUrl) {
+      if (anchor) {
+        anchor.removeAttribute("href");
+        anchor.style.cursor = "default";
+        anchor.onclick = function (e) {
+          e.preventDefault();
+        };
+      }
+      card.style.cursor = "default";
+      card.onclick = null;
+      return;
+    }
+
+    if (anchor) {
+      anchor.setAttribute("href", targetUrl);
       anchor.setAttribute("target", "_blank");
       anchor.setAttribute("rel", "noopener noreferrer");
       anchor.style.cursor = "pointer";
+      anchor.style.position = "relative";
+      anchor.style.zIndex = "2";
       anchor.onclick = function (e) {
         e.preventDefault();
-        window.open(customLink, "_blank", "noopener,noreferrer");
+        e.stopPropagation();
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
       };
     }
+
+    card.style.cursor = "pointer";
+    card.onclick = function (e) {
+      if (e.target && e.target.closest && e.target.closest("button")) return;
+      e.preventDefault();
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    };
   }
 
   var _origRenderFive = eeRenderFiveOfferSlider;
