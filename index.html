@@ -2281,66 +2281,23 @@ route();
     fillAdminInputs(DEFAULT_BANNERS);
   }
 
-  var isBannerSyncRunning = false;
-
-  function isAdminRoute() {
-    var h = String(location.hash || "").toLowerCase();
-    return h.indexOf("admin") !== -1;
-  }
-
-  function removeBannerMount() {
-    var el = document.getElementById("eeTopBannerBlock");
-    if (el && el.parentNode) {
-      el.parentNode.removeChild(el);
-    }
-  }
-
-  function applyBannerForRoute() {
-    if (isBannerSyncRunning) return;
-    isBannerSyncRunning = true;
-    try {
-      if (isAdminRoute()) {
-        removeBannerMount();
-        return;
-      }
-      if (typeof hideOldHeroCard === "function") hideOldHeroCard();
-      if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
-      if (typeof activeSlides !== "undefined" && activeSlides.length > 0 && typeof updateSlidePosition === "function") {
-        updateSlidePosition();
-      }
-    } finally {
-      isBannerSyncRunning = false;
+  function toggleAdminBannerHide() {
+    var block = document.getElementById("eeTopBannerBlock");
+    var isAdmin = String(location.hash || "").toLowerCase().indexOf("admin") !== -1;
+    if (block) {
+      block.style.display = isAdmin ? "none" : "";
     }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (!isAdminRoute() && typeof renderSlider === "function" && typeof DEFAULT_BANNERS !== "undefined") {
-      renderSlider(DEFAULT_BANNERS);
-    }
-    applyBannerForRoute();
-    setTimeout(applyBannerForRoute, 300);
-
-    var appRoot = document.getElementById("app") || document.getElementById("shell");
-    if (appRoot && typeof MutationObserver !== "undefined") {
-      var observer = new MutationObserver(function () {
-        applyBannerForRoute();
-      });
-      observer.observe(appRoot, { childList: true, subtree: true });
-    }
-
-    window.addEventListener("hashchange", function () {
-      setTimeout(applyBannerForRoute, 50);
-    });
-
-    if (typeof rtdb !== "undefined") {
-      rtdb.ref("homeBanners").on("value", function (snap) {
-        var val = snap.val();
-        if (val && !isAdminRoute() && typeof renderSlider === "function") {
-          renderSlider(val);
-        }
-      });
-    }
+    toggleAdminBannerHide();
+    setTimeout(toggleAdminBannerHide, 300);
   });
+
+  window.addEventListener("hashchange", function () {
+    setTimeout(toggleAdminBannerHide, 60);
+  });
+})();
 </script>
 </body>
 </html>
