@@ -2790,6 +2790,7 @@ route();
       var block = document.getElementById("eeTopBannerBlock");
       var sliderCard = document.getElementById("eeOfferSliderCard");
       var adSlot = document.getElementById("eeAdsterraSlot");
+      var onHome = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
 
       if (typeof isAdminView === "function" && isAdminView()) {
         if (block) block.style.setProperty("display", "none", "important");
@@ -2811,7 +2812,7 @@ route();
       if (typeof hideOldHeroCard === "function") {
         hideOldHeroCard();
       }
-      if (typeof ensureHomeBannerMount === "function") {
+      if (onHome && typeof ensureHomeBannerMount === "function") {
         ensureHomeBannerMount();
       }
 
@@ -2823,22 +2824,41 @@ route();
         block.style.removeProperty("display");
       }
 
-      if (sliderCard) {
-        sliderCard.style.setProperty("display", "none", "important");
-        sliderCard.style.setProperty("height", "0", "important");
-        sliderCard.style.setProperty("min-height", "0", "important");
-        sliderCard.style.setProperty("margin", "0", "important");
-        sliderCard.style.setProperty("padding", "0", "important");
-        sliderCard.setAttribute("aria-hidden", "true");
-      }
-
       if (adSlot) {
         adSlot.style.setProperty("display", "block", "important");
         adSlot.style.setProperty("min-height", "90px", "important");
         adSlot.style.setProperty("width", "100%", "important");
       }
+
+      if (onHome) {
+        if (sliderCard) {
+          sliderCard.style.removeProperty("display");
+          sliderCard.style.removeProperty("height");
+          sliderCard.style.removeProperty("min-height");
+          sliderCard.style.removeProperty("margin");
+          sliderCard.style.removeProperty("padding");
+          sliderCard.removeAttribute("aria-hidden");
+        }
+        if (typeof eeRenderFiveOfferSlider === "function") {
+          eeRenderFiveOfferSlider(
+            typeof eeActiveSlides !== "undefined" && eeActiveSlides && eeActiveSlides.length
+              ? eeActiveSlides
+              : []
+          );
+        }
+      } else {
+        if (sliderCard) {
+          sliderCard.style.setProperty("display", "none", "important");
+          sliderCard.style.setProperty("height", "0", "important");
+          sliderCard.style.setProperty("min-height", "0", "important");
+          sliderCard.style.setProperty("margin", "0", "important");
+          sliderCard.style.setProperty("padding", "0", "important");
+          sliderCard.setAttribute("aria-hidden", "true");
+        }
+      }
     } catch (e) {}
   }
+  
   function syncAuthBannerState() {
     eeApplyVisibilityRules();
   }
