@@ -2825,17 +2825,17 @@ route();
 
       if (sliderCard) {
         sliderCard.style.setProperty("display", "none", "important");
+        sliderCard.style.setProperty("height", "0", "important");
+        sliderCard.style.setProperty("min-height", "0", "important");
+        sliderCard.style.setProperty("margin", "0", "important");
+        sliderCard.style.setProperty("padding", "0", "important");
         sliderCard.setAttribute("aria-hidden", "true");
       }
 
       if (adSlot) {
         adSlot.style.setProperty("display", "block", "important");
         adSlot.style.setProperty("min-height", "90px", "important");
-        if (typeof eeRenderAdsterraSlot === "function") {
-          eeRenderAdsterraSlot(adSlot);
-        } else if (typeof eeMountAdsterra === "function") {
-          eeMountAdsterra(adSlot);
-        }
+        adSlot.style.setProperty("width", "100%", "important");
       }
     } catch (e) {}
   }
