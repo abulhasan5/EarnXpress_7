@@ -2306,22 +2306,104 @@ route();
     return false;
   }
 
-  function styleSliderAndAdSlot() {
+  function eeRenderFiveOfferSlider(slidesData) {
     var block = document.getElementById("eeTopBannerBlock");
     if (!block) return;
+
+    eeActiveSlides = eeNormalizeSlides(slidesData);
+    if (eeSlideIdx >= eeActiveSlides.length) eeSlideIdx = 0;
 
     block.style.background = "rgba(139, 92, 246, 0.09)";
     block.style.border = "1px solid rgba(167, 139, 250, 0.28)";
     block.style.borderRadius = "16px";
     block.style.padding = "10px";
 
-    var imgs = block.querySelectorAll("img");
-    for (var i = 0; i < imgs.length; i++) {
-      imgs[i].style.width = "100%";
-      imgs[i].style.height = "165px";
-      imgs[i].style.objectFit = "cover";
-      imgs[i].style.borderRadius = "12px";
-      imgs[i].style.display = "block";
+    eeCleanExtraBoxes(block);
+
+    var card = document.getElementById("eeOfferSliderCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "eeOfferSliderCard";
+      card.style.position = "relative";
+      card.style.borderRadius = "14px";
+      card.style.overflow = "hidden";
+      card.style.background = "linear-gradient(135deg, rgba(167, 139, 250, 0.16), rgba(99, 102, 241, 0.12))";
+      card.style.border = "1px solid rgba(196, 181, 253, 0.25)";
+      card.style.minHeight = "165px";
+      card.style.display = "flex";
+      card.style.alignItems = "center";
+      card.style.justifyContent = "center";
+      block.insertBefore(card, block.firstChild);
+    }
+
+    var current = eeActiveSlides[eeSlideIdx] || { title: "নতুন অফার", image: "", url: "#jobs", slideNo: 1 };
+    var safeTitle = String(current.title || "নতুন অফার")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    var safeUrl = String(current.url || "#jobs").replace(/"/g, "&quot;");
+    var safeImg = String(current.image || "").replace(/"/g, "&quot;");
+
+    var mediaHtml = safeImg
+      ? '<img src="' + safeImg + '" alt="' + safeTitle + '" style="width:100%;height:165px;object-fit:cover;display:block;">'
+      : '<div style="width:100%;height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;">' +
+          '<span style="font-size:18px;font-weight:700;color:#ede9fe;letter-spacing:0.2px;">' + safeTitle + '</span>' +
+          '<span style="font-size:12px;color:rgba(237,233,254,0.75);">অফার ' + current.slideNo + ' / 5</span>' +
+        '</div>';
+
+    var dotsHtml = "";
+    for (var d = 0; d < 5; d++) {
+      var activeDot = d === eeSlideIdx;
+      dotsHtml +=
+        '<button type="button" data-ee-dot="' + d + '" aria-label="Slide ' + (d + 1) + '" ' +
+        'style="width:' + (activeDot ? "18px" : "8px") + ';height:8px;border-radius:999px;border:none;cursor:pointer;' +
+        'background:' + (activeDot ? "#ffffff" : "rgba(255,255,255,0.45)") + ';transition:all 0.2s ease;"></button>';
+    }
+
+    card.innerHTML =
+      '<a href="' + safeUrl + '" style="display:block;width:100%;text-decoration:none;color:inherit;">' + mediaHtml + '</a>' +
+      '<button type="button" id="eePrevOfferBtn" aria-label="Previous" ' +
+        'style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;' +
+        'border:1px solid rgba(255,255,255,0.22);background:rgba(15,10,30,0.45);color:#fff;font-size:16px;cursor:pointer;' +
+        'display:flex;align-items:center;justify-content:center;">&#8249;</button>' +
+      '<button type="button" id="eeNextOfferBtn" aria-label="Next" ' +
+        'style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;' +
+        'border:1px solid rgba(255,255,255,0.22);background:rgba(15,10,30,0.45);color:#fff;font-size:16px;cursor:pointer;' +
+        'display:flex;align-items:center;justify-content:center;">&#8250;</button>' +
+      '<div id="eeOfferDots" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;">' +
+        dotsHtml +
+      '</div>';
+
+    var prevBtn = document.getElementById("eePrevOfferBtn");
+    var nextBtn = document.getElementById("eeNextOfferBtn");
+    if (prevBtn) {
+      prevBtn.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        eeSlideIdx = (eeSlideIdx - 1 + 5) % 5;
+        eeRenderFiveOfferSlider(eeActiveSlides);
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        eeSlideIdx = (eeSlideIdx + 1) % 5;
+        eeRenderFiveOfferSlider(eeActiveSlides);
+      };
+    }
+    var dotBtns = card.querySelectorAll("[data-ee-dot]");
+    for (var k = 0; k < dotBtns.length; k++) {
+      dotBtns[k].onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var targetIdx = parseInt(this.getAttribute("data-ee-dot"), 10);
+        if (!isNaN(targetIdx)) {
+          eeSlideIdx = targetIdx;
+          eeRenderFiveOfferSlider(eeActiveSlides);
+        }
+      };
     }
 
     var adSlot = document.getElementById("eeAdsterraSlot");
@@ -2330,10 +2412,10 @@ route();
       adSlot.id = "eeAdsterraSlot";
       adSlot.style.marginTop = "10px";
       adSlot.style.width = "100%";
-      adSlot.style.minHeight = "90px";
+      adSlot.style.minHeight = "70px";
       adSlot.style.borderRadius = "12px";
       adSlot.style.background = "rgba(167, 139, 250, 0.06)";
-      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.3)";
+      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.28)";
       adSlot.style.display = "flex";
       adSlot.style.alignItems = "center";
       adSlot.style.justifyContent = "center";
@@ -2344,35 +2426,9 @@ route();
     if (!window.__eeFiveSecSlideTimer) {
       window.__eeFiveSecSlideTimer = setInterval(function () {
         if (isAdminView() || !isUserLoggedIn()) return;
-        var b = document.getElementById("eeTopBannerBlock");
-        if (!b) return;
-        var nextBtn = b.querySelector("[data-next], .next, .ee-next, button[aria-label*='next' i]");
-        if (nextBtn && typeof nextBtn.click === "function") {
-          nextBtn.click();
-          return;
-        }
-        if (typeof activeSlides !== "undefined" && Array.isArray(activeSlides) && activeSlides.length > 1) {
-          if (typeof currentSlideIndex !== "undefined") {
-            currentSlideIndex = (currentSlideIndex + 1) % activeSlides.length;
-            if (typeof updateSlidePosition === "function") updateSlidePosition();
-          }
-        }
+        eeSlideIdx = (eeSlideIdx + 1) % 5;
+        eeRenderFiveOfferSlider(eeActiveSlides);
       }, 5000);
-    }
-  }
-
-  function syncAuthBannerState() {
-    var block = document.getElementById("eeTopBannerBlock");
-    if (isAdminView() || !isUserLoggedIn()) {
-      if (block) block.style.display = "none";
-      return;
-    }
-    if (typeof hideOldHeroCard === "function") hideOldHeroCard();
-    if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
-    block = document.getElementById("eeTopBannerBlock");
-    if (block) {
-      block.style.display = "";
-      styleSliderAndAdSlot();
     }
   }
 
