@@ -2804,16 +2804,6 @@ route();
 
     return true;
   }
-    var headings = document.querySelectorAll("h1, h2, h3");
-    for (var i = 0; i < headings.length; i++) {
-      var txt = String(headings[i].textContent || "").trim().toLowerCase();
-      if (txt === "settings") {
-        var rect = headings[i].getBoundingClientRect();
-        if (rect && rect.height > 0) return false;
-      }
-    }
-    return true;
-  }
 
   function eeApplyVisibilityRules() {
     var block = document.getElementById("eeTopBannerBlock");
@@ -2846,26 +2836,30 @@ route();
     adSlot = document.getElementById("eeAdsterraSlot");
 
     if (block) {
-      block.style.setProperty("display", "block", "important");
+      block.style.removeProperty("display");
     }
 
     if (adSlot) {
-      adSlot.style.setProperty("display", "block", "important");
+      adSlot.style.removeProperty("display");
     }
 
     if (onHome) {
       if (sliderCard) {
-        sliderCard.style.setProperty("display", "block", "important");
+        sliderCard.style.removeProperty("display");
+        sliderCard.removeAttribute("aria-hidden");
       }
-      eeRenderFiveOfferSlider(
-        eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []
-      );
+      if (typeof eeRenderFiveOfferSlider === "function") {
+        eeRenderFiveOfferSlider(
+          eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []
+        );
+      }
     } else {
       if (sliderCard) {
         sliderCard.style.setProperty("display", "none", "important");
         sliderCard.setAttribute("aria-hidden", "true");
       }
     }
+      }
       }
 
   function syncAuthBannerState() {
