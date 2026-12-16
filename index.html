@@ -2281,22 +2281,66 @@ route();
     fillAdminInputs(DEFAULT_BANNERS);
   }
 
-  function toggleAdminBannerHide() {
+  function isAdminView() {
+    return String(location.hash || "").toLowerCase().indexOf("admin") !== -1;
+  }
+
+  function isUserLoggedIn() {
+    try {
+      if (typeof SESSION_UID !== "undefined" && String(SESSION_UID || "").trim()) return true;
+      var keys = Object.keys(localStorage || {});
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i] || "";
+        if (k.indexOf("firebase:authUser:") === 0) {
+          var raw = localStorage.getItem(k);
+          if (raw && raw !== "null") return true;
+        }
+        if (/uid|user|session|auth/i.test(k)) {
+          var v = localStorage.getItem(k);
+          if (v && v !== "null" && v !== "undefined" && String(v).trim().length > 0) {
+            return true;
+          }
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function syncAuthBannerState() {
     var block = document.getElementById("eeTopBannerBlock");
-    var isAdmin = String(location.hash || "").toLowerCase().indexOf("admin") !== -1;
-    if (block) {
-      block.style.display = isAdmin ? "none" : "";
+    if (isAdminView() || !isUserLoggedIn()) {
+      if (block) block.style.display = "none";
+      return;
     }
+    if (typeof hideOldHeroCard === "function") hideOldHeroCard();
+    if (typeof ensureHomeBannerMount === "function") ensureHomeBannerMount();
+    block = document.getElementById("eeTopBannerBlock");
+    if (block) block.style.display = "";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    toggleAdminBannerHide();
-    setTimeout(toggleAdminBannerHide, 300);
+    syncAuthBannerState();
+    setTimeout(syncAuthBannerState, 400);
+    setTimeout(syncAuthBannerState, 1200);
   });
 
   window.addEventListener("hashchange", function () {
-    setTimeout(toggleAdminBannerHide, 60);
+    setTimeout(syncAuthBannerState, 80);
   });
+
+  document.addEventListener("click", function () {
+    setTimeout(syncAuthBannerState, 150);
+  });
+
+  if (typeof rtdb !== "undefined") {
+    rtdb.ref("homeBanners").on("value", function (snap) {
+      var val = snap.val();
+      if (val && !isAdminView() && isUserLoggedIn() && typeof renderSlider === "function") {
+        renderSlider(val);
+        syncAuthBannerState();
+      }
+    });
+  }
 })();
 </script>
 </body>
