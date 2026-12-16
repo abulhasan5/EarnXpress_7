@@ -2745,122 +2745,132 @@ route();
     eeBindClickableBannerLinks();
   };
 
+  
   function eeIsHomeView() {
-    var h = String(window.location.hash || "").toLowerCase().trim();
-    var nonHomeKeys = [
-      "profile",
-      "edit",
-      "post",
-      "find",
-      "jobs",
-      "tasks",
-      "earnings",
-      "wallet",
-      "deposit",
-      "lucky",
-      "spin",
-      "withdraw",
-      "leaderboard",
-      "referrals",
-      "messages",
-      "rewards",
-      "vip",
-      "settings",
-      "menu",
-      "admin"
-    ];
+    try {
+      var h = String(window.location.hash || "").toLowerCase().trim();
+      var nonHomeKeys = [
+        "profile",
+        "edit",
+        "post",
+        "find",
+        "jobs",
+        "tasks",
+        "earnings",
+        "wallet",
+        "deposit",
+        "lucky",
+        "spin",
+        "withdraw",
+        "leaderboard",
+        "referrals",
+        "messages",
+        "rewards",
+        "vip",
+        "settings",
+        "menu",
+        "admin"
+      ];
 
-    for (var k = 0; k < nonHomeKeys.length; k++) {
-      if (h.indexOf(nonHomeKeys[k]) !== -1) {
-        return false;
+      for (var k = 0; k < nonHomeKeys.length; k++) {
+        if (h.indexOf(nonHomeKeys[k]) !== -1) {
+          return false;
+        }
       }
-    }
 
-    var headings = document.querySelectorAll("h1, h2, h3");
-    for (var i = 0; i < headings.length; i++) {
-      var txt = String(headings[i].textContent || "").trim().toLowerCase();
-      if (
-        txt === "settings" ||
-        txt === "deposit" ||
-        txt === "withdraw" ||
-        txt === "rewards & vip" ||
-        txt === "vip" ||
-        txt === "my profile" ||
-        txt === "profile" ||
-        txt === "messages" ||
-        txt === "referrals" ||
-        txt === "leaderboard" ||
-        txt === "lucky spin" ||
-        txt === "earnings & wallet" ||
-        txt === "my jobs (posted)" ||
-        txt === "my tasks" ||
-        txt === "post a job" ||
-        txt === "find micro jobs"
-      ) {
-        var rect = headings[i].getBoundingClientRect();
-        if (rect && rect.height > 0) return false;
+      var headings = document.querySelectorAll("h1, h2, h3");
+      for (var i = 0; i < headings.length; i++) {
+        var txt = String(headings[i].textContent || "").trim().toLowerCase();
+        if (
+          txt === "settings" ||
+          txt === "deposit" ||
+          txt === "withdraw" ||
+          txt === "rewards & vip" ||
+          txt === "vip" ||
+          txt === "my profile" ||
+          txt === "profile" ||
+          txt === "messages" ||
+          txt === "referrals" ||
+          txt === "leaderboard" ||
+          txt === "lucky spin" ||
+          txt === "earnings & wallet" ||
+          txt === "my jobs (posted)" ||
+          txt === "my tasks" ||
+          txt === "post a job" ||
+          txt === "find micro jobs"
+        ) {
+          var rect = headings[i].getBoundingClientRect();
+          if (rect && rect.height > 0) return false;
+        }
       }
-    }
+    } catch (e) {}
 
     return true;
   }
 
   function eeApplyVisibilityRules() {
-    var block = document.getElementById("eeTopBannerBlock");
-    var sliderCard = document.getElementById("eeOfferSliderCard");
-    var adSlot = document.getElementById("eeAdsterraSlot");
-    var onHome = eeIsHomeView();
+    try {
+      var block = document.getElementById("eeTopBannerBlock");
+      var sliderCard = document.getElementById("eeOfferSliderCard");
+      var adSlot = document.getElementById("eeAdsterraSlot");
+      var onHome = eeIsHomeView();
 
-    if (isAdminView()) {
-      if (block) block.style.setProperty("display", "none", "important");
-      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
-      if (adSlot) adSlot.style.setProperty("display", "none", "important");
-      eeMountAdminBannerSection();
-      return;
-    }
-
-    if (!isUserLoggedIn()) {
-      if (block) block.style.setProperty("display", "none", "important");
-      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
-      if (adSlot) adSlot.style.setProperty("display", "none", "important");
-      return;
-    }
-
-    if (typeof hideOldHeroCard === "function") hideOldHeroCard();
-    if (onHome && typeof ensureHomeBannerMount === "function") {
-      ensureHomeBannerMount();
-    }
-
-    block = document.getElementById("eeTopBannerBlock");
-    sliderCard = document.getElementById("eeOfferSliderCard");
-    adSlot = document.getElementById("eeAdsterraSlot");
-
-    if (block) {
-      block.style.removeProperty("display");
-    }
-
-    if (adSlot) {
-      adSlot.style.removeProperty("display");
-    }
-
-    if (onHome) {
-      if (sliderCard) {
-        sliderCard.style.removeProperty("display");
-        sliderCard.removeAttribute("aria-hidden");
+      if (typeof isAdminView === "function" && isAdminView()) {
+        if (block) block.style.setProperty("display", "none", "important");
+        if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+        if (adSlot) adSlot.style.setProperty("display", "none", "important");
+        if (typeof eeMountAdminBannerSection === "function") {
+          eeMountAdminBannerSection();
+        }
+        return;
       }
-      if (typeof eeRenderFiveOfferSlider === "function") {
-        eeRenderFiveOfferSlider(
-          eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []
-        );
+
+      if (typeof isUserLoggedIn === "function" && !isUserLoggedIn()) {
+        if (block) block.style.setProperty("display", "none", "important");
+        if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+        if (adSlot) adSlot.style.setProperty("display", "none", "important");
+        return;
       }
-    } else {
-      if (sliderCard) {
-        sliderCard.style.setProperty("display", "none", "important");
-        sliderCard.setAttribute("aria-hidden", "true");
+
+      if (typeof hideOldHeroCard === "function") {
+        hideOldHeroCard();
       }
-    }
+      if (onHome && typeof ensureHomeBannerMount === "function") {
+        ensureHomeBannerMount();
       }
+
+      block = document.getElementById("eeTopBannerBlock");
+      sliderCard = document.getElementById("eeOfferSliderCard");
+      adSlot = document.getElementById("eeAdsterraSlot");
+
+      if (block) {
+        block.style.removeProperty("display");
       }
+
+      if (adSlot) {
+        adSlot.style.removeProperty("display");
+      }
+
+      if (onHome) {
+        if (sliderCard) {
+          sliderCard.style.removeProperty("display");
+          sliderCard.removeAttribute("aria-hidden");
+        }
+        if (typeof eeRenderFiveOfferSlider === "function") {
+          eeRenderFiveOfferSlider(
+            typeof eeActiveSlides !== "undefined" && eeActiveSlides && eeActiveSlides.length
+              ? eeActiveSlides
+              : []
+          );
+        }
+      } else {
+        if (sliderCard) {
+          sliderCard.style.setProperty("display", "none", "important");
+          sliderCard.setAttribute("aria-hidden", "true");
+        }
+      }
+    } catch (e) {}
+  }
 
   function syncAuthBannerState() {
     eeApplyVisibilityRules();
