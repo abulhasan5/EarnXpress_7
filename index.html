@@ -2306,28 +2306,34 @@ route();
     return false;
   }
 
-  function applySoftBannerThemeAndAdSlot() {
+  function styleSliderAndAdSlot() {
     var block = document.getElementById("eeTopBannerBlock");
     if (!block) return;
 
-    block.style.background = "rgba(139, 92, 246, 0.08)";
-    block.style.border = "1px solid rgba(167, 139, 250, 0.25)";
+    block.style.background = "rgba(139, 92, 246, 0.09)";
+    block.style.border = "1px solid rgba(167, 139, 250, 0.28)";
     block.style.borderRadius = "16px";
     block.style.padding = "10px";
+
+    var imgs = block.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].style.width = "100%";
+      imgs[i].style.height = "165px";
+      imgs[i].style.objectFit = "cover";
+      imgs[i].style.borderRadius = "12px";
+      imgs[i].style.display = "block";
+    }
 
     var adSlot = document.getElementById("eeAdsterraSlot");
     if (!adSlot) {
       adSlot = document.createElement("div");
       adSlot.id = "eeAdsterraSlot";
       adSlot.style.marginTop = "10px";
-      adSlot.style.minHeight = "60px";
-      adSlot.style.maxWidth = "320px";
       adSlot.style.width = "100%";
-      adSlot.style.marginLeft = "auto";
-      adSlot.style.marginRight = "auto";
+      adSlot.style.minHeight = "90px";
       adSlot.style.borderRadius = "12px";
-      adSlot.style.background = "rgba(255, 255, 255, 0.03)";
-      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.22)";
+      adSlot.style.background = "rgba(167, 139, 250, 0.06)";
+      adSlot.style.border = "1px dashed rgba(167, 139, 250, 0.3)";
       adSlot.style.display = "flex";
       adSlot.style.alignItems = "center";
       adSlot.style.justifyContent = "center";
@@ -2335,10 +2341,12 @@ route();
       block.appendChild(adSlot);
     }
 
-    if (!window.__eeAutoSlideTimer) {
-      window.__eeAutoSlideTimer = setInterval(function () {
+    if (!window.__eeFiveSecSlideTimer) {
+      window.__eeFiveSecSlideTimer = setInterval(function () {
         if (isAdminView() || !isUserLoggedIn()) return;
-        var nextBtn = block.querySelector("[data-next], .next, .ee-next, button[aria-label*='next' i]");
+        var b = document.getElementById("eeTopBannerBlock");
+        if (!b) return;
+        var nextBtn = b.querySelector("[data-next], .next, .ee-next, button[aria-label*='next' i]");
         if (nextBtn && typeof nextBtn.click === "function") {
           nextBtn.click();
           return;
@@ -2364,7 +2372,7 @@ route();
     block = document.getElementById("eeTopBannerBlock");
     if (block) {
       block.style.display = "";
-      applySoftBannerThemeAndAdSlot();
+      styleSliderAndAdSlot();
     }
   }
 
