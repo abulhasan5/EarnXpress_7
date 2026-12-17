@@ -2829,14 +2829,25 @@ route();
     }
   }
 
-  var _origRenderFive = eeRenderFiveOfferSlider;
-  eeRenderFiveOfferSlider = function (slidesData) {
-    var cleanData = eeBuildStrictFiveSlides(slidesData);
-    eeActiveSlides = cleanData;
-    _origRenderFive(cleanData);
-    eeBindClickableBannerLinks();
-  };
-
+  var _origRenderFive = eeRenderFiveOffersSlider;
+eeRenderFiveOffersSlider = function (slidesData) {
+  var cleanData = eeBuildStrictFiveSlides(slidesData);
+  eeActiveSlides = cleanData;
+  _origRenderFive(cleanData);
+  eeBindClickableBannerLinks();
+  var card = document.getElementById("eeOfferSliderCard");
+  if (card) {
+    card.style.overflow = "hidden";
+    card.style.padding = "0";
+    var imgs = card.querySelectorAll("img");
+    for (var k = 0; k < imgs.length; k++) {
+      imgs[k].style.width = "100%";
+      imgs[k].style.height = "100%";
+      imgs[k].style.objectFit = "cover";
+      imgs[k].style.display = "block";
+    }
+  }
+};
   
   function eeIsHomeView() {
     try {
