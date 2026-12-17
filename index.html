@@ -915,7 +915,7 @@ function hero(land) {
     ? '<a class="btn y" href="#register">' + Z('আয় শুরু করুন', 'Start Earning') + ' ' + ic('arrow', 18) + '</a><a class="btn o" onclick="go(\'hw\')">' + ic('play', 20) + Z('কীভাবে কাজ করে', 'How It Works') + '</a>'
     : '<a class="btn y" href="#jobs">' + Z('জব খুঁজুন', 'Find Jobs') + ' ' + ic('arrow', 18) + '</a><a class="btn o" onclick="go(\'hiw\')">' + ic('play', 20) + Z('কীভাবে কাজ করে', 'How It Works') + '</a>';
   var ch = land ? '<div class="chips"><span>✔ ' + Z('ফ্রি রেজিস্ট্রেশন', 'Free signup') + '</span><span>✔ bKash · Nagad · Rocket</span><span>✔ ' + Z('লাইভ সাপোর্ট', 'Live support') + '</span></div>' : '';
-  return '<section class="hb"><div>' + ch + '<h1>' + t + '</h1><p>' + sub + '</p><div class="hbs">' + b + '</div></div>' + art() + '</section>';
+  return '<section class="hb" style="padding:12px 14px;min-height:auto;gap:8px;border-radius:16px"><div>' + ch + '<h1 style="font-size:18px;line-height:1.25;margin:4px 0">' + t + '</h1><p style="font-size:11.5px;line-height:1.35;margin:4px 0 8px">' + sub + '</p><div class="hbs" style="gap:6px">' + b + '</div></div>' + art() + '</section>';
 }
 
 function getCATS() {
