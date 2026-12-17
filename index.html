@@ -1107,15 +1107,44 @@ function myjobs(a) {
 
 function reviewPage(a) {
   var ME = getME();
-  var list = DB.submissions.filter(function(s) { return s.owner === ME.uid && s.status === 'pending'; });
+  window.EE_REV_FILTER = window.EE_REV_FILTER || 'pending';
+  var f = window.EE_REV_FILTER;
+
+  var ownerSubs = DB.submissions.filter(function(s) {
+    return s.owner === ME.uid;
+  });
+
+  var list = ownerSubs.filter(function(s) {
+    var st = String(s.status || 'pending').toLowerCase();
+    if (f === 'approved') return st === 'approved';
+    if (f === 'rejected') return st === 'rejected';
+    return st === 'pending' || st === 'disputed';
+  });
+
+  var revTabsHtml = '<div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap;">'
+    + '<button class="btn sm ' + (f === 'pending' ? 'g' : 'o') + '" onclick="window.EE_REV_FILTER=\'pending\';route(1);">Pending</button>'
+    + '<button class="btn sm ' + (f === 'approved' ? 'g' : 'o') + '" onclick="window.EE_REV_FILTER=\'approved\';route(1);">Accept</button>'
+    + '<button class="btn sm ' + (f === 'rejected' ? 'r' : 'o') + '" onclick="window.EE_REV_FILTER=\'rejected\';route(1);">Reject</button>'
+    + '</div>';
+
   a.innerHTML = '<h2 class="pt">' + Z('সাবমিশন রিভিউ', 'Review Submissions') + '</h2>'
+    + revTabsHtml
     + (list.length ? list.map(function(s) {
-      return '<div class="cd"><b>' + E(s.jobTitle) + '</b> <span class="rw" style="font-size:15px">৳' + fm(s.reward) + '</span>'
+      var st = String(s.status || 'pending').toLowerCase();
+      var actionBtns = '';
+      if (st === 'pending' || st === 'disputed') {
+        actionBtns = '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+          + '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>'
+          + '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>'
+          + '</div>';
+      }
+      return '<div class="cd"><div class="row"><b>' + E(s.jobTitle) + '</b><span class="rw" style="font-size:15px">৳' + fm(s.reward) + '</span></div>'
         + '<div class="mt">Worker: ' + E(s.userName) + '</div>'
         + '<p style="white-space:pre-wrap">' + E(s.proof) + '</p>'
         + (s.img ? '<img src="' + E(s.img) + '" style="max-width:220px;border-radius:10px;display:block;margin-bottom:10px">' : '')
-        + '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">✔ Approve</button> <button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">✖ Reject</button></div>';
-    }).join('') : '<div class="cd mt">' + Z('রিভিউ করার মতো কোনো পেন্ডিং কাজ নেই', 'No pending submissions to review') + '</div>');
+        + actionBtns
+        + '</div>';
+    }).join('') : '<div class="cd mt">' + Z('এই অবস্থায় কোনো সাবমিশন নেই', 'No ' + E(f) + ' submissions to review') + '</div>');
 }
 
 function processSub(subId, ok) {
