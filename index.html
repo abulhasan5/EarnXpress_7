@@ -2362,31 +2362,7 @@ route();
   var eeActiveSlides = [];
   var eeSlideIdx = 0;
 
-  function isAdminView() {
-    return String(location.hash || "").toLowerCase().indexOf("admin") !== -1;
-  }
-
-  function isUserLoggedIn() {
-    try {
-      if (typeof SESSION_UID !== "undefined" && String(SESSION_UID || "").trim()) return true;
-      var keys = Object.keys(localStorage || {});
-      for (var i = 0; i < keys.length; i++) {
-        var k = keys[i] || "";
-        if (k.indexOf("firebase:authUser:") === 0) {
-          var raw = localStorage.getItem(k);
-          if (raw && raw !== "null") return true;
-        }
-        if (/uid|user|session|auth/i.test(k)) {
-          var v = localStorage.getItem(k);
-          if (v && v !== "null" && v !== "undefined" && String(v).trim().length > 0) {
-            return true;
-          }
-        }
-      }
-    } catch (e) {}
-    return false;
-  }
-
+  
   function eeEscapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
