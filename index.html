@@ -3127,6 +3127,66 @@ eeRenderFiveOffersSlider = function (slidesData) {
       muted: "#d6c79c",
       accent: "#eab308",
       border: "rgba(234,179,8,0.24)"
+    },
+    ocean: {
+      name: "Ocean Blue",
+      bg: "#041221",
+      card: "#081f38",
+      cardAlt: "#0d2d4f",
+      text: "#f0f9ff",
+      muted: "#9cc5e6",
+      accent: "#0ea5e9",
+      border: "rgba(14,165,233,0.24)"
+    },
+    sunset: {
+      name: "Sunset Orange",
+      bg: "#180904",
+      card: "#291008",
+      cardAlt: "#3b170c",
+      text: "#fff7ed",
+      muted: "#e6b89c",
+      accent: "#f97316",
+      border: "rgba(249,115,22,0.24)"
+    },
+    cyber: {
+      name: "Cyber Cyan",
+      bg: "#03161a",
+      card: "#07262d",
+      cardAlt: "#0b3741",
+      text: "#ecfeff",
+      muted: "#96d2dc",
+      accent: "#06b6d4",
+      border: "rgba(6,182,212,0.24)"
+    },
+    rose: {
+      name: "Rose Velvet",
+      bg: "#180512",
+      card: "#28091f",
+      cardAlt: "#380d2c",
+      text: "#fdf2f8",
+      muted: "#e4afd0",
+      accent: "#ec4899",
+      border: "rgba(236,72,153,0.24)"
+    },
+    forest: {
+      name: "Forest Lime",
+      bg: "#091504",
+      card: "#112408",
+      cardAlt: "#19330c",
+      text: "#f7fee7",
+      muted: "#b8d698",
+      accent: "#84cc16",
+      border: "rgba(132,204,22,0.24)"
+    },
+    mintLight: {
+      name: "Soft Mint",
+      bg: "#f0fdf9",
+      card: "#ffffff",
+      cardAlt: "#e3f9f2",
+      text: "#0f2922",
+      muted: "#3f6258",
+      accent: "#0d9488",
+      border: "rgba(15,41,34,0.14)"
     }
   };
 
@@ -3155,7 +3215,7 @@ eeRenderFiveOffersSlider = function (slidesData) {
       document.head.appendChild(styleEl);
     }
 
-    var isLight = key === "light";
+    var isLight = key === "light" || key === "mintLight";
 
     styleEl.textContent =
       ":root, html, body {" +
@@ -3216,16 +3276,16 @@ eeRenderFiveOffersSlider = function (slidesData) {
     var modal = document.createElement("div");
     modal.id = "eeThemePickerModal";
     modal.style.cssText =
-      "width:100%;max-width:340px;border-radius:18px;padding:18px;" +
+      "width:100%;max-width:360px;max-height:82vh;overflow-y:auto;border-radius:18px;padding:18px;" +
       "border:1px solid rgba(255,255,255,0.16);box-shadow:0 18px 45px rgba(0,0,0,0.45);";
 
     var title = document.createElement("div");
-    title.textContent = "থিম কালার বেছে নিন";
+    title.textContent = "থিম কালার বেছে নিন (১২টি)";
     title.style.cssText = "font-size:16px;font-weight:700;margin-bottom:12px;text-align:center;";
     modal.appendChild(title);
 
     var grid = document.createElement("div");
-    grid.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;";
+    grid.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:9px;";
 
     var currentKey = getSavedThemeKey();
     Object.keys(THEMES).forEach(function (key) {
@@ -3234,14 +3294,14 @@ eeRenderFiveOffersSlider = function (slidesData) {
       btn.type = "button";
       btn.setAttribute("data-ee-theme-btn", key);
       btn.style.cssText =
-        "display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;" +
+        "display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;" +
         "border:1px solid rgba(148,163,184,0.35);background:" + item.card + ";" +
-        "color:" + item.text + ";font-size:13px;font-weight:600;cursor:pointer;text-align:left;" +
+        "color:" + item.text + ";font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;" +
         (currentKey === key ? "outline:2px solid " + item.accent + ";" : "");
 
       var dot = document.createElement("span");
       dot.style.cssText =
-        "width:18px;height:18px;border-radius:50%;flex-shrink:0;" +
+        "width:16px;height:16px;border-radius:50%;flex-shrink:0;" +
         "background:linear-gradient(135deg," + item.bg + " 50%," + item.accent + " 50%);" +
         "border:1px solid rgba(255,255,255,0.35);";
 
@@ -3331,6 +3391,6 @@ eeRenderFiveOffersSlider = function (slidesData) {
     if (s) applyTheme(s);
   }, 1200);
 })();
-      </script>
+  </script>
 </body>
 </html>
