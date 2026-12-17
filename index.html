@@ -1682,7 +1682,7 @@ function adminPanel(a) {
     });
     var subTabsHtml = '<div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap;">'
       + '<button class="btn sm ' + (f === 'pending' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'pending\';route(1);">Pending</button>'
-      + '<button class="btn sm ' + (f === 'approved' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'approved\';route(1);">Accept</button>'
+      + '<button class="btn sm ' + (f === 'approved' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'approved\';route(1);">approv</button>'
       + '<button class="btn sm ' + (f === 'rejected' ? 'r' : 'o') + '" onclick="window.EE_SUB_FILTER=\'rejected\';route(1);">Reject</button>'
       + '</div>';
     a.innerHTML = navHtml + subTabsHtml + (filteredSubs.length ? filteredSubs.map(function(s) {
