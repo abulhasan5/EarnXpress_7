@@ -2645,13 +2645,68 @@ route();
     return rtdb.ref("homeBanners").set(cleanSlides);
   }
 
+  function eeIsAdminSettingsActive() {
+    try {
+      var hash = String(window.location.hash || "").toLowerCase();
+      if (hash.indexOf("setting") !== -1) return true;
+
+      var activeTabs = document.querySelectorAll(
+        ".active, [aria-selected='true'], .tab-active, .nav-active"
+      );
+      for (var i = 0; i < activeTabs.length; i++) {
+        var t = String(activeTabs[i].textContent || "").trim().toLowerCase();
+        if (t === "settings" || t.indexOf("setting") !== -1) {
+          var rect = activeTabs[i].getBoundingClientRect();
+          if (rect && rect.width > 0 && rect.height > 0) return true;
+        }
+      }
+
+      var headings = document.querySelectorAll("h1, h2, h3, h4, .section-title");
+      for (var j = 0; j < headings.length; j++) {
+        var hText = String(headings[j].textContent || "").trim().toLowerCase();
+        if (
+          hText === "settings" ||
+          hText.indexOf("general settings") !== -1 ||
+          hText.indexOf("admin settings") !== -1
+        ) {
+          var hRect = headings[j].getBoundingClientRect();
+          if (hRect && hRect.height > 0) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function eeMountAdminBannerSection() {
     if (!isAdminView()) return;
-    if (document.getElementById("eeAdminBannerSection")) return;
+
+    var onSettings = eeIsAdminSettingsActive();
+    var existingSection = document.getElementById("eeAdminBannerSection");
+    var oldBox = document.getElementById("eeAdminBannerBox");
+
+    if (!onSettings) {
+      if (existingSection) existingSection.style.setProperty("display", "none", "important");
+      if (oldBox) oldBox.style.setProperty("display", "none", "important");
+      return;
+    }
+
+    if (oldBox) oldBox.style.setProperty("display", "none", "important");
+
+    if (existingSection) {
+      existingSection.style.removeProperty("display");
+      var initExisting =
+        window.__eeSavedBannerCache || (eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []);
+      if (initExisting && initExisting.length) {
+        eeFillAdminBannerInputs(initExisting);
+      }
+      return;
+    }
 
     var anchor =
       document.getElementById("eeAdminBannerBox") ||
-      document.querySelector("#adminSection, [id*='admin' i], main, .container");
+      document.querySelector(
+        "#adminSettingsSection, [id*='setting' i] .card, [id*='setting' i], main, .container"
+      );
 
     var allBtns = document.querySelectorAll("button");
     for (var b = 0; b < allBtns.length; b++) {
@@ -2664,9 +2719,6 @@ route();
 
     if (!anchor) return;
 
-    var oldBox = document.getElementById("eeAdminBannerBox");
-    if (oldBox) oldBox.style.display = "none";
-
     var wrapper = document.createElement("div");
     wrapper.innerHTML = eeAdminBannerCardHtml();
     var section = wrapper.firstChild;
@@ -2678,26 +2730,28 @@ route();
         var slides = eeCollectAdminBannerInputs();
         saveBtn.disabled = true;
         saveBtn.textContent = "Saving...";
-        eeSaveBannerDataNow(slides).then(function () {
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Save Banners";
-          eeActiveSlides = eeBuildStrictFiveSlides(slides);
-          eeFillAdminBannerInputs(eeActiveSlides);
-          alert("Banners updated successfully!");
-        }).catch(function (err) {
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Save Banners";
-          alert("Save failed: " + (err && err.message ? err.message : "Unknown error"));
-        });
+        eeSaveBannerDataNow(slides)
+          .then(function () {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Save Banners";
+            eeActiveSlides = eeBuildStrictFiveSlides(slides);
+            eeFillAdminBannerInputs(eeActiveSlides);
+            alert("Banners updated successfully!");
+          })
+          .catch(function (err) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Save Banners";
+            alert("Save failed: " + (err && err.message ? err.message : "Unknown error"));
+          });
       };
     }
 
-    var initialData = window.__eeSavedBannerCache || (eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []);
+    var initialData =
+      window.__eeSavedBannerCache || (eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []);
     if (initialData && initialData.length) {
       eeFillAdminBannerInputs(initialData);
     }
   }
-
   function eeBindClickableBannerLinks() {
     var card = document.getElementById("eeOfferSliderCard");
     if (!card) return;
