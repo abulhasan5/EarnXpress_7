@@ -2647,32 +2647,19 @@ route();
 
   function eeIsAdminSettingsActive() {
     try {
+      var btns = document.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) {
+        var txt = String(btns[i].textContent || "").trim();
+        if (/Save All Settings/i.test(txt)) {
+          var rect = btns[i].getBoundingClientRect();
+          if (rect && rect.width > 0 && rect.height > 0) {
+            return true;
+          }
+        }
+      }
+
       var hash = String(window.location.hash || "").toLowerCase();
       if (hash.indexOf("setting") !== -1) return true;
-
-      var activeTabs = document.querySelectorAll(
-        ".active, [aria-selected='true'], .tab-active, .nav-active"
-      );
-      for (var i = 0; i < activeTabs.length; i++) {
-        var t = String(activeTabs[i].textContent || "").trim().toLowerCase();
-        if (t === "settings" || t.indexOf("setting") !== -1) {
-          var rect = activeTabs[i].getBoundingClientRect();
-          if (rect && rect.width > 0 && rect.height > 0) return true;
-        }
-      }
-
-      var headings = document.querySelectorAll("h1, h2, h3, h4, .section-title");
-      for (var j = 0; j < headings.length; j++) {
-        var hText = String(headings[j].textContent || "").trim().toLowerCase();
-        if (
-          hText === "settings" ||
-          hText.indexOf("general settings") !== -1 ||
-          hText.indexOf("admin settings") !== -1
-        ) {
-          var hRect = headings[j].getBoundingClientRect();
-          if (hRect && hRect.height > 0) return true;
-        }
-      }
     } catch (e) {}
     return false;
   }
@@ -2692,8 +2679,29 @@ route();
 
     if (oldBox) oldBox.style.setProperty("display", "none", "important");
 
+    var anchor = null;
+    var allBtns = document.querySelectorAll("button");
+    for (var b = 0; b < allBtns.length; b++) {
+      var bTxt = String(allBtns[b].textContent || "").trim();
+      if (/Save All Settings/i.test(bTxt) && allBtns[b].parentElement) {
+        anchor = allBtns[b].parentElement;
+        break;
+      }
+    }
+
+    if (!anchor) {
+      anchor =
+        document.getElementById("eeAdminBannerBox") ||
+        document.querySelector("#adminSettingsSection, [id*='setting' i], main, .container");
+    }
+
+    if (!anchor) return;
+
     if (existingSection) {
       existingSection.style.removeProperty("display");
+      if (existingSection.parentNode !== anchor) {
+        anchor.appendChild(existingSection);
+      }
       var initExisting =
         window.__eeSavedBannerCache || (eeActiveSlides && eeActiveSlides.length ? eeActiveSlides : []);
       if (initExisting && initExisting.length) {
@@ -2701,23 +2709,6 @@ route();
       }
       return;
     }
-
-    var anchor =
-      document.getElementById("eeAdminBannerBox") ||
-      document.querySelector(
-        "#adminSettingsSection, [id*='setting' i] .card, [id*='setting' i], main, .container"
-      );
-
-    var allBtns = document.querySelectorAll("button");
-    for (var b = 0; b < allBtns.length; b++) {
-      var txt = String(allBtns[b].textContent || "").trim();
-      if (/Save All Settings/i.test(txt) && allBtns[b].parentElement) {
-        anchor = allBtns[b].parentElement;
-        break;
-      }
-    }
-
-    if (!anchor) return;
 
     var wrapper = document.createElement("div");
     wrapper.innerHTML = eeAdminBannerCardHtml();
