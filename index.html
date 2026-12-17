@@ -1674,29 +1674,39 @@ function adminPanel(a) {
   else if (ADMIN_TAB === 'subs') {
     window.EE_SUB_FILTER = window.EE_SUB_FILTER || 'pending';
     var f = window.EE_SUB_FILTER;
+
     var filteredSubs = DB.submissions.filter(function(s) {
       var st = String(s.status || 'pending').toLowerCase();
       if (f === 'approved') return st === 'approved';
       if (f === 'rejected') return st === 'rejected';
       return st === 'pending' || st === 'disputed';
     });
+
     var subTabsHtml = '<div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap;">'
       + '<button class="btn sm ' + (f === 'pending' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'pending\';route(1);">Pending</button>'
-      + '<button class="btn sm ' + (f === 'approved' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'approved\';route(1);">approv</button>'
+      + '<button class="btn sm ' + (f === 'approved' ? 'g' : 'o') + '" onclick="window.EE_SUB_FILTER=\'approved\';route(1);">Accept</button>'
       + '<button class="btn sm ' + (f === 'rejected' ? 'r' : 'o') + '" onclick="window.EE_SUB_FILTER=\'rejected\';route(1);">Reject</button>'
       + '</div>';
+
     a.innerHTML = navHtml + subTabsHtml + (filteredSubs.length ? filteredSubs.map(function(s) {
-      return '<div class="cd"><div class="row"><div><b>' + E(s.jobTitle) + '</b> (৳' + fm(s.reward) + ')</div><span class="tag">' + E(s.status || 'pending') + '</span></div>'
+      var st = String(s.status || 'pending').toLowerCase();
+      var actionBtns = '';
+      if (st === 'pending' || st === 'disputed') {
+        actionBtns = '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>'
+          + '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>';
+      } else if (st === 'approved') {
+        actionBtns = '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>';
+      } else if (st === 'rejected') {
+        actionBtns = '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>';
+      }
+
+      return '<div class="cd"><div class="row"><div><b>' + E(s.jobTitle) + '</b> (৳' + fm(s.reward) + ')</div><span class="tag">' + E(st) + '</span></div>'
         + '<div class="mt">Worker: ' + E(s.userName) + ' (' + E(s.uid) + ')</div>'
         + '<p style="white-space:pre-wrap">' + E(s.proof) + '</p>'
         + (s.img ? '<img src="' + E(s.img) + '" style="max-width:200px;border-radius:10px;display:block;margin-bottom:8px">' : '')
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
-        + (s.status !== 'pending' ? '<button class="btn o sm" onclick="processSub(\'' + s.id + '\',\'pending\')">Pending</button>' : '')
-        + (s.status !== 'approved' ? '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>' : '')
-        + (s.status !== 'rejected' ? '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>' : '')
-        + '</div></div>';
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + actionBtns + '</div></div>';
     }).join('') : '<div class="cd mt">No ' + E(f) + ' submissions found.</div>');
-  }
+          }
 
   else if (ADMIN_TAB === 'deposits') {
     a.innerHTML = navHtml + (DB.deposits.length ? DB.deposits.map(function(d) {
