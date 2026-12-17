@@ -2326,12 +2326,17 @@ route();
     }
   }
 
+  function ensureAdminBannerBox() {
+    return document.getElementById("eeAdminBannerSection");
+  }
+
   function initAll() {
     hideOldHeroCard();
     ensureHomeBannerMount();
     ensureAdminBannerBox();
     renderSlider(DEFAULT_BANNERS);
     fillAdminInputs(DEFAULT_BANNERS);
+    bindSaveButton();
   }
 
   function isAdminView() {
