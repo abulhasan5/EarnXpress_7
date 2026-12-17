@@ -2889,184 +2889,174 @@ eeRenderFiveOffersSlider = function (slidesData) {
   }
 
   function eeGetActiveViewContainer() {
-    var candidates = document.querySelectorAll(
-      "[data-page], [data-view], [data-route], .page-content, .view-content, .tab-content, main, #app"
-    );
-    var best = null;
-    var bestArea = 0;
+  var candidates = document.querySelectorAll(
+    "[data-page], [data-view], [data-route], .page-content, .view-content"
+  );
+  var best = null;
+  var bestArea = 0;
 
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (
-        !el ||
-        el.id === "eeTopBannerBlock" ||
-        el.id === "eeOfferSliderCard" ||
-        el.id === "eeAdsterraSlot"
-      ) {
-        continue;
-      }
-      var style = window.getComputedStyle(el);
-      if (
-        !style ||
-        style.display === "none" ||
-        style.visibility === "hidden" ||
-        parseFloat(style.opacity) === 0
-      ) {
-        continue;
-      }
-      var rect = el.getBoundingClientRect();
-      if (!rect || rect.width < 120 || rect.height < 80) {
-        continue;
-      }
-      var area = rect.width * rect.height;
-      if (area > bestArea && area < window.innerWidth * window.innerHeight * 4) {
-        bestArea = area;
-        best = el;
-      }
+  for (var i = 0; i < candidates.length; i++) {
+    var el = candidates[i];
+    if (
+      !el ||
+      el.id === "eeTopBannerBlock" ||
+      el.id === "eeOfferSliderCard" ||
+      el.id === "eeAdsterraSlot"
+    ) {
+      continue;
     }
-
-    return best || document.querySelector("main") || document.body;
+    var style = window.getComputedStyle(el);
+    if (
+      !style ||
+      style.display === "none" ||
+      style.visibility === "hidden" ||
+      parseFloat(style.opacity) === 0
+    ) {
+      continue;
+    }
+    var rect = el.getBoundingClientRect();
+    if (!rect || rect.width < 120 || rect.height < 80) {
+      continue;
+    }
+    var area = rect.width * rect.height;
+    if (area > bestArea && area < window.innerWidth * window.innerHeight) {
+      bestArea = area;
+      best = el;
+    }
   }
 
-  function eeEnsureAdSlotVisible(onHome) {
-    var slot = document.getElementById("eeAdsterraSlot");
-    if (!slot) {
-      slot = document.createElement("div");
-      slot.id = "eeAdsterraSlot";
-      slot.setAttribute("data-ee-ad-slot", "true");
-    }
+  return best || document.querySelector("main") || document.body;
+}
 
+function eeEnsureAdSlotVisible(onHome) {
+  var slot = document.getElementById("eeAdsterraSlot");
+  if (!slot) {
+    slot = document.createElement("div");
+    slot.id = "eeAdsterraSlot";
+    slot.setAttribute("data-ee-ad-slot", "true");
+    var host = eeGetActiveViewContainer();
+    if (host) {
+      host.appendChild(slot);
+    } else if (document.body) {
+      document.body.appendChild(slot);
+    }
+  }
+  if (slot) {
     slot.style.setProperty("display", "block", "important");
     slot.style.setProperty("visibility", "visible", "important");
     slot.style.setProperty("opacity", "1", "important");
-    slot.style.setProperty("width", "100%", "important");
-    slot.style.setProperty("min-height", "90px", "important");
-    slot.style.setProperty("margin", "12px 0", "important");
-    slot.style.setProperty("border", "1px dashed rgba(255, 255, 255, 0.22)", "important");
-    slot.style.setProperty("border-radius", "12px", "important");
-    slot.style.setProperty("background", "rgba(255, 255, 255, 0.03)", "important");
+  }
+  return slot;
+}
 
-    if (!onHome) {
-      var target = eeGetActiveViewContainer();
-      if (target && slot.parentNode !== target) {
-        target.insertBefore(slot, target.firstChild);
+function eeApplyVisibilityRules() {
+  try {
+    var block = document.getElementById("eeTopBannerBlock");
+    var sliderCard = document.getElementById("eeOfferSliderCard");
+    var adSlot = document.getElementById("eeAdsterraSlot");
+    var onHome = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
+
+    if (typeof isAdminView === "function" && isAdminView()) {
+      if (block) block.style.setProperty("display", "none", "important");
+      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+      if (adSlot) adSlot.style.setProperty("display", "none", "important");
+      if (typeof eeMountAdminBannerSection === "function") {
+        eeMountAdminBannerSection();
       }
+      return;
     }
 
-    return slot;
-  }
+    if (typeof isUserLoggedIn === "function" && !isUserLoggedIn()) {
+      if (block) block.style.setProperty("display", "none", "important");
+      if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
+      if (adSlot) adSlot.style.setProperty("display", "none", "important");
+      return;
+    }
 
-  function eeApplyVisibilityRules() {
-    try {
-      var block = document.getElementById("eeTopBannerBlock");
-      var sliderCard = document.getElementById("eeOfferSliderCard");
-      var adSlot = document.getElementById("eeAdsterraSlot");
-      var onHome = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
+    if (typeof hideOldHeroCard === "function") {
+      hideOldHeroCard();
+    }
 
-      if (typeof isAdminView === "function" && isAdminView()) {
-        if (block) block.style.setProperty("display", "none", "important");
-        if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
-        if (adSlot) adSlot.style.setProperty("display", "none", "important");
-        if (typeof eeMountAdminBannerSection === "function") {
-          eeMountAdminBannerSection();
-        }
-        return;
+    if (onHome && typeof ensureHomeBannerMount === "function") {
+      ensureHomeBannerMount();
+    }
+
+    block = document.getElementById("eeTopBannerBlock");
+    sliderCard = document.getElementById("eeOfferSliderCard");
+
+    if (block) {
+      block.style.removeProperty("display");
+    }
+
+    adSlot = typeof eeEnsureAdSlotVisible === "function"
+      ? eeEnsureAdSlotVisible(onHome)
+      : document.getElementById("eeAdsterraSlot");
+
+    if (adSlot) {
+      adSlot.style.setProperty("display", "block", "important");
+      adSlot.style.setProperty("visibility", "visible", "important");
+      adSlot.style.setProperty("opacity", "1", "important");
+    }
+
+    if (onHome) {
+      if (sliderCard) {
+        sliderCard.style.removeProperty("display");
+        sliderCard.style.removeProperty("height");
+        sliderCard.style.removeProperty("min-height");
+        sliderCard.style.removeProperty("margin");
+        sliderCard.style.removeProperty("padding");
+        sliderCard.removeAttribute("aria-hidden");
       }
-
-      if (typeof isUserLoggedIn === "function" && !isUserLoggedIn()) {
-        if (block) block.style.setProperty("display", "none", "important");
-        if (sliderCard) sliderCard.style.setProperty("display", "none", "important");
-        if (adSlot) adSlot.style.setProperty("display", "none", "important");
-        return;
+      if (typeof eeRenderFiveOffersSlider === "function") {
+        eeRenderFiveOffersSlider(
+          typeof eeActiveSlides !== "undefined" && eeActiveSlides && eeActiveSlides.length
+            ? eeActiveSlides
+            : []
+        );
       }
-
-      if (typeof hideOldHeroCard === "function") {
-        hideOldHeroCard();
-      }
-      if (onHome && typeof ensureHomeBannerMount === "function") {
-        ensureHomeBannerMount();
-      }
-
-      block = document.getElementById("eeTopBannerBlock");
-      sliderCard = document.getElementById("eeOfferSliderCard");
-
+    } else {
       if (block) {
-        block.style.removeProperty("display");
+        block.style.setProperty("display", "none", "important");
       }
-
-      adSlot = eeEnsureAdSlotVisible(onHome);
-
-      if (onHome) {
-        if (sliderCard) {
-          sliderCard.style.removeProperty("display");
-          sliderCard.style.removeProperty("height");
-          sliderCard.style.removeProperty("min-height");
-          sliderCard.style.removeProperty("margin");
-          sliderCard.style.removeProperty("padding");
-          sliderCard.removeAttribute("aria-hidden");
-        }
-        if (typeof eeRenderFiveOfferSlider === "function") {
-          eeRenderFiveOfferSlider(
-            typeof eeActiveSlides !== "undefined" && eeActiveSlides && eeActiveSlides.length
-              ? eeActiveSlides
-              : []
-          );
-        }
-      } else {
-        if (block) {
-  block.style.setProperty("display", "none", "important");
-}
-if (sliderCard) {
-  sliderCard.style.setProperty("display", "none", "important");
-  sliderCard.style.setProperty("height", "0", "important");
-  sliderCard.style.setProperty("min-height", "0", "important");
-  sliderCard.style.setProperty("margin", "0", "important");
-  sliderCard.style.setProperty("padding", "0", "important");
-  sliderCard.setAttribute("aria-hidden", "true");
-}
+      if (sliderCard) {
+        sliderCard.style.setProperty("display", "none", "important");
+        sliderCard.style.setProperty("height", "0", "important");
+        sliderCard.style.setProperty("min-height", "0", "important");
+        sliderCard.style.setProperty("margin", "0", "important");
+        sliderCard.style.setProperty("padding", "0", "important");
+        sliderCard.setAttribute("aria-hidden", "true");
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
+}
 
-  function eeScheduleVisibilitySync() {
+function eeScheduleVisibilitySync() {
+  eeApplyVisibilityRules();
+  setTimeout(eeApplyVisibilityRules, 150);
+  setTimeout(eeApplyVisibilityRules, 500);
+  setTimeout(eeApplyVisibilityRules, 1200);
+}
+
+function syncAuthBannerState() {
+  eeScheduleVisibilitySync();
+}
+
+if (typeof rtdb !== "undefined") {
+  rtdb.ref("homeBanners").on("value", function (snap) {
+    var val = snap.val();
+    if (val) {
+      eeActiveSlides = eeBuildStrictFiveSlides(val);
+      eeFillAdminBannerInputs(eeActiveSlides);
+      if (!isAdminView() && isUserLoggedIn() && eeIsHomeView()) {
+        eeRenderFiveOffersSlider(eeActiveSlides);
+      }
+    }
     eeApplyVisibilityRules();
-    setTimeout(eeApplyVisibilityRules, 150);
-    setTimeout(eeApplyVisibilityRules, 500);
-    setTimeout(eeApplyVisibilityRules, 1200);
-  }
-
-  function syncAuthBannerState() {
-    eeScheduleVisibilitySync();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    eeScheduleVisibilitySync();
   });
-
-  window.addEventListener("hashchange", function () {
-    setTimeout(eeApplyVisibilityRules, 80);
-  });
-
-  document.addEventListener("click", function () {
-    setTimeout(eeApplyVisibilityRules, 150);
-  });
-
-  if (typeof rtdb !== "undefined") {
-    rtdb.ref("homeBanners").on("value", function (snap) {
-      var val = snap.val();
-      if (val) {
-        eeActiveSlides = eeBuildStrictFiveSlides(val);
-        eeFillAdminBannerInputs(eeActiveSlides);
-        if (!isAdminView() && isUserLoggedIn() && eeIsHomeView()) {
-          eeRenderFiveOfferSlider(eeActiveSlides);
-        }
-      }
-      eeApplyVisibilityRules();
-    });
-  }
+}
 })();
- </script>
-  <script>
+</script>
+<script>
 (function () {
   var STORAGE_KEY = "ee_user_theme_preset_v1";
 
@@ -3219,6 +3209,7 @@ if (sliderCard) {
     }
 
     var isLight = key === "light" || key === "mintLight";
+    var isHomeNow = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
 
     styleEl.textContent =
       ":root, html, body {" +
@@ -3255,22 +3246,20 @@ if (sliderCard) {
       "button, .btn, [class*='btn-primary'], [class*='accent'] {" +
       "  accent-color: " + t.accent + " !important;" +
       "}" +
+      "#eeAdsterraSlot, [data-ee-ad-slot='true'] {" +
+      "  display: block !important;" +
+      "  visibility: visible !important;" +
+      "  opacity: 1 !important;" +
+      "  min-height: 90px !important;" +
+      "}" +
+      (isHomeNow
+        ? "#eeTopBannerBlock, #eeOfferSliderCard { display: block !important; visibility: visible !important; opacity: 1 !important; }"
+        : "#eeTopBannerBlock, #eeOfferSliderCard { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }") +
       (isLight
         ? "h1, h2, h3, h4, h5, h6, p, span, div, a, label, strong, b { color: inherit; }" +
           "#eeThemePickerModal { background: #ffffff !important; color: #111827 !important; }"
         : "#eeThemePickerModal { background: #141622 !important; color: #f8fafc !important; }");
-  var isHomeNow = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
 
-styleEl.textContent +=
-  "#eeAdsterraSlot, [data-ee-ad-slot='true'] {" +
-  "  display: block !important;" +
-  "  visibility: visible !important;" +
-  "  opacity: 1 !important;" +
-  "  min-height: 90px !important;" +
-  "}" +
-  (isHomeNow
-    ? "#eeTopBannerBlock, #eeOfferSliderCard { visibility: visible !important; opacity: 1 !important; }"
-    : "#eeTopBannerBlock, #eeOfferSliderCard { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }");
     var btns = document.querySelectorAll("[data-ee-theme-btn]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].style.outline = btns[i].getAttribute("data-ee-theme-btn") === key ? "2px solid " + t.accent : "none";
@@ -3405,6 +3394,6 @@ styleEl.textContent +=
     if (s) applyTheme(s);
   }, 1200);
 })();
-  </script>
+</script>
 </body>
 </html>
