@@ -2731,18 +2731,18 @@ route();
   for (var b = 0; b < allBtns.length; b++) {
     var bTxt = String(allBtns[b].textContent || "").trim();
     if ((/Save All Settings/i.test(bTxt) || /সব সেটিংস সেভ করুন/i.test(bTxt)) && allBtns[b].parentElement) {
-      anchor = allBtns[b].parentElement;
-      break;
+      var r = allBtns[b].getBoundingClientRect();
+      if (r && r.width > 0 && r.height > 0) {
+        anchor = allBtns[b].parentElement;
+        break;
+      }
     }
   }
 
-    if (!anchor) {
-      anchor =
-        document.getElementById("eeAdminBannerBox") ||
-        document.querySelector("#adminSettingsSection, [id*='setting' i], main, .container");
-    }
-
-    if (!anchor) return;
+  if (!anchor) {
+    if (existingSection) existingSection.style.setProperty("display", "none", "important");
+    return;
+  }
 
     if (existingSection) {
       existingSection.style.removeProperty("display");
