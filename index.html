@@ -900,7 +900,7 @@ function logoutUser() {
 // Hero & Artwork
 function art() {
   var R = [['Watch Video', 0], ['Like &amp; Follow', 1], ['Visit Website', 2], ['Write a Review', 3]];
-  var s = '<svg class="ha" viewBox="0 0 420 270"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><ellipse cx="215" cy="235" rx="190" ry="22" fill="#a855f755"/><path d="M92 36h236l22 166H70z" fill="url(#sg)" stroke="#a78bfa" stroke-width="3"/>';
+  var s = '<svg class="ha" viewBox="0 0 420 270" style="width:100%;max-width:140px;height:auto;display:block;margin:4px auto 0"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><rect x="75" y="18" width="270" height="168" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="4"/><rect x="87" y="30" width="246" height="144" rx="8" fill="#0f172a"/><rect x="28" y="186" width="364" height="14" rx="7" fill="#cbd5e1"/><rect x="172" y="186" width="76" height="6" rx="3" fill="#94a3b8"/>';
   R.forEach(function(r) {
     var y = 62 + r[1] * 35;
     s += '<rect x="120" y="' + y + '" width="190" height="27" rx="8" fill="#ece8ff"/><text x="138" y="' + (y + 18) + '" font-size="12" font-weight="700" fill="#2e1065">' + r[0] + '</text><circle cx="294" cy="' + (y + 13.5) + '" r="9" fill="#22c55e"/><path d="M289.5 ' + (y + 13.5) + 'l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
