@@ -3256,7 +3256,18 @@ eeRenderFiveOffersSlider = function (slidesData) {
         ? "h1, h2, h3, h4, h5, h6, p, span, div, a, label, strong, b { color: inherit; }" +
           "#eeThemePickerModal { background: #ffffff !important; color: #111827 !important; }"
         : "#eeThemePickerModal { background: #141622 !important; color: #f8fafc !important; }");
+  var isHomeNow = typeof eeIsHomeView === "function" ? eeIsHomeView() : true;
 
+styleEl.textContent +=
+  "#eeAdsterraSlot, [data-ee-ad-slot='true'] {" +
+  "  display: block !important;" +
+  "  visibility: visible !important;" +
+  "  opacity: 1 !important;" +
+  "  min-height: 90px !important;" +
+  "}" +
+  (isHomeNow
+    ? "#eeTopBannerBlock, #eeOfferSliderCard { visibility: visible !important; opacity: 1 !important; }"
+    : "#eeTopBannerBlock, #eeOfferSliderCard { display: none !important; visibility: hidden !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }");
     var btns = document.querySelectorAll("[data-ee-theme-btn]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].style.outline = btns[i].getAttribute("data-ee-theme-btn") === key ? "2px solid " + t.accent : "none";
