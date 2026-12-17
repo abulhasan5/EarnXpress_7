@@ -1694,19 +1694,16 @@ function adminPanel(a) {
       if (st === 'pending' || st === 'disputed') {
         actionBtns = '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>'
           + '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>';
-      } else if (st === 'approved') {
-        actionBtns = '<button class="btn r sm" onclick="processSub(\'' + s.id + '\',0)">Reject</button>';
-      } else if (st === 'rejected') {
-        actionBtns = '<button class="btn g sm" onclick="processSub(\'' + s.id + '\',1)">Accept</button>';
       }
 
       return '<div class="cd"><div class="row"><div><b>' + E(s.jobTitle) + '</b> (৳' + fm(s.reward) + ')</div><span class="tag">' + E(st) + '</span></div>'
         + '<div class="mt">Worker: ' + E(s.userName) + ' (' + E(s.uid) + ')</div>'
         + '<p style="white-space:pre-wrap">' + E(s.proof) + '</p>'
         + (s.img ? '<img src="' + E(s.img) + '" style="max-width:200px;border-radius:10px;display:block;margin-bottom:8px">' : '')
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + actionBtns + '</div></div>';
+        + (actionBtns ? '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + actionBtns + '</div>' : '')
+        + '</div>';
     }).join('') : '<div class="cd mt">No ' + E(f) + ' submissions found.</div>');
-          }
+  }
 
   else if (ADMIN_TAB === 'deposits') {
     a.innerHTML = navHtml + (DB.deposits.length ? DB.deposits.map(function(d) {
