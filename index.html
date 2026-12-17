@@ -3013,14 +3013,17 @@ eeRenderFiveOffersSlider = function (slidesData) {
           );
         }
       } else {
-        if (sliderCard) {
-          sliderCard.style.setProperty("display", "none", "important");
-          sliderCard.style.setProperty("height", "0", "important");
-          sliderCard.style.setProperty("min-height", "0", "important");
-          sliderCard.style.setProperty("margin", "0", "important");
-          sliderCard.style.setProperty("padding", "0", "important");
-          sliderCard.setAttribute("aria-hidden", "true");
-        }
+        if (block) {
+  block.style.setProperty("display", "none", "important");
+}
+if (sliderCard) {
+  sliderCard.style.setProperty("display", "none", "important");
+  sliderCard.style.setProperty("height", "0", "important");
+  sliderCard.style.setProperty("min-height", "0", "important");
+  sliderCard.style.setProperty("margin", "0", "important");
+  sliderCard.style.setProperty("padding", "0", "important");
+  sliderCard.setAttribute("aria-hidden", "true");
+}
       }
     } catch (e) {}
   }
