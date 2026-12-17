@@ -2785,6 +2785,74 @@ route();
     }
   }
 
+  function eeGetActiveViewContainer() {
+    var candidates = document.querySelectorAll(
+      "[data-page], [data-view], [data-route], .page-content, .view-content, .tab-content, main, #app"
+    );
+    var best = null;
+    var bestArea = 0;
+
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (
+        !el ||
+        el.id === "eeTopBannerBlock" ||
+        el.id === "eeOfferSliderCard" ||
+        el.id === "eeAdsterraSlot"
+      ) {
+        continue;
+      }
+      var style = window.getComputedStyle(el);
+      if (
+        !style ||
+        style.display === "none" ||
+        style.visibility === "hidden" ||
+        parseFloat(style.opacity) === 0
+      ) {
+        continue;
+      }
+      var rect = el.getBoundingClientRect();
+      if (!rect || rect.width < 120 || rect.height < 80) {
+        continue;
+      }
+      var area = rect.width * rect.height;
+      if (area > bestArea && area < window.innerWidth * window.innerHeight * 4) {
+        bestArea = area;
+        best = el;
+      }
+    }
+
+    return best || document.querySelector("main") || document.body;
+  }
+
+  function eeEnsureAdSlotVisible(onHome) {
+    var slot = document.getElementById("eeAdsterraSlot");
+    if (!slot) {
+      slot = document.createElement("div");
+      slot.id = "eeAdsterraSlot";
+      slot.setAttribute("data-ee-ad-slot", "true");
+    }
+
+    slot.style.setProperty("display", "block", "important");
+    slot.style.setProperty("visibility", "visible", "important");
+    slot.style.setProperty("opacity", "1", "important");
+    slot.style.setProperty("width", "100%", "important");
+    slot.style.setProperty("min-height", "90px", "important");
+    slot.style.setProperty("margin", "12px 0", "important");
+    slot.style.setProperty("border", "1px dashed rgba(255, 255, 255, 0.22)", "important");
+    slot.style.setProperty("border-radius", "12px", "important");
+    slot.style.setProperty("background", "rgba(255, 255, 255, 0.03)", "important");
+
+    if (!onHome) {
+      var target = eeGetActiveViewContainer();
+      if (target && slot.parentNode !== target) {
+        target.insertBefore(slot, target.firstChild);
+      }
+    }
+
+    return slot;
+  }
+
   function eeApplyVisibilityRules() {
     try {
       var block = document.getElementById("eeTopBannerBlock");
@@ -2818,17 +2886,12 @@ route();
 
       block = document.getElementById("eeTopBannerBlock");
       sliderCard = document.getElementById("eeOfferSliderCard");
-      adSlot = document.getElementById("eeAdsterraSlot");
 
       if (block) {
         block.style.removeProperty("display");
       }
 
-      if (adSlot) {
-        adSlot.style.setProperty("display", "block", "important");
-        adSlot.style.setProperty("min-height", "90px", "important");
-        adSlot.style.setProperty("width", "100%", "important");
-      }
+      adSlot = eeEnsureAdSlotVisible(onHome);
 
       if (onHome) {
         if (sliderCard) {
@@ -2858,15 +2921,20 @@ route();
       }
     } catch (e) {}
   }
-  
-  function syncAuthBannerState() {
+
+  function eeScheduleVisibilitySync() {
     eeApplyVisibilityRules();
+    setTimeout(eeApplyVisibilityRules, 150);
+    setTimeout(eeApplyVisibilityRules, 500);
+    setTimeout(eeApplyVisibilityRules, 1200);
+  }
+
+  function syncAuthBannerState() {
+    eeScheduleVisibilitySync();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    eeApplyVisibilityRules();
-    setTimeout(eeApplyVisibilityRules, 400);
-    setTimeout(eeApplyVisibilityRules, 1200);
+    eeScheduleVisibilitySync();
   });
 
   window.addEventListener("hashchange", function () {
@@ -2886,8 +2954,8 @@ route();
         if (!isAdminView() && isUserLoggedIn() && eeIsHomeView()) {
           eeRenderFiveOfferSlider(eeActiveSlides);
         }
-        eeApplyVisibilityRules();
       }
+      eeApplyVisibilityRules();
     });
   }
 })();
