@@ -828,14 +828,13 @@ function loginView(reg) {
   var savedRef = localStorage.getItem('ee_ref') || '';
   return '<div class="cd auth">'
     + '<h2 style="margin-top:0">' + (reg ? Z('নতুন অ্যাকাউন্ট তৈরি করুন', 'Create Account') : Z('Earn Express লগইন', 'Earn Express Login')) + '</h2>'
-    + (reg ? '<input id="nm" maxlength="60" placeholder="' + Z('আপনার পুরো নাম', 'Your full name') + '">'
-           + '<input id="ph" type="tel" maxlength="20" placeholder="' + Z('ফোন নম্বর (যেমন 01712345678)', 'Phone number') + '">' : '')
-    + '<input id="em" type="email" onclick="handleEmailTap()" placeholder="' + Z('ইমেইল লিখুন', 'Enter Email') + '" value="' + (reg ? '' : 'user@earnexpress.com') + '">'
-    + '<input id="pw" type="password" placeholder="' + Z('পাসওয়ার্ড', 'Password') + '" value="' + (reg ? '' : '123456') + '">'
+    + (reg ? '<input id="nm" maxlength="60" placeholder="' + Z('আপনার পুরো নাম', 'Your full name') + '">' : '')
+    + (reg ? '<input id="ph" type="tel" maxlength="20" placeholder="' + Z('ফোন নম্বর (যেমন 01712345678)', 'Phone number') + '">' : '')
+    + '<input id="em" type="email" onclick="handleEmailTap()" placeholder="' + Z('ইমেইল লিখুন', 'Enter Email') + '" value="">'
+    + '<input id="pw" type="password" placeholder="' + Z('পাসওয়ার্ড', 'Password') + '" value="">'
     + (reg ? '<input id="rf" placeholder="' + Z('রেফার কোড (ঐচ্ছিক)', 'Referral code (optional)') + '" value="' + E(savedRef) + '">' : '')
     + '<button class="btn w" onclick="doAuth(' + (reg ? 1 : 0) + ')">' + (reg ? Z('রেজিস্টার করুন', 'Register Now') : Z('লগইন করুন', 'Login Now')) + '</button>'
-    + (!reg ? '<p class="mt" style="text-align:center;margin-top:10px">' + Z('ডেমো লগইন আগে থেকেই দেওয়া আছে। সরাসরি লগইন চাপুন।', 'Demo credentials pre-filled. Click Login to test.') + '</p>' : '')
-    + '<p class="mt" style="text-align:center"><a href="#' + (reg ? 'login' : 'register') + '">' + (reg ? Z('আগেই অ্যাকাউন্ট আছে? লগইন করুন', 'Already have an account? Login') : Z('নতুন অ্যাকাউন্ট খুলুন', 'Create new account')) + '</a></p>'
+    + '<p class="mt" style="text-align:center;margin-top:10px"><a href="#' + (reg ? 'login' : 'register') + '">' + (reg ? Z('আগেই অ্যাকাউন্ট আছে? লগইন করুন', 'Already have an account? Login') : Z('নতুন অ্যাকাউন্ট খুলুন', 'Create new account')) + '</a></p>'
     + '</div>';
 }
 
