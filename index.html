@@ -2443,7 +2443,7 @@ route();
     }
   }
 
- function eeEnsureAdSlot(block) {
+function eeEnsureAdSlot(block) {
   var adSlot = document.getElementById("eeAdsterraSlot");
 
   if (!adSlot) {
@@ -2458,29 +2458,41 @@ route();
     "align-items:center;overflow:hidden;" +
     "box-sizing:border-box;padding:10px;";
 
-  // Prevent duplicate ad loading
-  if (!adSlot.dataset.adLoaded) {
-    adSlot.dataset.adLoaded = "1";
+  if (!adSlot.querySelector("iframe")) {
 
-    window.atOptions = {
-      'key': 'f3047f3a5774c6522c25ae3576cf0163',
-      'format': 'iframe',
-      'height': 300,
-      'width': 160,
-      'params': {}
-    };
+    var adFrame = document.createElement("iframe");
 
-    var adScript = document.createElement("script");
-    adScript.type = "text/javascript";
-    adScript.setAttribute("data-cfasync", "false");
-    adScript.src =
-      "https://czernik.org/22/f3047f3a5774c6522c25ae3576cf0163";
+    adFrame.width = "160";
+    adFrame.height = "300";
+    adFrame.style.cssText =
+      "width:160px;height:300px;border:0;" +
+      "display:block;overflow:hidden;";
 
-    adSlot.appendChild(adScript);
+    adFrame.setAttribute("scrolling", "no");
+
+    var adHtml =
+      '<!DOCTYPE html><html><head>' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '</head><body style="margin:0;padding:0;">' +
+      '<script>' +
+      'window.atOptions={' +
+      '"key":"f3047f3a5774c6522c25ae3576cf0163",' +
+      '"format":"iframe",' +
+      '"height":300,' +
+      '"width":160,' +
+      '"params":{}};' +
+      '</scr' + 'ipt>' +
+      '<script data-cfasync="false" ' +
+      'src="https://czernik.org/22/f3047f3a5774c6522c25ae3576cf0163">' +
+      '</scr' + 'ipt>' +
+      '</body></html>';
+
+    adFrame.srcdoc = adHtml;
+    adSlot.appendChild(adFrame);
   }
 
   return adSlot;
- }
+}
   function eeRenderFiveOfferSlider(slidesData) {
     var block = document.getElementById("eeTopBannerBlock");
     if (!block) return;
