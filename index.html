@@ -2443,17 +2443,20 @@ route();
     }
   }
 
- 
-  function eeEnsureAdSlot(block) {
+ function eeEnsureAdSlot(block) {
+  var host = block || document.getElementById("eeTopBannerBlock") || document.getElementById("app") || document.querySelector("main");
   var adSlot = document.getElementById("eeAdsterraSlot");
   if (!adSlot) {
     adSlot = document.createElement("div");
     adSlot.id = "eeAdsterraSlot";
-    if (block) block.appendChild(adSlot);
+    if (host) host.appendChild(adSlot);
+  } else if (host && adSlot.parentNode !== host) {
+    host.appendChild(adSlot);
   }
 
   adSlot.style.cssText =
-    "display:block;width:100%;margin-top:10px;border-radius:14px;overflow:hidden;" +
+    "display:block !important;visibility:visible !important;opacity:1 !important;" +
+    "width:100%;margin-top:10px;border-radius:14px;overflow:hidden;" +
     "border:1px solid rgba(167,139,250,0.35);" +
     "background:linear-gradient(135deg,rgba(139,92,246,0.22),rgba(30,27,75,0.78));" +
     "padding:12px 14px;box-sizing:border-box;";
@@ -2472,7 +2475,7 @@ route();
     '</a>';
 
   return adSlot;
-  }
+ }
   function eeRenderFiveOfferSlider(slidesData) {
     var block = document.getElementById("eeTopBannerBlock");
     if (!block) return;
@@ -3387,6 +3390,5 @@ if (typeof rtdb !== "undefined") {
   <!-- Global side ad container -->
 <div id="global-side-ad" style="position:fixed;right:10px;top:50%;transform:translateY(-50%);width:160px;height:300px;z-index:999;display:none;justify-content:center;align-items:center;background:transparent;"></div>
 
-</script>
 </body>
 </html>
