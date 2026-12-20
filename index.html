@@ -2444,38 +2444,61 @@ route();
   }
 
 function eeEnsureAdSlot(block) {
+  if (!block) return null;
+
   var adSlot = document.getElementById("eeAdsterraSlot");
 
   if (!adSlot) {
     adSlot = document.createElement("div");
     adSlot.id = "eeAdsterraSlot";
-    if (block) block.appendChild(adSlot);
+    block.appendChild(adSlot);
+  } else if (adSlot.parentNode !== block) {
+    block.appendChild(adSlot);
+  }
+
+  var loggedIn = isUserLoggedIn();
+  var adKey = loggedIn
+    ? "8c06f2865776e7fab248b051d4badb19"
+    : "8c06f2865776e7fab248b051d4badb19";
+
+  var width = 320;
+  var height = 50;
+
+  if (loggedIn) {
+    adKey = "f3047f3a5774c6522c25ae3576cf0163";
+    width = 160;
+    height = 300;
   }
 
   adSlot.style.cssText =
-    "display:flex;width:100%;height:75px;" +
-    "margin-top:12px;justify-content:center;" +
-    "align-items:center;overflow:hidden;" +
-    "box-sizing:border-box;";
+    "display:flex;justify-content:center;align-items:center;" +
+    "width:100%;min-height:" + height + "px;" +
+    "margin:10px auto;padding:5px;box-sizing:border-box;" +
+    "overflow:hidden;";
 
-  if (!adSlot.dataset.adLoaded) {
-    adSlot.dataset.adLoaded = "1";
+  if (adSlot.getAttribute("data-ad-size") !== width + "x" + height) {
+    adSlot.innerHTML = "";
+    adSlot.setAttribute("data-ad-size", width + "x" + height);
+
+    var adBox = document.createElement("div");
+    adBox.style.cssText =
+      "width:" + width + "px;height:" + height + "px;" +
+      "max-width:100%;overflow:hidden;";
+
+    adSlot.appendChild(adBox);
 
     window.atOptions = {
-      'key': '8c06f2865776e7fab248b051d4badb19',
-      'format': 'iframe',
-      'height': 50,
-      'width': 320,
-      'params': {}
+      key: adKey,
+      format: "iframe",
+      height: height,
+      width: width,
+      params: {}
     };
 
-    var adScript = document.createElement("script");
-    adScript.type = "text/javascript";
-    adScript.setAttribute("data-cfasync", "false");
-    adScript.src =
-      "https://czernik.org/22/8c06f2865776e7fab248b051d4badb19";
-
-    adSlot.appendChild(adScript);
+    var script = document.createElement("script");
+    script.setAttribute("data-cfasync", "false");
+    script.src = "https://czernik.org/22/" + adKey;
+    adBox.appendChild(script);
   }
 
   return adSlot;
