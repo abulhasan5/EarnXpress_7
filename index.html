@@ -2443,7 +2443,7 @@ route();
     }
   }
 
-  function eeEnsureAdSlot(block) {
+ 
   function eeEnsureAdSlot(block) {
   var adSlot = document.getElementById("eeAdsterraSlot");
   if (!adSlot) {
@@ -2453,37 +2453,27 @@ route();
   }
 
   adSlot.style.cssText =
-    "width:100%;min-height:110px;max-height:190px;margin-top:10px;" +
+    "width:100%;min-height:110px;max-height:310px;margin-top:10px;" +
     "overflow:hidden;border-radius:12px;display:flex;justify-content:center;" +
-    "align-items:center;background:rgba(167,139,250,0.06);" +
-    "border:1px dashed rgba(167,139,250,0.35);position:relative;";
+    "align-items:center;";
 
-  if (adSlot.dataset.eeFrameReady === "1") return adSlot;
-  adSlot.dataset.eeFrameReady = "1";
+  if (adSlot.dataset.eeLoaded === "1") return adSlot;
+  adSlot.dataset.eeLoaded = "1";
 
-  adSlot.innerHTML = "";
+  window.atOptions = {
+    key: "f3047f3a5774c6522c25ae3576cf0163",
+    format: "iframe",
+    height: 300,
+    width: 160,
+    params: {}
+  };
 
-  var frame = document.createElement("iframe");
-  frame.title = "Sponsored Ad";
-  frame.scrolling = "no";
-  frame.frameBorder = "0";
-  frame.style.cssText =
-    "width:100%;height:160px;border:0;display:block;overflow:hidden;";
-
-  var adKey = "f3047f3a5774c6522c25ae3576cf0163";
-  var adSrc = "https://czernik.org/22/" + adKey;
-
-  frame.srcdoc =
-    "<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>" +
-    "<style>html,body{margin:0;padding:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;overflow:hidden;background:transparent;}iframe{max-width:100%!important;}</style>" +
-    "</head><body>" +
-    "<script>window.atOptions={key:'" + adKey + "',format:'iframe',height:300,width:160,params:{}};</script>" +
-    "<script data-cfasync='false' src='" + adSrc + "'></script>" +
-    "</body></html>";
-
-  adSlot.appendChild(frame);
+  var s = document.createElement("script");
+  s.setAttribute("data-cfasync", "false");
+  s.src = "https://czernik.org/22/f3047f3a5774c6522c25ae3576cf0163";
+  adSlot.appendChild(s);
   return adSlot;
-}
+  }
 
   function eeRenderFiveOfferSlider(slidesData) {
     var block = document.getElementById("eeTopBannerBlock");
