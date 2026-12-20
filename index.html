@@ -3373,5 +3373,29 @@ if (typeof rtdb !== "undefined") {
   }, 1200);
 })();
 </script>
+  <!-- Global side ad container -->
+<div id="global-side-ad" style="position:fixed;right:10px;top:50%;transform:translateY(-50%);width:160px;height:300px;z-index:999;display:none;justify-content:center;align-items:center;background:transparent;"></div>
+
+<script>
+  (function() {
+    var adBox = document.getElementById('global-side-ad');
+    if (!adBox) return;
+
+    if (window.innerWidth >= 900) {
+      adBox.style.display = 'flex';
+      window.atOptions = {
+        'key': 'f3047f3a5774c6522c25ae3576cf0163',
+        'format': 'iframe',
+        'height': 300,
+        'width': 160,
+        'params': {}
+      };
+      var s = document.createElement('script');
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://czernik.org/22/f3047f3a5774c6522c25ae3576cf0163';
+      adBox.appendChild(s);
+    }
+  })();
+</script>
 </body>
 </html>
