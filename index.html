@@ -2456,34 +2456,33 @@ function eeEnsureAdSlot(block) {
     block.appendChild(adSlot);
   }
 
-  var loggedIn = isUserLoggedIn();
-  var adKey = loggedIn
-    ? "8c06f2865776e7fab248b051d4badb19"
-    : "8c06f2865776e7fab248b051d4badb19";
-
   var width = 320;
   var height = 50;
-
-  if (loggedIn) {
-    adKey = "f3047f3a5774c6522c25ae3576cf0163";
-    width = 160;
-    height = 300;
-  }
+  var adKey = "8c06f2865776e7fab248b051d4badb19";
 
   adSlot.style.cssText =
-    "display:flex;justify-content:center;align-items:center;" +
-    "width:100%;min-height:" + height + "px;" +
-    "margin:10px auto;padding:5px;box-sizing:border-box;" +
-    "overflow:hidden;";
+    "display:flex !important;" +
+    "justify-content:center !important;" +
+    "align-items:center !important;" +
+    "width:100% !important;" +
+    "height:62px !important;" +
+    "min-height:62px !important;" +
+    "max-height:62px !important;" +
+    "margin:6px auto !important;" +
+    "padding:6px 0 !important;" +
+    "box-sizing:border-box !important;" +
+    "overflow:hidden !important;" +
+    "background:transparent !important;" +
+    "border:0 !important;";
 
-  if (adSlot.getAttribute("data-ad-size") !== width + "x" + height) {
+  if (adSlot.getAttribute("data-ad-size") !== "320x50") {
     adSlot.innerHTML = "";
-    adSlot.setAttribute("data-ad-size", width + "x" + height);
+    adSlot.setAttribute("data-ad-size", "320x50");
 
     var adBox = document.createElement("div");
     adBox.style.cssText =
-      "width:" + width + "px;height:" + height + "px;" +
-      "max-width:100%;overflow:hidden;";
+      "width:320px;height:50px;max-width:100%;" +
+      "margin:0 auto;overflow:hidden;flex-shrink:0;";
 
     adSlot.appendChild(adBox);
 
