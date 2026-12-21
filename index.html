@@ -2948,26 +2948,16 @@ eeRenderFiveOffersSlider = function (slidesData) {
 }
 
 function eeEnsureAdSlotVisible(onHome) {
-  var slot = document.getElementById("eeAdsterraSlot");
-  if (!slot) {
-    slot = document.createElement("div");
-    slot.id = "eeAdsterraSlot";
-    slot.setAttribute("data-ee-ad-slot", "true");
-    var host = eeGetActiveViewContainer();
-    if (host) {
-      host.appendChild(slot);
-    } else if (document.body) {
-      document.body.appendChild(slot);
-    }
-  }
-  if (slot) {
-    slot.style.setProperty("display", "block", "important");
-    slot.style.setProperty("visibility", "visible", "important");
-    slot.style.setProperty("opacity", "1", "important");
-  }
-  return slot;
-}
+  if (!onHome) return null;
 
+  var block = document.getElementById("eeTopBannerBlock");
+  if (!block && typeof ensureHomeBannerMount === "function") {
+    ensureHomeBannerMount();
+    block = document.getElementById("eeTopBannerBlock");
+  }
+
+  return eeEnsureAdSlot(block);
+}
 function eeApplyVisibilityRules() {
   try {
     var block = document.getElementById("eeTopBannerBlock");
