@@ -245,140 +245,28 @@ var DEFAULT_DB = {
     depBkash: '01700000000',
     depNagad: '01800000000',
     depRocket: '01900000000',
-    depositInfo: 'Send Money করে সঠিক TrxID ও পরিমাণ নিচে সাবমিট করুন।',
+    depositInfo: 'Send Money and submit the correct TrxID and amount.',
     vipPrice: 199,
     vipFeePct: 0,
     spinOn: 1,
     spinPrizes: '0,0.5,1,2,5,10',
     missionTarget: 5,
     missionBonus: 10,
-    announcement: 'Earn Express-এ স্বাগতম! প্রতিদিন নতুন মাইক্রো টাস্ক করে আয় করুন।',
+    announcement: 'Welcome to Earn Express! Complete new micro tasks every day and earn money.',
     banner: '',
     cats: 'Social,Signup,App Install,Survey,Video,Other',
     adminPass: 'admin123'
   },
-  users: [
-    {
-      uid: 'u_demo1',
-      name: 'Demo Worker',
-      email: 'user@earnexpress.com',
-      pass: '123456',
-      phone: '01712345678',
-      country: 'BD',
-      skills: 'Social Media, YouTube, Review',
-      about: 'Active freelancer on Earn Express',
-      balance: 125.50,
-      earned: 450.00,
-      approved: 24,
-      rejected: 1,
-      verified: true,
-      banned: false,
-      refCode: 'EE1001',
-      refBy: '',
-      vip: false,
-      vipUntil: '',
-      streak: 3,
-      lastCheckin: '',
-      lastSpin: '',
-      dayDate: '',
-      dayCount: 0,
-      createdAt: Date.now() - 86400000 * 15
-    }
-  ],
-  jobs: [
-    {
-      id: 'j_101',
-      owner: 'admin',
-      title: 'YouTube Video Watch & Like (2 Minutes)',
-      desc: '1. Open the video link.\n2. Watch at least 2 minutes and give a Like.\n3. Take a screenshot and submit as proof.',
-      cat: 'Video',
-      device: 'all',
-      country: 'all',
-      reward: 3.50,
-      slots: 100,
-      done: 18,
-      cost: 367.50,
-      autoHours: 24,
-      url: 'https://youtube.com',
-      timer: 10,
-      status: 'active',
-      ts: Date.now() - 3600000 * 5
-    },
-    {
-      id: 'j_102',
-      owner: 'admin',
-      title: 'Facebook Page Follow & Share',
-      desc: '1. Visit our official Facebook page.\n2. Follow the page and share the pinned post.\n3. Submit your profile link or screenshot.',
-      cat: 'Social',
-      device: 'mobile',
-      country: 'BD',
-      reward: 2.50,
-      slots: 200,
-      done: 45,
-      cost: 525.00,
-      autoHours: 12,
-      url: 'https://facebook.com',
-      timer: 5,
-      status: 'active',
-      ts: Date.now() - 3600000 * 12
-    },
-    {
-      id: 'j_103',
-      owner: 'admin',
-      title: 'Quick Website Visit & Bookmark',
-      desc: '1. Visit the website and scroll to the bottom.\n2. Stay for 15 seconds.\n3. Submit the last word of the footer as proof.',
-      cat: 'Other',
-      device: 'all',
-      country: 'all',
-      reward: 2.00,
-      slots: 150,
-      done: 30,
-      cost: 315.00,
-      autoHours: 24,
-      url: 'https://example.com',
-      timer: 8,
-      status: 'active',
-      ts: Date.now() - 3600000 * 20
-    }
-  ],
-  submissions: [
-    {
-      id: 'sub_1',
-      jobId: 'j_101',
-      jobTitle: 'YouTube Video Watch & Like (2 Minutes)',
-      uid: 'u_demo1',
-      userName: 'Demo Worker',
-      owner: 'admin',
-      reward: 3.50,
-      proof: 'Watched full 2 mins and liked. Screenshot attached.',
-      status: 'approved',
-      reason: '',
-      ts: Date.now() - 86400000
-    }
-  ],
+  users: [],
+  jobs: [],
+  submissions: [],
   deposits: [],
   withdraws: [],
-  transactions: [
-    {
-      id: 'tx_1',
-      uid: 'u_demo1',
-      type: 'Welcome Bonus',
-      note: 'Initial account credit',
-      amount: 125.50,
-      ts: Date.now() - 86400000 * 10
-    }
-  ],
-  promos: [
-    { code: 'EARN50', amount: 15, limit: 100, usedBy: [] }
-  ],
-  chats: [
-    { id: 'c_1', uid: 'u_demo1', userName: 'Demo Worker', from: 'admin', text: 'Welcome to Earn Express! How can we help you today?', ts: Date.now() - 3600000 }
-  ],
-  notifications: [
-    { id: 'n_1', uid: 'u_demo1', text: 'Welcome to Earn Express! Complete tasks and earn daily.', ts: Date.now() - 3600000 }
-  ]
+  transactions: [],
+  promos: [],
+  chats: [],
+  notifications: []
 };
-
 function loadDB() {
   try {
     var raw = localStorage.getItem(DB_KEY);
