@@ -2936,6 +2936,22 @@ function eeScheduleVisibilitySync() {
 function syncAuthBannerState() {
   eeScheduleVisibilitySync();
 }
+    var eeAdminBannerObserver = new MutationObserver(function () {
+  if (isAdminView()) {
+    eeMountAdminBannerSection();
+  }
+});
+
+var eeAdminAppRoot = document.getElementById("app");
+
+if (eeAdminAppRoot) {
+  eeAdminBannerObserver.observe(eeAdminAppRoot, {
+    childList: true,
+    subtree: true
+  });
+}
+
+eeMountAdminBannerSection();
 
 if (typeof rtdb !== "undefined") {
   rtdb.ref("homeBanners").on("value", function (snap) {
