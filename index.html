@@ -957,7 +957,7 @@ function dash(a) {
   a.innerHTML = '<div class="dg"><div>' + hero(0)
     + '<div class="ss">' + S.map(function(x) { return '<div class="sx"><span style="color:' + x[1] + '">' + ic(x[0], 38) + '</span><div><b>' + x[2] + '</b><span>' + x[3] + '</span></div></div>'; }).join('') + '</div>'
     + (DB.settings.banner ? '<div class="cd" style="margin-top:16px;background:#7c3aed">' + E(DB.settings.banner) + '</div>' : '')
-    + (DB.settings.announcement ? '<div class="cd" style="margin-top:16px;overflow:hidden;white-space:nowrap;padding:14px 0;"><marquee direction="left" scrollamount="4" behavior="scroll" style="display:block;width:100%;font-size:15px;font-weight:600;">📢 ' + E(DB.settings.announcement) + '</marquee></div>' : '')
+    + (DB.settings.announcement ? '<div class="cd" style="margin-top:16px;overflow:hidden;white-space:nowrap;padding:14px 0;"><marquee direction="left" scrollamount="7" behavior="scroll" style="display:block;width:100%;font-size:15px;font-weight:600;">📢 ' + E(DB.settings.announcement) + '</marquee></div>' : '')
     + '<div class="sh"><h3>' + Z('জব ক্যাটাগরি', 'Job Categories') + '</h3><a href="#jobs">' + Z('সব দেখুন', 'View All') + ' →</a></div><div class="cg">' + cats + '</div>'
     + '<div class="sh"><h3>' + Z('সর্বশেষ মাইক্রো জব', 'Latest Micro Jobs') + '</h3><a href="#jobs">' + Z('আরও দেখুন', 'View More') + ' →</a></div>'
     + '<div class="jt"><div class="jr hd"><span>' + Z('জবের নাম', 'Job Title') + '</span><span class="hc">' + Z('ক্যাটাগরি', 'Category') + '</span><span>' + Z('রিওয়ার্ড', 'Reward') + '</span><span class="hc">' + Z('স্লট', 'Slots') + '</span><span></span></div>' + rows + '</div></div>'
